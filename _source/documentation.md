@@ -50,7 +50,6 @@ The following sample documents demonstrate niori-pdf's document-generation capab
 
 - **Sample Report**
   - [Download PDF](/assets/downloads/documentation/niori-pdf/sample-report.pdf)
-  - [Download PDF/A](/assets/downloads/documentation/niori-pdf/sample-report-pdfa.pdf)
 
 ## Other documents
 

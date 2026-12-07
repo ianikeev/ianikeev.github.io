@@ -13,8 +13,16 @@
       "url": "/documentation/"
     },
     {
+      "title": "Downloads",
+      "url": "/downloads/"
+    },
+    {
       "title": "Fiction",
       "url": "/fiction/"
+    },
+    {
+      "title": "Security",
+      "url": "/security/openpgp/"
     },
     {
       "title": "About",
