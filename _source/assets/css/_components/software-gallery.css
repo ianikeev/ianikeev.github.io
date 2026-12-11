@@ -55,15 +55,16 @@ dialog.software-lightbox:not([open]) {
 }
 
 dialog.software-lightbox {
+	position: fixed;
 	inset: 0;
 	inline-size: 100%;
 	block-size: 100%;
 	max-inline-size: none;
 	max-block-size: none;
 	margin: 0;
-	padding: var(--space-xl);
+	padding: var(--space-md);
 	display: grid;
-	place-items: center;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	overflow: hidden;
 	border: 0;
 	border-radius: 0;
@@ -77,15 +78,39 @@ dialog.software-lightbox {
 		background: rgb(0 0 0 / 88%);
 		backdrop-filter: blur(0.05rem);
 	}
+}
 
-	& > img {
-		display: block;
-		max-inline-size: 100%;
-		max-block-size: calc(100dvh - 2 * var(--space-xl));
-		inline-size: auto;
-		block-size: auto;
-		object-fit: contain;
-	}
+.software-lightbox__viewport {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-inline-size: 0;
+	min-block-size: 0;
+	overflow: hidden;
+	touch-action: none;
+}
+
+.software-lightbox__image {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 50%;
+	display: block;
+	max-inline-size: none;
+	max-block-size: none;
+	inline-size: auto;
+	block-size: auto;
+	transform-origin: center;
+	user-select: none;
+	pointer-events: none;
+	will-change: transform;
+}
+
+.software-lightbox__viewport.is-zoomed {
+	cursor: grab;
+}
+
+.software-lightbox__viewport.is-dragging {
+	cursor: grabbing;
 }
 
 .software-lightbox__close {
@@ -118,9 +143,5 @@ dialog.software-lightbox {
 
 	dialog.software-lightbox {
 		padding: var(--space-md);
-
-		& > img {
-			max-block-size: calc(100dvh - 2 * var(--space-md));
-		}
 	}
 }

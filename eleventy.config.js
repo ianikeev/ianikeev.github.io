@@ -19,28 +19,30 @@ export default async function (eleventyConfig) {
 	eleventyConfig.addPlugin(IdAttributePlugin);
 	eleventyConfig.addBundle('css', { transforms: [style] });
 	eleventyConfig.addShortcode('image', image);
-    eleventyConfig.addShortcode('softwareGallery', async (project) => {
-	    const images = await getSoftwareImages(project);
+	eleventyConfig.addShortcode('softwareGallery', async (project) => {
+		const images = await getSoftwareImages(project);
 
-	    return [
-		    '<div class="software-gallery">',
-		    ...images.map(
-			    (item) => `
+		return [
+			'<div class="software-gallery">',
+			...images.map((item) =>
+				`
                 <div class="software-gallery__item">
 	            <image-lightbox>
 		        <button class="software-gallery__trigger" type="button" aria-label="Open ${item.alt}">
 			    <img src="${item.thumbnail}" width="${item.width}" height="${item.height}" alt="${item.alt}" loading="lazy">
 		        </button>
-		        <dialog class="software-lightbox">
-			    <button class="software-lightbox__close" type="button" aria-label="Close">×</button>
-			    <img src="${item.original}" alt="${item.alt}">
-		        </dialog>
+                                        <dialog class="software-lightbox">
+                            <button class="software-lightbox__close" type="button" aria-label="Close">×</button>
+                            <div class="software-lightbox__viewport">
+                                <img class="software-lightbox__image" src="${item.original}" alt="${item.alt}" draggable="false">
+                            </div>
+                        </dialog>
 	            </image-lightbox>
                 </div>`.trim(),
-		    ),
-		    '</div>',
-	    ].join('\n');
-    });
+			),
+			'</div>',
+		].join('\n');
+	});
 
 	eleventyConfig.addShortcode('softwareThumbnail', async (project) => {
 		const [item] = await getSoftwareImages(project);
@@ -52,11 +54,13 @@ export default async function (eleventyConfig) {
 		return `<image-lightbox class="software-thumbnail">
 			<button class="software-thumbnail__trigger" type="button" aria-label="Open ${item.alt}">
 				<img src="${item.thumbnail}" width="${item.width}" height="${item.height}" alt="${item.alt}" loading="lazy">
-			</button>
-			<dialog class="software-lightbox">
-				<button class="software-lightbox__close" type="button" aria-label="Close">×</button>
-				<img src="${item.original}" alt="${item.alt}">
-			</dialog>
+			    </button>
+                                        <dialog class="software-lightbox">
+                            <button class="software-lightbox__close" type="button" aria-label="Close">×</button>
+                            <div class="software-lightbox__viewport">
+                                <img class="software-lightbox__image" src="${item.original}" alt="${item.alt}" draggable="false">
+                            </div>
+                        </dialog>
 		</image-lightbox>`;
 	});
 
