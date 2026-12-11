@@ -3,47 +3,44 @@ layout: base.html
 title: Software
 permalink: /software/
 ---
+
 <main class="grid">
 
-<!-- The project name is read from `app.name` in _data/app.json. -->
+# Software
 
-## The problem
+A collection of software projects, tools, and experiments.
 
-Your medical history is scattered across clinic portals, PDFs, photos of paper
-reports, emails, and your own memory. None of it talks to any of the rest of it,
-and most of it lives in systems you cannot export from.
+<section class="software-project">
 
-## The idea
+## Niori
 
-**{{ app.name }}**[^1] — {{ app.one_liner }}. One place to collect your
-own records, understand what is in them, and walk into an appointment with a
-clear history instead of a folder of scans. Yours to keep, in a format you can
-take with you.
+**{{ app.one_liner }}**
 
-I am writing the whole thing up as I go: what I decide, what I get wrong, and
-why. That is what the [build log](/blog/) is.
+A personal medical history project focused on data ownership, local-first
+operation, and keeping medical records in formats you can take with you.
 
-## The constraints I am designing against
+{% softwareThumbnail "niori" %}
 
-- **You own the data.** Export is a first-class feature, not a hostage
-  negotiation.
-- **Offline and local first.** A medical record should not stop working
-  because a server is down or a subscription lapsed.
-- **Dull where it counts.** Nothing clever decides what your medication list
-  says. I would rather be boring and correct.
-- **Readable in ten years.** Plain files, documented formats, no lock-in.
+{{ app.status }}
 
-## Where it is
+[Project details](/software/niori/) · [Build log](/blog/)
 
-{{ app.status }} There is nothing to download yet — when there is,
-it will show up here and in the build log.
+</section>
 
-## Follow along
+<section class="software-project">
 
-- [The build log](/blog/) — progress, decisions, and dead ends.
-- [All posts](/archive.html) — the same thing, by date.
-- [About](/about/) — who is writing this.
+## Niori PDF
 
-[^1]: **Niori** means garlic in Georgian, and everyone knows that garlic is good for your health.
+{% softwareThumbnail "niori-pdf" %}
+
+**Generate PDF documents entirely in Emacs Lisp.**
+
+Niori PDF is an Emacs Lisp library for creating PDF documents and typeset
+reports without requiring an external toolchain by default. It requires
+Emacs 27.1 or later.
+
+[Project details](/software/niori-pdf/) · [Source code](https://github.com/ianikeev/niori-pdf)
+
+</section>
 
 </main>

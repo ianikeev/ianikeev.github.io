@@ -1,0 +1,126 @@
+image-lightbox {
+	display: block;
+}
+
+.software-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 8rem));
+	gap: var(--space-sm);
+	grid-column: 1 / -1;
+}
+
+.software-gallery__trigger,
+.software-thumbnail__trigger {
+	display: block;
+	inline-size: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius-md);
+	background: transparent;
+	line-height: 0;
+	cursor: zoom-in;
+
+	&:hover {
+		color: inherit;
+		border-color: transparent;
+		background: transparent;
+	}
+
+	&:focus-visible {
+		outline: var(--border-width-md) solid var(--color-accent);
+		outline-offset: var(--space-xxs);
+	}
+
+	& img {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		border-radius: inherit;
+	}
+}
+
+.software-thumbnail {
+	float: left;
+	inline-size: min(45%, 22rem);
+	margin-inline-end: var(--space-md);
+	margin-block-end: var(--space-sm);
+}
+
+.software-project {
+	display: flow-root;
+}
+
+dialog.software-lightbox:not([open]) {
+	display: none;
+}
+
+dialog.software-lightbox {
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	max-inline-size: none;
+	max-block-size: none;
+	margin: 0;
+	padding: var(--space-xl);
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	translate: none;
+	scale: 1;
+	opacity: 1;
+
+	&::backdrop {
+		background: rgb(0 0 0 / 88%);
+		backdrop-filter: blur(0.05rem);
+	}
+
+	& > img {
+		display: block;
+		max-inline-size: 100%;
+		max-block-size: calc(100dvh - 2 * var(--space-xl));
+		inline-size: auto;
+		block-size: auto;
+		object-fit: contain;
+	}
+}
+
+.software-lightbox__close {
+	position: absolute;
+	inset-block-start: var(--space-md);
+	inset-inline-end: var(--space-md);
+	z-index: 1;
+	min-inline-size: 2.5rem;
+	min-block-size: 2.5rem;
+	justify-content: center;
+	align-items: center;
+	padding: var(--space-xs);
+	border-color: white;
+	color: white;
+	background: rgb(0 0 0 / 50%);
+
+	&:hover {
+		color: white;
+		border-color: white;
+		background: rgb(0 0 0 / 80%);
+	}
+}
+
+@media (max-width: 40em) {
+	.software-thumbnail {
+		inline-size: min(100%, 22rem);
+		float: none;
+		margin-inline: auto;
+	}
+
+	dialog.software-lightbox {
+		padding: var(--space-md);
+
+		& > img {
+			max-block-size: calc(100dvh - 2 * var(--space-md));
+		}
+	}
+}

@@ -8,6 +8,7 @@ export default class PopoverMenu extends HTMLElement {
 		this.isOpen = false;
 		this.clickHandler = this.handleClick.bind(this);
 		this.keydownHandler = this.handleKeydown.bind(this);
+		this.toggleHandler = this.handleToggle.bind(this);
 	}
 
 	get needsFallback() {
@@ -37,6 +38,11 @@ export default class PopoverMenu extends HTMLElement {
 			this.closeMenu();
 			this.button.focus();
 		}
+	}
+
+	handleToggle(e) {
+		this.isOpen = e.newState === 'open';
+		this.button?.setAttribute('aria-expanded', String(this.isOpen));
 	}
 
 	toggleMenu() {
@@ -82,12 +88,16 @@ export default class PopoverMenu extends HTMLElement {
 	}
 
 	connectedCallback() {
-		this.button = this.querySelector('[popovertarget]');
-		this.menu = this.querySelector('[popover]');
+                this.button = this.querySelector('[popovertarget]');
+                this.menu = this.querySelector('[popover]');
 
-		if (this.needsFallback && this.button && this.menu) {
-			this.setupFallbackBehavior();
-		}
+                if (this.menu) {
+                        this.menu.addEventListener('toggle', this.toggleHandler);
+                }
+
+                if (this.needsFallback && this.button && this.menu) {
+                        this.setupFallbackBehavior();
+                }
 	}
 
 	disconnectedCallback() {
@@ -95,6 +105,8 @@ export default class PopoverMenu extends HTMLElement {
 			document.removeEventListener('click', this.clickHandler, true);
 			this.removeEventListener('keydown', this.keydownHandler);
 		}
+
+		this.menu?.removeEventListener('toggle', this.toggleHandler);
 	}
 }
 

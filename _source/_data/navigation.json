@@ -6,7 +6,20 @@
     },
     {
       "title": "Software",
-      "url": "/software/"
+      "children": [
+        {
+          "title": "Overview",
+          "url": "/software/"
+        },
+        {
+          "title": "Niori",
+          "url": "/software/niori/"
+        },
+        {
+          "title": "Niori PDF",
+          "url": "/software/niori-pdf/"
+        }
+      ]
     },
     {
       "title": "Documentation",

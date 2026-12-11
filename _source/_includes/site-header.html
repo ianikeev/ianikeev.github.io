@@ -11,14 +11,47 @@
       <ul class="unlisted inline-flex gap-xs shrink align-items-center">
         {% for item in navigation.header %}
           <li>
-            <a
-              href="{{ item.url }}"
-              class="button --subtle --primary shadow-md"
-              {% if page.url == item.url %}aria-current="page"{% endif %}
-            >
-              {{ item.title }}
-            </a>
-          </li>
+	    {% if item.children %}
+              <popover-menu class="software-menu">
+                <button
+                  id="software-menu-button"
+                  popovertarget="software-menu"
+                  aria-controls="software-menu"
+                  aria-expanded="false"
+                  class="button --subtle --primary shadow-md"
+                >
+                  {{ item.title }}
+                </button>
+                <div
+                  id="software-menu"
+                  popover
+                  class="anchor-right"
+                >
+                  <ul aria-label="Software">
+                    {% for child in item.children %}
+                      <li>
+                        <a
+                          href="{{ child.url }}"
+                          class="button --menu --primary"
+                          {% if page.url == child.url %}aria-current="page"{% endif %}
+                        >
+                          {{ child.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </popover-menu>
+            {% else %}
+              <a
+                href="{{ item.url }}"
+                class="button --subtle --primary shadow-md"
+                {% if page.url == item.url %}aria-current="page"{% endif %}
+              >
+                {{ item.title }}
+              </a>
+            {% endif %}
+         </li>
         {% endfor %}
       </ul>
 

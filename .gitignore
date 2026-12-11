@@ -1,4 +1,5 @@
 .DS_Store
+*~
 
 # Eleventy / Grease
 node_modules/

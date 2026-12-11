@@ -1,13 +1,14 @@
+import { IdAttributePlugin } from '@11ty/eleventy';
 import markdownIt from 'markdown-it';
 import footnotePlugin from 'markdown-it-footnote';
-import orgToHtml from './_source/_utilities/org.js';
 import esbuild from './_source/_utilities/esbuild.js';
-import lightingcss from './_source/_utilities/lightningcss.js';
 import image from './_source/_utilities/image.js';
-import style from './_source/_utilities/style.js';
-import setVar from './_source/_utilities/setVar.js';
+import lightingcss from './_source/_utilities/lightningcss.js';
 import markdownify from './_source/_utilities/markdownify.js';
-import { IdAttributePlugin } from '@11ty/eleventy';
+import orgToHtml from './_source/_utilities/org.js';
+import setVar from './_source/_utilities/setVar.js';
+import getSoftwareImages from './_source/_utilities/softwareImages.js';
+import style from './_source/_utilities/style.js';
 
 export default async function (eleventyConfig) {
 	/* --------------------------------------------------------------------------
@@ -18,6 +19,47 @@ export default async function (eleventyConfig) {
 	eleventyConfig.addPlugin(IdAttributePlugin);
 	eleventyConfig.addBundle('css', { transforms: [style] });
 	eleventyConfig.addShortcode('image', image);
+    eleventyConfig.addShortcode('softwareGallery', async (project) => {
+	    const images = await getSoftwareImages(project);
+
+	    return [
+		    '<div class="software-gallery">',
+		    ...images.map(
+			    (item) => `
+                <div class="software-gallery__item">
+	            <image-lightbox>
+		        <button class="software-gallery__trigger" type="button" aria-label="Open ${item.alt}">
+			    <img src="${item.thumbnail}" width="${item.width}" height="${item.height}" alt="${item.alt}" loading="lazy">
+		        </button>
+		        <dialog class="software-lightbox">
+			    <button class="software-lightbox__close" type="button" aria-label="Close">×</button>
+			    <img src="${item.original}" alt="${item.alt}">
+		        </dialog>
+	            </image-lightbox>
+                </div>`.trim(),
+		    ),
+		    '</div>',
+	    ].join('\n');
+    });
+
+	eleventyConfig.addShortcode('softwareThumbnail', async (project) => {
+		const [item] = await getSoftwareImages(project);
+
+		if (!item) {
+			return '';
+		}
+
+		return `<image-lightbox class="software-thumbnail">
+			<button class="software-thumbnail__trigger" type="button" aria-label="Open ${item.alt}">
+				<img src="${item.thumbnail}" width="${item.width}" height="${item.height}" alt="${item.alt}" loading="lazy">
+			</button>
+			<dialog class="software-lightbox">
+				<button class="software-lightbox__close" type="button" aria-label="Close">×</button>
+				<img src="${item.original}" alt="${item.alt}">
+			</dialog>
+		</image-lightbox>`;
+	});
+
 	eleventyConfig.addPairedShortcode('setVar', setVar);
 	eleventyConfig.addFilter('markdownify', markdownify);
 
@@ -52,7 +94,7 @@ export default async function (eleventyConfig) {
 	  -------------------------------------------------------------------------- */
 	eleventyConfig.addExtension('org', {
 		outputFileExtension: 'html',
-		compile: function (inputContent) {
+		compile: (inputContent) => {
 			const html = orgToHtml(inputContent);
 			return async () => html;
 		},
