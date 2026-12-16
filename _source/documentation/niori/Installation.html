@@ -1,0 +1,128 @@
+---
+title: "Installation"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Installation.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Installation">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Using-Niori.html#Using-Niori" rel="next">Using Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Overview.html#Overview" rel="prev">Overview</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="chapter" id="Installation-1"><span>2 Installation<a class="copiable-link" href="#Installation-1"> &para;</a></span></h2>
+
+<p>This chapter describes how to obtain, install and run Niori.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Installing-as-a-package">Installing as a package</a></li>
+<li><a href="#Installing-as-a-standalone-application">Installing as a standalone application</a></li>
+<li><a href="#First-run">First run</a></li>
+<li><a href="#Upgrading">Upgrading</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Installing-as-a-package">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Installing-as-a-standalone-application" rel="next">Installing as a standalone application</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Installation" rel="up">Installation</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Installing-as-a-package-1"><span>2.1 Installing as a package<a class="copiable-link" href="#Installing-as-a-package-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-installation_002c-as-a-package"></a>
+<p>The package is called <code class="code">niori</code> (this repository is
+<a class="uref" href="https://github.com/ianikeev/niori.el">niori.el</a>).  Once it is on
+MELPA, install it with <code class="code">use-package</code>:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(use-package niori
+  :ensure t
+  :commands (niori niori-dashboard))
+</pre></div>
+
+<p>To install it straight from a checkout while it is not yet packaged,
+add the repository to your load path:
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(use-package niori
+  :load-path &quot;~/src/niori.el&quot;
+  :commands (niori niori-dashboard))
+</pre></div>
+
+<p>The GNU ELPA dependencies (<code class="code">compat</code>, <code class="code">transient</code>,
+<code class="code">auto-dark</code>, <code class="code">fontaine</code>) are declared in <samp class="file">niori.el</samp> and
+installed automatically; <code class="code">package.el</code> users who prefer
+<code class="code">use-package</code> need nothing else.  A MELPA recipe ships in
+<samp class="file">recipes/niori</samp>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Installing-as-a-standalone-application">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#First-run" rel="next">First run</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Installing-as-a-package" rel="prev">Installing as a package</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Installation" rel="up">Installation</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Installing-as-a-standalone-application-1"><span>2.2 Installing as a standalone application<a class="copiable-link" href="#Installing-as-a-standalone-application-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-installation_002c-standalone"></a>
+<a class="index-entry-id" id="index-standalone-application"></a>
+<p>Niori can run as a full application on a stock, configuration-free
+Emacs (<code class="code">emacs -Q</code>; see <a class="pxref" href="Introduction-to-the-Emacs-way.html#Running-without-an-init-file">Running without an init file</a>):
+</p>
+<div class="example">
+<pre class="example-preformatted">git clone https://github.com/ianikeev/niori.el
+./niori.el/bin/niori
+</pre></div>
+
+<p>That is all.  On the first run (when online) the launcher installs the
+GNU ELPA dependencies plus <code class="code">vertico</code>, <code class="code">consult</code>,
+<code class="code">orderless</code> and <code class="code">which-key</code>; run fully offline it degrades
+gracefully to built-ins (Modus themes with day/night switching,
+<code class="code">fido-vertical-mode</code>, plain keymap help).  Set the environment
+variable <code class="env">NIORI_NO_NET</code> to <code class="code">1</code> to always start offline
+(see <a class="pxref" href="Configuration.html#Environment-variables">Environment variables</a>).
+</p>
+<p>To install it properly, with a desktop entry:
+</p>
+<div class="example">
+<pre class="example-preformatted">make install              # defaults to ~/.local
+# or: make install PREFIX=/usr/local
+</pre></div>
+
+<p>This installs <samp class="file">bin/niori</samp>, the Elisp sources under
+<samp class="file">share/emacs/site-lisp/niori/</samp>, the icon, and
+<samp class="file">etc/niori.desktop</samp> rewritten with the absolute <code class="code">Exec=</code> path.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="First-run">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Upgrading" rel="next">Upgrading</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Installing-as-a-standalone-application" rel="prev">Installing as a standalone application</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Installation" rel="up">Installation</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="First-run-1"><span>2.3 First run<a class="copiable-link" href="#First-run-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-first-run"></a>
+<p>The first time Niori opens its database, it creates the data directory
+(owner-only, mode <code class="code">0700</code>, with the <samp class="file">.niori-data</samp> layout
+marker) and the SQLite file inside it, then runs any pending migrations
+(see <a class="pxref" href="Data-and-Privacy.html#Schema-migrations">Schema migrations</a>).  The database starts empty: there is no
+seed data.  Open the dashboard with <kbd class="kbd">M-x niori</kbd> and add your first
+record (see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>).  If Emacs is new to you, read the
+survival kit in <a class="ref" href="Introduction-to-the-Emacs-way.html#A-survival-kit">A survival kit</a> first.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Upgrading">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#First-run" rel="prev">First run</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Installation" rel="up">Installation</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Upgrading-1"><span>2.4 Upgrading<a class="copiable-link" href="#Upgrading-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-upgrading"></a>
+<p>Schema changes run through numbered migrations, recorded in the
+<code class="code">schema_migrations</code> table.  A new version upgrades your database
+in place: you install it and keep using the same data directory.  New
+<em class="emph">tables</em>&mdash;like the <code class="code">attachments</code> table of a later
+release&mdash;appear on the next open without a migration.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Using-Niori.html#Using-Niori" rel="next">Using Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Overview.html#Overview" rel="prev">Overview</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

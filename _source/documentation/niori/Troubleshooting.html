@@ -1,0 +1,165 @@
+---
+title: "Troubleshooting"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Troubleshooting.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Troubleshooting">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Introduction-to-the-Emacs-way.html#Introduction-to-the-Emacs-way" rel="next">Introduction to the Emacs Way</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Data-and-Privacy.html#Data-and-Privacy" rel="prev">Data and Privacy</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="chapter" id="Troubleshooting-1"><span>6 Troubleshooting<a class="copiable-link" href="#Troubleshooting-1"> &para;</a></span></h2>
+
+<p>This chapter covers common problems and their solutions.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#No-SQLite-support">No SQLite support</a></li>
+<li><a href="#Offline-fallback">Offline fallback</a></li>
+<li><a href="#Permission-warnings">Permission warnings</a></li>
+<li><a href="#Documents-will-not-open">Documents will not open</a></li>
+<li><a href="#Spell_002dchecking-does-not-start">Spell-checking does not start</a></li>
+<li><a href="#Encrypted-export-fails">Encrypted export fails</a></li>
+<li><a href="#FHIR-retrieval-fails">FHIR retrieval fails</a></li>
+<li><a href="#Orphaned-attachments">Orphaned attachments</a></li>
+<li><a href="#Key-binding-conflicts">Key binding conflicts</a></li>
+<li><a href="#Restoring-a-database">Restoring a database</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="No-SQLite-support">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Offline-fallback" rel="next">Offline fallback</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="No-SQLite-support-1"><span>6.1 No SQLite support<a class="copiable-link" href="#No-SQLite-support-1"> &para;</a></span></h3>
+
+<p>Niori needs Emacs 29.1 or later built with SQLite support.  That is the
+default on major distributions, and Niori checks at startup and tells
+you if the binding is missing.  Install an Emacs build with SQLite
+support (see <a class="pxref" href="Overview.html#Requirements">Requirements</a>) and Niori will open its database.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Offline-fallback">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Permission-warnings" rel="next">Permission warnings</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#No-SQLite-support" rel="prev">No SQLite support</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Offline-fallback-1"><span>6.2 Offline fallback<a class="copiable-link" href="#Offline-fallback-1"> &para;</a></span></h3>
+
+<p>If the standalone application starts with plain themes and simple
+completion, it could not reach GNU ELPA.  This is deliberate: every
+optional package is guarded, and the application must start on a bare,
+offline Emacs.  The first run installs <code class="code">vertico</code>,
+<code class="code">consult</code>, <code class="code">orderless</code> and <code class="code">which-key</code> when online; set
+<code class="env">NIORI_NO_NET</code> to <code class="code">1</code> to always start offline (see <a class="pxref" href="Configuration.html#Environment-variables">Environment variables</a>).  On a degraded start you still get Modus themes with
+day/night switching, <code class="code">fido-vertical-mode</code> and plain keymap help.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Permission-warnings">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Documents-will-not-open" rel="next">Documents will not open</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Offline-fallback" rel="prev">Offline fallback</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Permission-warnings-1"><span>6.3 Permission warnings<a class="copiable-link" href="#Permission-warnings-1"> &para;</a></span></h3>
+
+<p>If Niori reports a loose data directory on open, either let it tighten
+the directory (the default, <code class="code">niori-store-tighten-data-directory</code>
+<code class="code">t</code>), or, if you share the directory on purpose, set the option to
+<code class="code">advise</code> or <code class="code">nil</code> and run <kbd class="kbd">M-x
+niori-store-secure-data-directory</kbd> whenever you want it fixed
+(see <a class="pxref" href="Data-and-Privacy.html#File-permissions">File permissions</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Documents-will-not-open">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Spell_002dchecking-does-not-start" rel="next">Spell-checking does not start</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Permission-warnings" rel="prev">Permission warnings</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Documents-will-not-open-1"><span>6.4 Documents will not open<a class="copiable-link" href="#Documents-will-not-open-1"> &para;</a></span></h3>
+
+<p>PDFs open with <code class="code">doc-view</code> and images with <code class="code">image-mode</code>; other
+formats (DOCX, XLSX, &hellip;) go to the external opener: the program in
+<code class="code">niori-attachments-external-opener</code>, which defaults to
+<code class="command">xdg-open</code> on GNU/Linux, <code class="command">open</code> on macOS, and
+<code class="code">w32-shell-execute</code> on MS-Windows.  If nothing happens, check that
+the opener matches your system (see <a class="pxref" href="Configuration.html#Variable-reference">Variable reference</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Spell_002dchecking-does-not-start">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Encrypted-export-fails" rel="next">Encrypted export fails</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Documents-will-not-open" rel="prev">Documents will not open</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Spell_002dchecking-does-not-start-1"><span>6.5 Spell-checking does not start<a class="copiable-link" href="#Spell_002dchecking-does-not-start-1"> &para;</a></span></h3>
+
+<p>Letters are spell-checked with <code class="code">flyspell</code> only when a
+<code class="command">hunspell</code> or <code class="command">aspell</code> binary exists;
+<code class="code">niori-letter-flyspell</code> defaults to <code class="code">auto</code>, which enables
+checking only in that case (see <a class="pxref" href="Using-Niori.html#Visits-and-letters">Visits and letters</a>).  Install
+either binary to get spell-checking.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Encrypted-export-fails">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#FHIR-retrieval-fails" rel="next">FHIR retrieval fails</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Spell_002dchecking-does-not-start" rel="prev">Spell-checking does not start</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Encrypted-export-fails-1"><span>6.6 Encrypted export fails<a class="copiable-link" href="#Encrypted-export-fails-1"> &para;</a></span></h3>
+
+<p>Encrypted Org export needs two things: <code class="command">gpg</code> installed, and at
+least one key in <code class="code">niori-encryption-recipients</code>.  Remember that
+encryption is requested with a prefix argument (<kbd class="kbd">C-u C-c M E o</kbd>);
+without it, the export is written in plain Org (see <a class="pxref" href="Data-and-Privacy.html#Encryption">Encryption</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="FHIR-retrieval-fails">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Orphaned-attachments" rel="next">Orphaned attachments</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Encrypted-export-fails" rel="prev">Encrypted export fails</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="FHIR-retrieval-fails-1"><span>6.7 FHIR retrieval fails<a class="copiable-link" href="#FHIR-retrieval-fails-1"> &para;</a></span></h3>
+
+<p><kbd class="kbd">M-x niori-fhir-fetch</kbd> needs <code class="code">niori-fhir-server-url</code> and a
+bearer token in <code class="code">auth-source</code> for the server&rsquo;s host: a
+<samp class="file">.authinfo</samp> line such as <code class="code">machine fhir.example.com secret
+TOKEN</code> (see <a class="pxref" href="Data-and-Privacy.html#Network-access">Network access</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Orphaned-attachments">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Key-binding-conflicts" rel="next">Key binding conflicts</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#FHIR-retrieval-fails" rel="prev">FHIR retrieval fails</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Orphaned-attachments-1"><span>6.8 Orphaned attachments<a class="copiable-link" href="#Orphaned-attachments-1"> &para;</a></span></h3>
+
+<p>Deleting a record keeps its files on purpose (see <a class="pxref" href="Data-and-Privacy.html#Attachment-safety">Attachment safety</a>), so documents can outlive their record.  <kbd class="kbd">M-x
+niori-attachments-check</kbd> lists missing files and orphans; <kbd class="kbd">M-x
+niori-attachments-purge-orphans</kbd> removes the orphans.  Files still
+referenced by another record are never removed.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Key-binding-conflicts">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Restoring-a-database" rel="next">Restoring a database</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Orphaned-attachments" rel="prev">Orphaned attachments</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Key-binding-conflicts-1"><span>6.9 Key binding conflicts<a class="copiable-link" href="#Key-binding-conflicts-1"> &para;</a></span></h3>
+
+<p>The <kbd class="kbd">C-c M</kbd> prefix was chosen to avoid collisions with other
+packages that use popular prefixes (for instance <kbd class="kbd">C-c n</kbd>, used by
+deft).  <code class="code">niori-mode</code> is a global minor mode with zero footprint
+until you run <kbd class="kbd">M-x niori</kbd>.  If another package shadows one of the
+bindings, <kbd class="kbd">C-c M C-h</kbd> shows the full keymap overview
+(see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Restoring-a-database">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Key-binding-conflicts" rel="prev">Key binding conflicts</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Troubleshooting" rel="up">Troubleshooting</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Restoring-a-database-1"><span>6.10 Restoring a database<a class="copiable-link" href="#Restoring-a-database-1"> &para;</a></span></h3>
+
+<p><kbd class="kbd">C-c M b</kbd> writes timestamped copies into <samp class="file">backups/</samp>
+(see <a class="pxref" href="Using-Niori.html#Backups">Backups</a>).  To restore one, close the database first with
+<kbd class="kbd">M-x niori-store-close</kbd>, copy the backup over <samp class="file">niori.db</samp> in
+the data directory, and start Niori again.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Introduction-to-the-Emacs-way.html#Introduction-to-the-Emacs-way" rel="next">Introduction to the Emacs Way</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Data-and-Privacy.html#Data-and-Privacy" rel="prev">Data and Privacy</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

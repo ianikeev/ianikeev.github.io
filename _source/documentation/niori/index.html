@@ -1,12 +1,117 @@
 ---
-title: Niori documentation
-description: Documentation for the Niori medical information manager.
+title: "Niori"
+description: "Documentation for the Niori medical information manager."
 layout: base.html
 permalink: /documentation/niori/
 ---
 
 <main class="grid">
-  <article class="line-length-lg niori-manual">
-    {% include "niori-manual.html" %}
-  </article>
+    <article class="line-length-lg texinfo-manual">
+<div class="top-level-extent" id="Top">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Overview.html#Overview" rel="next">Overview</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h1 class="top" id="Niori"><span>Niori<a class="copiable-link" href="#Niori"> &para;</a></span></h1>
+
+<p>Niori is a medical information manager. This manual documents its
+installation, configuration, features and operation.
+</p>
+<p>If Emacs is new to you, start with <a class="ref" href="Introduction-to-the-Emacs-way.html#Introduction-to-the-Emacs-way">Introduction to the Emacs Way</a>
+(Appendix A): it explains how the key bindings in this manual are
+written, the words Emacs uses for everyday things, and what GPG and
+EasyPG are.  If you are already familiar with Emacs, you can skip this
+appendix.  For more about Emacs itself, see
+<a class="uref" href="https://www.gnu.org/software/emacs/">the GNU Emacs web site</a>.
+</p>
+<p>Copyright &copy; 2026 Igor Anikeev.
+</p>
+<p>This manual documents Niori, a medical information manager.
+</p>
+
+<div class="region-contents" id="SEC_Contents">
+<h2 class="contents-heading">Table of Contents</h2>
+
+<div class="contents">
+
+<ul class="toc-numbered-mark">
+  <li><a id="toc-Overview" href="Overview.html#Overview">1 Overview</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-What-is-Niori" href="Overview.html#What-is-Niori">1.1 What is Niori</a></li>
+    <li><a id="toc-Features" href="Overview.html#Features">1.2 Features</a></li>
+    <li><a id="toc-Requirements" href="Overview.html#Requirements">1.3 Requirements</a></li>
+    <li><a id="toc-Concepts" href="Overview.html#Concepts">1.4 Concepts</a></li>
+  </ul></li>
+  <li><a id="toc-Installation" href="Installation.html#Installation">2 Installation</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Installing-as-a-package" href="Installation.html#Installing-as-a-package">2.1 Installing as a package</a></li>
+    <li><a id="toc-Installing-as-a-standalone-application" href="Installation.html#Installing-as-a-standalone-application">2.2 Installing as a standalone application</a></li>
+    <li><a id="toc-First-run" href="Installation.html#First-run">2.3 First run</a></li>
+    <li><a id="toc-Upgrading" href="Installation.html#Upgrading">2.4 Upgrading</a></li>
+  </ul></li>
+  <li><a id="toc-Using-Niori" href="Using-Niori.html#Using-Niori">3 Using Niori</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Starting-out" href="Using-Niori.html#Starting-out">3.1 Starting out</a></li>
+    <li><a id="toc-The-dashboard" href="Using-Niori.html#The-dashboard">3.2 The dashboard</a></li>
+    <li><a id="toc-Rosters" href="Using-Niori.html#Rosters">3.3 Rosters</a></li>
+    <li><a id="toc-Forms" href="Using-Niori.html#Forms">3.4 Forms</a></li>
+    <li><a id="toc-Detail-views" href="Using-Niori.html#Detail-views">3.5 Detail views</a></li>
+    <li><a id="toc-Medications" href="Using-Niori.html#Medications">3.6 Medications</a></li>
+    <li><a id="toc-Visits-and-letters" href="Using-Niori.html#Visits-and-letters">3.7 Visits and letters</a></li>
+    <li><a id="toc-Lab-tests" href="Using-Niori.html#Lab-tests">3.8 Lab tests</a></li>
+    <li><a id="toc-Vaccinations" href="Using-Niori.html#Vaccinations">3.9 Vaccinations</a></li>
+    <li><a id="toc-Documents" href="Using-Niori.html#Documents">3.10 Documents</a></li>
+    <li><a id="toc-Exporting-data" href="Using-Niori.html#Exporting-data">3.11 Exporting data</a></li>
+    <li><a id="toc-History-and-revisions" href="Using-Niori.html#History-and-revisions">3.12 History and revisions</a></li>
+    <li><a id="toc-Backups" href="Using-Niori.html#Backups">3.13 Backups</a></li>
+    <li><a id="toc-FHIR-interoperability" href="Using-Niori.html#FHIR-interoperability">3.14 FHIR interoperability</a></li>
+  </ul></li>
+  <li><a id="toc-Configuration" href="Configuration.html#Configuration">4 Configuration</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Customizing-Niori" href="Configuration.html#Customizing-Niori">4.1 Customizing Niori</a></li>
+    <li><a id="toc-Variable-reference" href="Configuration.html#Variable-reference">4.2 Variable reference</a></li>
+    <li><a id="toc-Environment-variables" href="Configuration.html#Environment-variables">4.3 Environment variables</a></li>
+    <li><a id="toc-Appearance" href="Configuration.html#Appearance">4.4 Appearance</a></li>
+    <li><a id="toc-Text-size" href="Configuration.html#Text-size">4.5 Text size</a></li>
+    <li><a id="toc-Optional-integrations" href="Configuration.html#Optional-integrations">4.6 Optional integrations</a></li>
+  </ul></li>
+  <li><a id="toc-Data-and-Privacy" href="Data-and-Privacy.html#Data-and-Privacy">5 Data and Privacy</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-The-data-directory" href="Data-and-Privacy.html#The-data-directory">5.1 The data directory</a></li>
+    <li><a id="toc-File-permissions" href="Data-and-Privacy.html#File-permissions">5.2 File permissions</a></li>
+    <li><a id="toc-Revisions-and-audit-trail" href="Data-and-Privacy.html#Revisions-and-audit-trail">5.3 Revisions and audit trail</a></li>
+    <li><a id="toc-Backups-and-relocation" href="Data-and-Privacy.html#Backups-and-relocation">5.4 Backups and relocation</a></li>
+    <li><a id="toc-Attachment-safety" href="Data-and-Privacy.html#Attachment-safety">5.5 Attachment safety</a></li>
+    <li><a id="toc-Encryption" href="Data-and-Privacy.html#Encryption">5.6 Encryption</a></li>
+    <li><a id="toc-Network-access" href="Data-and-Privacy.html#Network-access">5.7 Network access</a></li>
+    <li><a id="toc-Schema-migrations" href="Data-and-Privacy.html#Schema-migrations">5.8 Schema migrations</a></li>
+  </ul></li>
+  <li><a id="toc-Troubleshooting" href="Troubleshooting.html#Troubleshooting">6 Troubleshooting</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-No-SQLite-support" href="Troubleshooting.html#No-SQLite-support">6.1 No SQLite support</a></li>
+    <li><a id="toc-Offline-fallback" href="Troubleshooting.html#Offline-fallback">6.2 Offline fallback</a></li>
+    <li><a id="toc-Permission-warnings" href="Troubleshooting.html#Permission-warnings">6.3 Permission warnings</a></li>
+    <li><a id="toc-Documents-will-not-open" href="Troubleshooting.html#Documents-will-not-open">6.4 Documents will not open</a></li>
+    <li><a id="toc-Spell_002dchecking-does-not-start" href="Troubleshooting.html#Spell_002dchecking-does-not-start">6.5 Spell-checking does not start</a></li>
+    <li><a id="toc-Encrypted-export-fails" href="Troubleshooting.html#Encrypted-export-fails">6.6 Encrypted export fails</a></li>
+    <li><a id="toc-FHIR-retrieval-fails" href="Troubleshooting.html#FHIR-retrieval-fails">6.7 FHIR retrieval fails</a></li>
+    <li><a id="toc-Orphaned-attachments" href="Troubleshooting.html#Orphaned-attachments">6.8 Orphaned attachments</a></li>
+    <li><a id="toc-Key-binding-conflicts" href="Troubleshooting.html#Key-binding-conflicts">6.9 Key binding conflicts</a></li>
+    <li><a id="toc-Restoring-a-database" href="Troubleshooting.html#Restoring-a-database">6.10 Restoring a database</a></li>
+  </ul></li>
+  <li><a id="toc-Introduction-to-the-Emacs-Way" href="Introduction-to-the-Emacs-way.html#Introduction-to-the-Emacs-way">Appendix A Introduction to the Emacs Way</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-How-key-bindings-are-written" href="Introduction-to-the-Emacs-way.html#How-key-bindings-are-written">A.1 How key bindings are written</a></li>
+    <li><a id="toc-A-survival-kit" href="Introduction-to-the-Emacs-way.html#A-survival-kit">A.2 A survival kit</a></li>
+    <li><a id="toc-Words-Emacs-uses" href="Introduction-to-the-Emacs-way.html#Words-Emacs-uses">A.3 Words Emacs uses</a></li>
+    <li><a id="toc-GPG-and-EasyPG" href="Introduction-to-the-Emacs-way.html#GPG-and-EasyPG">A.4 GPG and EasyPG</a></li>
+    <li><a id="toc-Running-without-an-init-file" href="Introduction-to-the-Emacs-way.html#Running-without-an-init-file">A.5 Running without an init file</a></li>
+  </ul></li>
+  <li><a id="toc-Index" href="Index.html" rel="index">Index</a></li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Overview.html#Overview" rel="next">Overview</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
 </main>

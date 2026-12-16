@@ -1,0 +1,234 @@
+---
+title: "Configuration"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Configuration.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Configuration">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Data-and-Privacy.html#Data-and-Privacy" rel="next">Data and Privacy</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Using-Niori.html#Using-Niori" rel="prev">Using Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="chapter" id="Configuration-1"><span>4 Configuration<a class="copiable-link" href="#Configuration-1"> &para;</a></span></h2>
+
+<p>This chapter documents application settings and configuration files.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Customizing-Niori">Customizing Niori</a></li>
+<li><a href="#Variable-reference">Variable reference</a></li>
+<li><a href="#Environment-variables">Environment variables</a></li>
+<li><a href="#Appearance">Appearance</a></li>
+<li><a href="#Text-size">Text size</a></li>
+<li><a href="#Optional-integrations">Optional integrations</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Customizing-Niori">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Variable-reference" rel="next">Variable reference</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Configuration" rel="up">Configuration</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Customizing-Niori-1"><span>4.1 Customizing Niori<a class="copiable-link" href="#Customizing-Niori-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-customization"></a>
+<p>All user options live in the <code class="code">niori</code> customization group: type
+<kbd class="kbd">M-x customize-group RET niori RET</kbd> to browse them with
+descriptions and types, or set them with <code class="code">setq</code> in your init
+file.  There is no configuration file of Niori&rsquo;s own to edit.  The
+standalone application runs without an init file; it is configured
+through its built-in defaults and the environment variables
+(see <a class="pxref" href="#Environment-variables">Environment variables</a>).
+</p>
+<p>When Niori runs inside your Emacs it never touches your theme or your
+fonts; the appearance layer only activates for the standalone
+application (see <a class="pxref" href="#Appearance">Appearance</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Variable-reference">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Environment-variables" rel="next">Environment variables</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Customizing-Niori" rel="prev">Customizing Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Configuration" rel="up">Configuration</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Variable-reference-1"><span>4.2 Variable reference<a class="copiable-link" href="#Variable-reference-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-variables"></a>
+<a class="index-entry-id" id="index-user-options"></a>
+<p>The essentials, all in the <code class="code">niori</code> group:
+</p>
+<dl class="table">
+<dt><a id="index-niori_002ddata_002ddirectory"></a><span><code class="code">niori-data-directory</code><a class="copiable-link" href="#index-niori_002ddata_002ddirectory"> &para;</a></span></dt>
+<dd><p>The data directory: database, documents, backups, exports.  Default
+<samp class="file">~/.local/share/niori</samp>, subject to the environment
+(see <a class="pxref" href="#Environment-variables">Environment variables</a>).
+</p></dd>
+<dt><a id="index-niori_002ddata_002dfile"></a><span><code class="code">niori-data-file</code><a class="copiable-link" href="#index-niori_002ddata_002dfile"> &para;</a></span></dt>
+<dd><p>Default <code class="code">nil</code>, meaning the database lives inside the data
+directory.  An absolute path here puts the database elsewhere.
+</p></dd>
+<dt><a id="index-niori_002ddocuments_002ddirectory"></a><span><code class="code">niori-documents-directory</code><a class="copiable-link" href="#index-niori_002ddocuments_002ddirectory"> &para;</a></span></dt>
+<dd><p>Default <code class="code">nil</code>, meaning attached documents live inside the data
+directory.  An absolute path here puts them elsewhere.
+</p></dd>
+<dt><a id="index-niori_002dattachments_002dimport_002dmethod"></a><span><code class="code">niori-attachments-import-method</code><a class="copiable-link" href="#index-niori_002dattachments_002dimport_002dmethod"> &para;</a></span></dt>
+<dd><p>How an attached file enters the data directory: <code class="code">copy</code> (default),
+<code class="code">move</code> or <code class="code">symlink</code>.
+</p></dd>
+<dt><a id="index-niori_002dattachments_002dexternal_002dopener"></a><span><code class="code">niori-attachments-external-opener</code><a class="copiable-link" href="#index-niori_002dattachments_002dexternal_002dopener"> &para;</a></span></dt>
+<dd><p>External viewer for formats Emacs cannot display: <code class="command">xdg-open</code> on
+GNU/Linux, <code class="command">open</code> on macOS; MS-Windows uses
+<code class="code">w32-shell-execute</code>.
+</p></dd>
+<dt><a id="index-niori_002dstore_002dtighten_002ddata_002ddirectory"></a><span><code class="code">niori-store-tighten-data-directory</code><a class="copiable-link" href="#index-niori_002dstore_002dtighten_002ddata_002ddirectory"> &para;</a></span></dt>
+<dd><p>What happens on open when other users can reach the data directory:
+<code class="code">t</code> (default) tightens it to owner-only, <code class="code">advise</code> keeps your
+modes but reports once per session, <code class="code">nil</code> stays silent
+(see <a class="pxref" href="Data-and-Privacy.html#File-permissions">File permissions</a>).
+</p></dd>
+<dt><a id="index-niori_002dstore_002dkeep_002drevisions"></a><span><code class="code">niori-store-keep-revisions</code><a class="copiable-link" href="#index-niori_002dstore_002dkeep_002drevisions"> &para;</a></span></dt>
+<dd><p>Keep the revision audit trail; default <code class="code">t</code> (see <a class="pxref" href="Data-and-Privacy.html#Revisions-and-audit-trail">Revisions and audit trail</a>).
+</p></dd>
+<dt><a id="index-niori_002dvisits_002dupcoming_002ddays"></a><span><code class="code">niori-visits-upcoming-days</code><a class="copiable-link" href="#index-niori_002dvisits_002dupcoming_002ddays"> &para;</a></span></dt>
+<dd><p>Dashboard window for upcoming visits; default 30.
+</p></dd>
+<dt><a id="index-niori_002dvaccinations_002ddue_002ddays"></a><span><code class="code">niori-vaccinations-due-days</code><a class="copiable-link" href="#index-niori_002dvaccinations_002ddue_002ddays"> &para;</a></span></dt>
+<dd><p>Dashboard window for boosters due; default 90.
+</p></dd>
+<dt><a id="index-niori_002dletter_002dflyspell"></a><span><code class="code">niori-letter-flyspell</code><a class="copiable-link" href="#index-niori_002dletter_002dflyspell"> &para;</a></span></dt>
+<dd><p>Whether letters are spell-checked; default <code class="code">auto</code>, which enables
+checking when a spell-checking binary exists (see <a class="pxref" href="Using-Niori.html#Visits-and-letters">Visits and letters</a>).
+</p></dd>
+<dt><a id="index-niori_002dencryption_002drecipients"></a><span><code class="code">niori-encryption-recipients</code><a class="copiable-link" href="#index-niori_002dencryption_002drecipients"> &para;</a></span></dt>
+<dd><p>GPG keys for encrypted exports; default <code class="code">nil</code>
+(see <a class="pxref" href="Data-and-Privacy.html#Encryption">Encryption</a>).
+</p></dd>
+<dt><a id="index-niori_002dfhir_002dserver_002durl"></a><span><code class="code">niori-fhir-server-url</code><a class="copiable-link" href="#index-niori_002dfhir_002dserver_002durl"> &para;</a></span></dt>
+<dd><p>Base URL of a FHIR server for retrieval; default <code class="code">nil</code>
+(see <a class="pxref" href="Using-Niori.html#FHIR-interoperability">FHIR interoperability</a>).
+</p></dd>
+<dt><a id="index-niori_002dappearance_002dmanage"></a><span><code class="code">niori-appearance-manage</code><a class="copiable-link" href="#index-niori_002dappearance_002dmanage"> &para;</a></span></dt>
+<dd><p>Whether Niori manages theme and font; default <code class="code">nil</code>, <code class="code">t</code> in
+the standalone application (see <a class="pxref" href="#Appearance">Appearance</a>).
+</p></dd>
+<dt><a id="index-niori_002dappearance_002dfont_002dfamily"></a><span><code class="code">niori-appearance-font-family</code><a class="copiable-link" href="#index-niori_002dappearance_002dfont_002dfamily"> &para;</a></span></dt>
+<dd><p>Monospaced font used when the appearance layer manages fonts;
+auto-detected by default.
+</p></dd>
+<dt><a id="index-niori_002dstandalone_002dcua"></a><span><code class="code">niori-standalone-cua</code><a class="copiable-link" href="#index-niori_002dstandalone_002dcua"> &para;</a></span></dt>
+<dd><p>Set to <code class="code">t</code> to give standalone users the usual CUA cut/copy/paste
+bindings (see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>).
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Environment-variables">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Appearance" rel="next">Appearance</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Variable-reference" rel="prev">Variable reference</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Configuration" rel="up">Configuration</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Environment-variables-1"><span>4.3 Environment variables<a class="copiable-link" href="#Environment-variables-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-environment-variables"></a>
+<p>Two environment variables matter most:
+</p>
+<dl class="table">
+<dt><code class="env">NIORI_DATA_DIR</code></dt>
+<dd><p>Overrides <code class="code">niori-data-directory</code>.  Useful for the standalone
+application, which has no init file to customize.
+</p></dd>
+<dt><code class="env">NIORI_NO_NET</code></dt>
+<dd><p>Set to <code class="code">1</code> to make the standalone bootstrap skip all package
+installation and always start offline.
+</p></dd>
+</dl>
+
+<p>The data directory itself resolves in this order: <code class="env">$NIORI_DATA_DIR</code>
+when set; otherwise <samp class="file">$XDG_DATA_HOME/niori</samp> (usually
+<samp class="file">~/.local/share/niori</samp>); on MS-Windows, <samp class="file">%LOCALAPPDATA%\niori</samp>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Appearance">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Text-size" rel="next">Text size</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Environment-variables" rel="prev">Environment variables</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Configuration" rel="up">Configuration</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Appearance-1"><span>4.4 Appearance<a class="copiable-link" href="#Appearance-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-appearance"></a>
+<a class="index-entry-id" id="index-themes"></a>
+<p>Inside your Emacs, Niori never touches your theme or your fonts:
+<code class="code">niori-appearance-manage</code> is <code class="code">nil</code> by default and the
+appearance layer stays out of the way.  It only activates for the
+standalone application, which presents a complete, coherent look on its
+own.  There it prefers the GNU ELPA <code class="code">auto-dark</code> package, switching
+between the <code class="code">modus-operandi</code> and <code class="code">modus-vivendi</code> themes with
+the day/night cycle, and <code class="code">fontaine</code> for font presets, with
+built-in fallbacks when those packages are not available.  The font
+family is auto-detected; set <code class="code">niori-appearance-font-family</code> to
+override it.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Text-size">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Optional-integrations" rel="next">Optional integrations</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Appearance" rel="prev">Appearance</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Configuration" rel="up">Configuration</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Text-size-1"><span>4.5 Text size<a class="copiable-link" href="#Text-size-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-text-scale"></a>
+<a class="index-entry-id" id="index-font-size"></a>
+<p>Once <code class="code">niori-mode</code> is enabled (<kbd class="kbd">M-x niori</kbd>, see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>), the application follows the usual desktop zoom keys: <kbd class="kbd">C-=</kbd>
+and <kbd class="kbd">C-+</kbd> make the text larger, <kbd class="kbd">C--</kbd> makes it smaller.  Repeat
+a key to keep growing or shrinking.  The keys work in every buffer,
+because <code class="code">niori-mode</code> is a global minor mode; the scale itself is a
+per-buffer setting, so a roster, the dashboard and a letter each keep
+their own size.
+</p>
+<dl class="table">
+<dt><a class="index-entry-id" id="index-C_002d_002b"></a>
+<a id="index-C_002d_003d"></a><span><kbd class="kbd">C-=</kbd><a class="copiable-link" href="#index-C_002d_003d"> &para;</a></span></dt>
+<dt><kbd class="kbd">C-+</kbd></dt>
+<dd><p>Increase the text size of the current buffer.
+</p></dd>
+<dt><a id="index-C_002d_002d"></a><span><kbd class="kbd">C--</kbd><a class="copiable-link" href="#index-C_002d_002d"> &para;</a></span></dt>
+<dd><p>Decrease the text size of the current buffer.
+</p></dd>
+<dt><a id="index-C_002dx-C_002d0"></a><span><kbd class="kbd">C-x C-0 0</kbd><a class="copiable-link" href="#index-C_002dx-C_002d0"> &para;</a></span></dt>
+<dd><p>Reset the text size of the current buffer to the default
+(<code class="code">text-scale-adjust</code>, built into Emacs).
+</p></dd>
+</dl>
+
+<p>Note that <kbd class="kbd">C--</kbd> shadows the usual negative prefix argument while
+<code class="code">niori-mode</code> is enabled; use <kbd class="kbd">M--</kbd> when a command needs a
+negative argument.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Optional-integrations">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Text-size" rel="prev">Text size</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Configuration" rel="up">Configuration</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Optional-integrations-1"><span>4.6 Optional integrations<a class="copiable-link" href="#Optional-integrations-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-integrations"></a>
+<p>Niori prefers mature Emacs components over new code, and every optional
+integration is guarded at runtime: absence is a graceful downgrade, not
+an error.  When installed, the following light up automatically:
+</p>
+<ul class="itemize mark-bullet">
+<li><code class="code">transient</code>: the <kbd class="kbd">C-c M ?</kbd> command menu, runtime-defined, with
+a fallback when absent;
+</li><li><code class="code">which-key</code>: keymap discoverability (built into Emacs 30, GNU ELPA
+otherwise);
+</li><li><code class="code">vertico</code>, <code class="code">consult</code>, <code class="code">orderless</code>: completion in the
+standalone application, auto-installed when online, with
+<code class="code">fido-vertical-mode</code> as the fallback;
+</li><li><code class="code">yasnippet</code>: letter templates from <samp class="file">snippets/</samp>;
+</li><li><code class="code">csv-mode</code>: CSV exports open in it automatically;
+</li><li><code class="code">org-ql</code>: structured queries over exported Org archives.
+</li></ul>
+
+<p>MELPA-only packages are never hard requirements: the package header
+lists GNU ELPA dependencies only (see <a class="pxref" href="Overview.html#Requirements">Requirements</a>).
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Data-and-Privacy.html#Data-and-Privacy" rel="next">Data and Privacy</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Using-Niori.html#Using-Niori" rel="prev">Using Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

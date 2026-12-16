@@ -1,0 +1,240 @@
+---
+title: "Data and Privacy"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Data-and-Privacy.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Data-and-Privacy">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Troubleshooting.html#Troubleshooting" rel="next">Troubleshooting</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Configuration.html#Configuration" rel="prev">Configuration</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="chapter" id="Data-and-Privacy-1"><span>5 Data and Privacy<a class="copiable-link" href="#Data-and-Privacy-1"> &para;</a></span></h2>
+
+<p>This chapter describes how Niori stores and handles information.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#The-data-directory">The data directory</a></li>
+<li><a href="#File-permissions">File permissions</a></li>
+<li><a href="#Revisions-and-audit-trail">Revisions and audit trail</a></li>
+<li><a href="#Backups-and-relocation">Backups and relocation</a></li>
+<li><a href="#Attachment-safety">Attachment safety</a></li>
+<li><a href="#Encryption">Encryption</a></li>
+<li><a href="#Network-access">Network access</a></li>
+<li><a href="#Schema-migrations">Schema migrations</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="The-data-directory">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#File-permissions" rel="next">File permissions</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="The-data-directory-1"><span>5.1 The data directory<a class="copiable-link" href="#The-data-directory-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-data-directory"></a>
+<p>Everything Niori writes lives in one directory you choose&mdash;the unit of
+backup, sync and relocation.  Its location resolves to
+<code class="env">$NIORI_DATA_DIR</code> when set, otherwise to <samp class="file">$XDG_DATA_HOME/niori</samp>
+(usually <samp class="file">~/.local/share/niori</samp>), or <samp class="file">%LOCALAPPDATA%\niori</samp> on
+MS-Windows (see <a class="pxref" href="Configuration.html#Environment-variables">Environment variables</a>):
+</p>
+<div class="example">
+<pre class="example-preformatted">~/.local/share/niori/
+|-- .niori-data          layout marker (&quot;layout-version: 1&quot;)
+|-- niori.db             the database
+|-- documents/           attached files, one folder per record
+|   `-- visits/42/2026-11-20-lab-report.pdf
+|-- backups/             timestamped database copies
+|-- exports/             Org / CSV / FHIR output
+`-- letters/             reserved for saved letters
+</pre></div>
+
+<p>The <code class="code">attachments</code> table stores paths <em class="emph">relative</em> to the
+documents directory (<samp class="file">visits/42/2026-11-20-lab-report.pdf</samp>), plus
+title, size, MIME type and SHA-256 checksum (see <a class="pxref" href="#Attachment-safety">Attachment safety</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="File-permissions">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Revisions-and-audit-trail" rel="next">Revisions and audit trail</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#The-data-directory" rel="prev">The data directory</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="File-permissions-1"><span>5.2 File permissions<a class="copiable-link" href="#File-permissions-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-permissions"></a>
+<a class="index-entry-id" id="index-file-permissions"></a>
+<p>On POSIX systems everything Niori writes is owner-only: the directory
+itself (mode <code class="code">0700</code>, re-applied on every open&mdash;you are told when
+an existing loose directory is tightened), the documents inside it, the
+database, the backups and exports, and the <samp class="file">-journal</samp>,
+<samp class="file">-wal</samp> and <samp class="file">-shm</samp> files SQLite keeps beside the database.
+Those sidecar files are created while the process umask is narrowed, so
+they are private from the instant they exist, instead of needing a
+<code class="command">chmod</code> that would come too late.
+</p>
+<p>On MS-Windows none of that means anything: Emacs maps <code class="code">chmod</code> to
+the read-only attribute there, so Niori performs no mode changes at all
+and leaves protection to the NTFS permissions of the directory&mdash;which
+is why the default is the per-user <samp class="file">%LOCALAPPDATA%</samp> folder rather
+than <samp class="file">~/.local</samp>.
+</p>
+<p>If you share the directory on purpose,
+<code class="code">niori-store-tighten-data-directory</code> decides what happens:
+</p>
+<dl class="table">
+<dt><code class="code">t</code> (default)</dt>
+<dd><p>re-apply mode <code class="code">0700</code> on open and say so in one line;
+</p></dd>
+<dt><code class="code">advise</code></dt>
+<dd><p>keep your modes, report once per session and name the fix;
+</p></dd>
+<dt><code class="code">nil</code></dt>
+<dd><p>keep your modes, say nothing.
+</p></dd>
+</dl>
+
+<p>In the latter two cases, <kbd class="kbd">M-x niori-store-secure-data-directory</kbd>
+fixes the tree on demand, regardless of the policy.  It never follows
+symbolic links, so a document imported with the opt-in <code class="code">symlink</code>
+method keeps the permissions of the file you own elsewhere.  A
+deliberately shared folder&mdash;a family NAS, a group-readable backup
+volume&mdash;can therefore stay shared without being silently overridden on
+every open.
+</p>
+<p>Write-ahead logging is deliberately not enabled: the data directory is
+meant to be synced as a whole, and a live <samp class="file">-wal</samp> file on a
+Syncthing or network folder is a corruption source rather than a
+performance win.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Revisions-and-audit-trail">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Backups-and-relocation" rel="next">Backups and relocation</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#File-permissions" rel="prev">File permissions</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Revisions-and-audit-trail-1"><span>5.3 Revisions and audit trail<a class="copiable-link" href="#Revisions-and-audit-trail-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-revisions"></a>
+<a class="index-entry-id" id="index-audit-trail"></a>
+<p>Medical data is edited rarely, but mistakes matter.  Every update or
+delete first snapshots the previous record, as JSON, into the
+<code class="code">revisions</code> table: a real audit trail inside the same database
+file, at the cost of one JSON write per change.  The behaviour is
+controlled by <code class="code">niori-store-keep-revisions</code> (default <code class="code">t</code>).
+</p>
+<p>To inspect a change, <kbd class="kbd">D</kbd> in a roster or <kbd class="kbd">C-c M D</kbd> diffs the
+record against its previous revision with <code class="code">ediff</code>
+(see <a class="pxref" href="Using-Niori.html#History-and-revisions">History and revisions</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Backups-and-relocation">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Attachment-safety" rel="next">Attachment safety</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Revisions-and-audit-trail" rel="prev">Revisions and audit trail</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Backups-and-relocation-1"><span>5.4 Backups and relocation<a class="copiable-link" href="#Backups-and-relocation-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-relocation"></a>
+<a class="index-entry-id" id="index-niori_002dstore_002dswitch_002ddata_002ddirectory"></a>
+<p><kbd class="kbd">C-c M b</kbd> writes a timestamped copy of the database into
+<samp class="file">backups/</samp> (see <a class="pxref" href="Using-Niori.html#Backups">Backups</a>); keep a copy on offline media.
+Because attaching copies files by default, the data directory is a
+complete copy of the record, and &ldquo;back up this folder&rdquo; is sufficient
+advice.
+</p>
+<p>Moving an installation is a directory move plus <kbd class="kbd">M-x
+niori-store-switch-data-directory</kbd>: the command closes the connection,
+re-points <code class="code">niori-data-directory</code>, reopens the database (running
+migrations) and refreshes open buffers.  It asks before adopting a
+folder that holds no Niori data yet, and keeps using the old directory
+if the new one cannot be opened.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Attachment-safety">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Encryption" rel="next">Encryption</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Backups-and-relocation" rel="prev">Backups and relocation</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Attachment-safety-1"><span>5.5 Attachment safety<a class="copiable-link" href="#Attachment-safety-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-attachments_002c-safety"></a>
+<p>Documents are treated with care:
+</p>
+<ul class="itemize mark-bullet">
+<li>Paths are stored relative to the documents directory, and expanding a
+stored path refuses anything that would escape it, so a hand-edited row
+cannot turn into an arbitrary file read.
+</li><li>Attaching <em class="emph">copies</em> the file by default (the original stays where
+it was); <code class="code">niori-attachments-import-method</code> allows <code class="code">move</code> and
+<code class="code">symlink</code> for large scans, at the cost of no longer being
+self-contained.
+</li><li>Detaching asks before removing a file, and never removes one another
+row still points at.
+</li><li>Deleting a <em class="emph">record</em> asks first and keeps the files.
+<kbd class="kbd">M-x niori-attachments-check</kbd> lists missing files and documents
+orphaned by a deleted record; <kbd class="kbd">M-x niori-attachments-purge-orphans</kbd>
+cleans the orphans up.
+</li></ul>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Encryption">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Network-access" rel="next">Network access</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Attachment-safety" rel="prev">Attachment safety</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Encryption-1"><span>5.6 Encryption<a class="copiable-link" href="#Encryption-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-encryption"></a>
+<p>The Org export can be encrypted with EasyPG: invoke it with a prefix
+argument, <kbd class="kbd">C-u C-c M E o</kbd>, and it is encrypted to the keys in
+<code class="code">niori-encryption-recipients</code>.  The <code class="command">gpg</code> prerequisite is
+listed in <a class="ref" href="Overview.html#Requirements">Requirements</a>; what GPG and EasyPG actually are is
+explained in <a class="ref" href="Introduction-to-the-Emacs-way.html#GPG-and-EasyPG">GPG and EasyPG</a>, written for readers meeting them
+for the first time.
+</p>
+<p>If you keep narrative notes in Org files instead, the built-in
+<code class="code">org-crypt</code> encrypts subtrees on save&mdash;Niori stays out of the way
+of both styles.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Network-access">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Schema-migrations" rel="next">Schema migrations</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Encryption" rel="prev">Encryption</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Network-access-1"><span>5.7 Network access<a class="copiable-link" href="#Network-access-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-privacy"></a>
+<a class="index-entry-id" id="index-network"></a>
+<p>Nothing leaves your machine unless you call the FHIR client.  There is
+no telemetry and no sync service; the data directory is offline by
+default.
+</p>
+<p>For FHIR retrieval, set <code class="code">niori-fhir-server-url</code> to the server&rsquo;s
+base URL and keep the bearer token in <code class="code">auth-source</code>&mdash;a line like
+the following in <samp class="file">.authinfo</samp>:
+</p>
+<div class="example">
+<pre class="example-preformatted">machine fhir.example.com secret TOKEN
+</pre></div>
+
+<p>Then <kbd class="kbd">M-x niori-fhir-fetch</kbd> issues authenticated requests with the
+built-in <code class="code">url</code> library and returns parsed JSON
+(see <a class="pxref" href="Using-Niori.html#FHIR-interoperability">FHIR interoperability</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Schema-migrations">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Network-access" rel="prev">Network access</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Data-and-Privacy" rel="up">Data and Privacy</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Schema-migrations-1"><span>5.8 Schema migrations<a class="copiable-link" href="#Schema-migrations-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-schema-migrations"></a>
+<p>Schema changes run through numbered migrations recorded in the
+<code class="code">schema_migrations</code> table.  A new version upgrades the database in
+place; new tables appear on the next open without a migration
+(see <a class="pxref" href="Installation.html#Upgrading">Upgrading</a>).  Table and column names come exclusively from the
+schema registry, and values are always bound parameters, so the query
+surface is injection-safe.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Troubleshooting.html#Troubleshooting" rel="next">Troubleshooting</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Configuration.html#Configuration" rel="prev">Configuration</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

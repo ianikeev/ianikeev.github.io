@@ -7,6 +7,8 @@ permalink: /guides/niori-pdf-user-guide/
 
 <main class="grid">
 
+<article class="line-length-lg">
+
 ## niori-pdf User Guide
 
 A practical, illustrated guide to creating PDF documents with niori-pdf.
@@ -30,5 +32,7 @@ This guide is intended for people who want to create documents rather than devel
 ### Technical reference
 
 For the complete API and implementation reference, see the [niori-pdf technical manual](/documentation/niori-pdf/).
+
+</article>
 
 </main>

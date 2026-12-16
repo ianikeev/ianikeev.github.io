@@ -1,0 +1,420 @@
+---
+title: "Using Niori"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Using-Niori.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Using-Niori">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Configuration.html#Configuration" rel="next">Configuration</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Installation.html#Installation" rel="prev">Installation</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="chapter" id="Using-Niori-1"><span>3 Using Niori<a class="copiable-link" href="#Using-Niori-1"> &para;</a></span></h2>
+
+<p>This chapter explains the application&rsquo;s features and workflows.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#Starting-out">Starting out</a></li>
+<li><a href="#The-dashboard">The dashboard</a></li>
+<li><a href="#Rosters">Rosters</a></li>
+<li><a href="#Forms">Forms</a></li>
+<li><a href="#Detail-views">Detail views</a></li>
+<li><a href="#Medications">Medications</a></li>
+<li><a href="#Visits-and-letters">Visits and letters</a></li>
+<li><a href="#Lab-tests">Lab tests</a></li>
+<li><a href="#Vaccinations">Vaccinations</a></li>
+<li><a href="#Documents">Documents</a></li>
+<li><a href="#Exporting-data">Exporting data</a></li>
+<li><a href="#History-and-revisions">History and revisions</a></li>
+<li><a href="#Backups">Backups</a></li>
+<li><a href="#FHIR-interoperability">FHIR interoperability</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="Starting-out">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#The-dashboard" rel="next">The dashboard</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Starting-out-1"><span>3.1 Starting out<a class="copiable-link" href="#Starting-out-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-niori"></a>
+<a class="index-entry-id" id="index-C_002dc-M"></a>
+<p>Type <kbd class="kbd">M-x niori</kbd> to open the dashboard and enable the key bindings.
+The command turns on <code class="code">niori-mode</code>, a global minor mode, so the
+<kbd class="kbd">C-c M</kbd> prefix works in every buffer; until then Niori has zero
+footprint in your Emacs.  Everything is reachable from the dashboard&rsquo;s
+buttons, or from the keyboard:
+</p>
+<dl class="table">
+<dt><a id="index-C_002dc-M-d"></a><span><kbd class="kbd">C-c M d</kbd><a class="copiable-link" href="#index-C_002dc-M-d"> &para;</a></span></dt>
+<dd><p>Open the dashboard (see <a class="pxref" href="#The-dashboard">The dashboard</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-m"></a><span><kbd class="kbd">C-c M m</kbd><a class="copiable-link" href="#index-C_002dc-M-m"> &para;</a></span></dt>
+<dd><p>Medications roster (see <a class="pxref" href="#Medications">Medications</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-v"></a><span><kbd class="kbd">C-c M v</kbd><a class="copiable-link" href="#index-C_002dc-M-v"> &para;</a></span></dt>
+<dd><p>Visits roster (see <a class="pxref" href="#Visits-and-letters">Visits and letters</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-t"></a><span><kbd class="kbd">C-c M t</kbd><a class="copiable-link" href="#index-C_002dc-M-t"> &para;</a></span></dt>
+<dd><p>Lab tests roster (see <a class="pxref" href="#Lab-tests">Lab tests</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-c"></a><span><kbd class="kbd">C-c M c</kbd><a class="copiable-link" href="#index-C_002dc-M-c"> &para;</a></span></dt>
+<dd><p>Vaccinations roster (see <a class="pxref" href="#Vaccinations">Vaccinations</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-a"></a><span><kbd class="kbd">C-c M a <var class="var">module</var></kbd><a class="copiable-link" href="#index-C_002dc-M-a"> &para;</a></span></dt>
+<dd><p>Start a new record: <kbd class="kbd">C-c M a m</kbd> for a medication, and likewise for
+visits, lab tests and vaccinations (see <a class="pxref" href="#Forms">Forms</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-E"></a><span><kbd class="kbd">C-c M E o</kbd><a class="copiable-link" href="#index-C_002dc-M-E"> &para;</a></span></dt>
+<dt><kbd class="kbd">C-c M E c</kbd></dt>
+<dt><kbd class="kbd">C-c M E j</kbd></dt>
+<dd><p>Export a module as Org, CSV or FHIR JSON (see <a class="pxref" href="#Exporting-data">Exporting data</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-D"></a><span><kbd class="kbd">C-c M D</kbd><a class="copiable-link" href="#index-C_002dc-M-D"> &para;</a></span></dt>
+<dd><p>Diff a record against its last revision (see <a class="pxref" href="#History-and-revisions">History and revisions</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-f"></a><span><kbd class="kbd">C-c M f</kbd><a class="copiable-link" href="#index-C_002dc-M-f"> &para;</a></span></dt>
+<dd><p>Show every document you have attached (see <a class="pxref" href="#Documents">Documents</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-l"></a><span><kbd class="kbd">C-c M l</kbd><a class="copiable-link" href="#index-C_002dc-M-l"> &para;</a></span></dt>
+<dd><p>Compose a letter from a visit (see <a class="pxref" href="#Visits-and-letters">Visits and letters</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-b"></a><span><kbd class="kbd">C-c M b</kbd><a class="copiable-link" href="#index-C_002dc-M-b"> &para;</a></span></dt>
+<dd><p>Back up the database (see <a class="pxref" href="#Backups">Backups</a>).
+</p></dd>
+<dt><a id="index-C_002dc-M-_003f"></a><span><kbd class="kbd">C-c M ?</kbd><a class="copiable-link" href="#index-C_002dc-M-_003f"> &para;</a></span></dt>
+<dd><p>Open the transient command menu (when <code class="code">transient</code> is installed).
+</p></dd>
+<dt><a id="index-C_002dc-M-C_002dh"></a><span><kbd class="kbd">C-c M C-h</kbd><a class="copiable-link" href="#index-C_002dc-M-C_002dh"> &para;</a></span></dt>
+<dd><p>Show a full overview of every Niori key binding.
+</p></dd>
+</dl>
+
+<p>CUA bindings (<kbd class="kbd">C-x</kbd>/<kbd class="kbd">C-c</kbd>/<kbd class="kbd">C-v</kbd> cut/copy/paste) are
+available for standalone users: set <code class="code">niori-standalone-cua</code> to
+<code class="code">t</code>, or type <kbd class="kbd">M-x cua-mode</kbd> anytime.  Text size follows the
+desktop zoom keys <kbd class="kbd">C-=</kbd>, <kbd class="kbd">C-+</kbd> and <kbd class="kbd">C--</kbd> (see <a class="pxref" href="Configuration.html#Text-size">Text size</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="The-dashboard">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Rosters" rel="next">Rosters</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Starting-out" rel="prev">Starting out</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="The-dashboard-1"><span>3.2 The dashboard<a class="copiable-link" href="#The-dashboard-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-dashboard"></a>
+<a class="index-entry-id" id="index-niori_002ddashboard"></a>
+<p>The dashboard is Niori&rsquo;s home screen; <kbd class="kbd">M-x niori-dashboard</kbd> also
+opens it directly.  Each module contributes a section, so one buffer
+shows, at a glance:
+</p>
+<ul class="itemize mark-bullet">
+<li>your active medications;
+</li><li>upcoming visits, within <code class="code">niori-visits-upcoming-days</code> days
+(default 30);
+</li><li>the latest result of each lab test, with abnormal results flagged;
+</li><li>vaccinations whose booster is due or overdue, within
+<code class="code">niori-vaccinations-due-days</code> days (default 90).
+</li></ul>
+
+<p>Entries are buttons: follow one to open the record&rsquo;s detail view.
+After every write, Niori refreshes any open dashboard, roster and
+detail buffers for the affected module, so what you see is always
+current.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Rosters">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Forms" rel="next">Forms</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#The-dashboard" rel="prev">The dashboard</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Rosters-1"><span>3.3 Rosters<a class="copiable-link" href="#Rosters-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-rosters"></a>
+<p>A roster lists all records of one kind in a sortable
+<code class="code">tabulated-list-mode</code> buffer.  Open one from the dashboard or with
+<kbd class="kbd">C-c M m</kbd> (medications), <kbd class="kbd">C-c M v</kbd> (visits), <kbd class="kbd">C-c M t</kbd> (lab
+tests) or <kbd class="kbd">C-c M c</kbd> (vaccinations).
+</p>
+<dl class="table">
+<dt><kbd class="kbd">RET</kbd></dt>
+<dd><p>Open the record under point in its detail view.
+</p></dd>
+<dt><kbd class="kbd">a</kbd></dt>
+<dd><p>Add a new record (the same form as <kbd class="kbd">C-c M a &hellip;</kbd>).
+</p></dd>
+<dt><kbd class="kbd">e</kbd></dt>
+<dd><p>Edit the record under point.
+</p></dd>
+<dt><kbd class="kbd">d</kbd></dt>
+<dd><p>Delete the record under point; Niori asks first
+(see <a class="pxref" href="Data-and-Privacy.html#Attachment-safety">Attachment safety</a>).
+</p></dd>
+<dt><kbd class="kbd">g</kbd></dt>
+<dd><p>Refresh the roster.
+</p></dd>
+<dt><kbd class="kbd">S</kbd></dt>
+<dd><p>Sort; clicking a column header sorts as well.
+</p></dd>
+<dt><kbd class="kbd">D</kbd></dt>
+<dd><p>Diff the record under point against its previous revision
+(see <a class="pxref" href="#History-and-revisions">History and revisions</a>).
+</p></dd>
+<dt><kbd class="kbd">E</kbd></dt>
+<dd><p>Export the module (see <a class="pxref" href="#Exporting-data">Exporting data</a>).
+</p></dd>
+<dt><kbd class="kbd">L</kbd></dt>
+<dd><p>Compose a letter from the visit under point (visits roster only,
+see <a class="pxref" href="#Visits-and-letters">Visits and letters</a>).
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Forms">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Detail-views" rel="next">Detail views</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Rosters" rel="prev">Rosters</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Forms-1"><span>3.4 Forms<a class="copiable-link" href="#Forms-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-forms"></a>
+<a class="index-entry-id" id="index-validation"></a>
+<p>Records are created and edited in <code class="code">widget</code> forms: buffers with
+labelled, validated fields, including checks on dates, so invalid data
+never reaches the database.
+</p>
+<dl class="table">
+<dt><a id="index-C_002dc-C_002dc"></a><span><kbd class="kbd">C-c C-c</kbd><a class="copiable-link" href="#index-C_002dc-C_002dc"> &para;</a></span></dt>
+<dd><p>Save the record.
+</p></dd>
+<dt><a id="index-C_002dc-C_002dk"></a><span><kbd class="kbd">C-c C-k</kbd><a class="copiable-link" href="#index-C_002dc-C_002dk"> &para;</a></span></dt>
+<dd><p>Cancel and leave the form.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Detail-views">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Medications" rel="next">Medications</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Forms" rel="prev">Forms</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Detail-views-1"><span>3.5 Detail views<a class="copiable-link" href="#Detail-views-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-detail-views"></a>
+<p>The detail view describes one record read-only, with buttons for the
+actions that apply to it.  It also accepts the roster keys: <kbd class="kbd">e</kbd>
+edits, <kbd class="kbd">d</kbd> deletes, <kbd class="kbd">D</kbd> diffs against the previous revision,
+<kbd class="kbd">L</kbd> composes a letter, and <kbd class="kbd">E</kbd> opens the export menu.  In
+every detail view, <kbd class="kbd">A</kbd> attaches a document to the record
+(see <a class="pxref" href="#Documents">Documents</a>).  After a write, all open buffers of that module
+refresh automatically.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Medications">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Visits-and-letters" rel="next">Visits and letters</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Detail-views" rel="prev">Detail views</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Medications-1"><span>3.6 Medications<a class="copiable-link" href="#Medications-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-medications"></a>
+<p>The medications module tracks name, dosage, form, dates, prescriber and
+instructions for each medication.  The dashboard lists your active
+medications.  Open the roster with <kbd class="kbd">C-c M m</kbd>; start a new record
+with <kbd class="kbd">C-c M a m</kbd>, or with <kbd class="kbd">a</kbd> from the roster.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Visits-and-letters">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Lab-tests" rel="next">Lab tests</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Medications" rel="prev">Medications</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Visits-and-letters-1"><span>3.7 Visits and letters<a class="copiable-link" href="#Visits-and-letters-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-visits"></a>
+<a class="index-entry-id" id="index-letters"></a>
+<p>The visits module tracks date, doctor, facility, reason, diagnosis and
+notes for each visit; the dashboard lists upcoming visits within the
+configured window (see <a class="pxref" href="Configuration.html#Variable-reference">Variable reference</a>).  In the visits roster,
+<kbd class="kbd">L</kbd> (or <kbd class="kbd">C-c M l</kbd>) composes a <em class="dfn">letter</em> from the record
+under point: a narrative document describing the visit, which you edit
+and file as you would any other document.  Letters are spell-checked
+with <code class="code">flyspell</code> when a <code class="command">hunspell</code> or <code class="command">aspell</code>
+binary exists (<code class="code">niori-letter-flyspell</code>), and optional
+<code class="code">yasnippet</code> templates ship in <samp class="file">snippets/</samp>
+(see <a class="pxref" href="Configuration.html#Optional-integrations">Optional integrations</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Lab-tests">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Vaccinations" rel="next">Vaccinations</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Visits-and-letters" rel="prev">Visits and letters</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Lab-tests-1"><span>3.8 Lab tests<a class="copiable-link" href="#Lab-tests-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-lab-tests"></a>
+<p>The lab tests module tracks date, name, result, unit, reference range
+and flag.  The dashboard shows the latest result of each test, with
+abnormal flags, so an out-of-range result surfaces even when it was
+recorded weeks ago.  Open the roster with <kbd class="kbd">C-c M t</kbd>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Vaccinations">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Documents" rel="next">Documents</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Lab-tests" rel="prev">Lab tests</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Vaccinations-1"><span>3.9 Vaccinations<a class="copiable-link" href="#Vaccinations-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-vaccinations"></a>
+<p>The vaccinations module tracks date, vaccine, dose, route, lot,
+provider and next due.  The dashboard lists boosters that are due or
+overdue within the configured window.  Open the roster with
+<kbd class="kbd">C-c M c</kbd>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Documents">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Exporting-data" rel="next">Exporting data</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Vaccinations" rel="prev">Vaccinations</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Documents-1"><span>3.10 Documents<a class="copiable-link" href="#Documents-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-documents"></a>
+<a class="index-entry-id" id="index-attachments"></a>
+<p>Any file&mdash;a PDF lab report, a DOCX letter, a photograph&mdash;can be
+attached to a visit, lab test, medication or vaccination.  Attach it
+with <kbd class="kbd">A</kbd> in the record&rsquo;s detail view.  The file is copied into the
+data directory, one folder per record, so copying or syncing the data
+directory backs up the whole record (see <a class="pxref" href="Data-and-Privacy.html#The-data-directory">The data directory</a>);
+<code class="code">niori-attachments-import-method</code> can also move or symlink instead
+(see <a class="pxref" href="Configuration.html#Variable-reference">Variable reference</a>).
+</p>
+<p>Attached documents open with <code class="code">doc-view</code> (PDF), <code class="code">image-mode</code>
+(images) or an external viewer for formats Emacs cannot display, such
+as DOCX or XLSX.
+</p>
+<p><kbd class="kbd">C-c M f</kbd> opens the list of every document you have attached:
+</p>
+<dl class="table">
+<dt><kbd class="kbd">RET</kbd></dt>
+<dd><p>Open the document.
+</p></dd>
+<dt><kbd class="kbd">f</kbd></dt>
+<dd><p>Open it with the external viewer.
+</p></dd>
+<dt><kbd class="kbd">o</kbd></dt>
+<dd><p>Show its folder in Dired.
+</p></dd>
+<dt><kbd class="kbd">r</kbd></dt>
+<dd><p>Retitle it.
+</p></dd>
+<dt><kbd class="kbd">d</kbd></dt>
+<dd><p>Detach it; Niori asks before removing the file.
+</p></dd>
+</dl>
+
+<p>The safety rules behind these buffers&mdash;relative paths, checksums and
+orphan handling&mdash;are described in <a class="ref" href="Data-and-Privacy.html#Attachment-safety">Attachment safety</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Exporting-data">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#History-and-revisions" rel="next">History and revisions</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Documents" rel="prev">Documents</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Exporting-data-1"><span>3.11 Exporting data<a class="copiable-link" href="#Exporting-data-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-exports"></a>
+<a class="index-entry-id" id="index-niori_002dexport_002dorg"></a>
+<p>Three export formats cover the common needs, and the output lands in
+<samp class="file">exports/</samp> inside the data directory (see <a class="pxref" href="Data-and-Privacy.html#The-data-directory">The data directory</a>):
+</p>
+<dl class="table">
+<dt><kbd class="kbd">C-c M E o</kbd></dt>
+<dd><p>Export as Org (<code class="code">niori-export-org</code>).
+</p></dd>
+<dt><kbd class="kbd">C-c M E c</kbd></dt>
+<dd><p>Export as CSV.
+</p></dd>
+<dt><kbd class="kbd">C-c M E j</kbd></dt>
+<dd><p>Export as FHIR JSON (see <a class="pxref" href="#FHIR-interoperability">FHIR interoperability</a>).
+</p></dd>
+</dl>
+
+<p>The Org export can be encrypted with EasyPG: invoke it with a prefix
+argument, <kbd class="kbd">C-u C-c M E o</kbd> (see <a class="pxref" href="Data-and-Privacy.html#Encryption">Encryption</a>).  CSV exports open
+in <code class="code">csv-mode</code> automatically when that package is installed.  If
+you keep narrative notes in Org files of your own, <code class="code">org-ql</code> can
+run structured queries over exported Org archives
+(see <a class="pxref" href="Configuration.html#Optional-integrations">Optional integrations</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="History-and-revisions">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Backups" rel="next">Backups</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Exporting-data" rel="prev">Exporting data</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="History-and-revisions-1"><span>3.12 History and revisions<a class="copiable-link" href="#History-and-revisions-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-history"></a>
+<a class="index-entry-id" id="index-niori_002drecord_002dediff"></a>
+<p>Every update and delete first snapshots the current record, as JSON,
+into the <code class="code">revisions</code> table&mdash;an audit trail inside the same
+database file (see <a class="pxref" href="Data-and-Privacy.html#Revisions-and-audit-trail">Revisions and audit trail</a>).  Whether revisions
+are kept at all is controlled by <code class="code">niori-store-keep-revisions</code>
+(see <a class="pxref" href="Configuration.html#Variable-reference">Variable reference</a>).
+</p>
+<p><kbd class="kbd">D</kbd> on any record in a roster, or <kbd class="kbd">C-c M D</kbd>, opens an
+<code class="code">ediff</code> between the pretty-printed current record and its previous
+revision, so you can see exactly what changed.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Backups">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#FHIR-interoperability" rel="next">FHIR interoperability</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#History-and-revisions" rel="prev">History and revisions</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Backups-1"><span>3.13 Backups<a class="copiable-link" href="#Backups-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-backups"></a>
+<a class="index-entry-id" id="index-niori_002dstore_002dbackup"></a>
+<p><kbd class="kbd">C-c M b</kbd> (<kbd class="kbd">M-x niori-store-backup</kbd>) copies the database to a
+timestamped file in <samp class="file">backups/</samp> inside the data directory.  Keep a
+copy on offline media; restoring one is described in <a class="ref" href="Troubleshooting.html#Restoring-a-database">Restoring a database</a>.  Because the data directory also holds every attached
+document, the directory itself is the unit of backup and relocation
+(see <a class="pxref" href="Data-and-Privacy.html#Backups-and-relocation">Backups and relocation</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="FHIR-interoperability">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Backups" rel="prev">Backups</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Using-Niori" rel="up">Using Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="FHIR-interoperability-1"><span>3.14 FHIR interoperability<a class="copiable-link" href="#FHIR-interoperability-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-FHIR"></a>
+<a class="index-entry-id" id="index-niori_002dfhir_002dexport"></a>
+<p><kbd class="kbd">C-c M E j</kbd> (<kbd class="kbd">M-x niori-fhir-export</kbd>) writes a module as a FHIR
+R4 collection Bundle:
+</p>
+<dl class="table">
+<dt>Medications</dt>
+<dd><p>become <code class="code">MedicationStatement</code> resources;
+</p></dd>
+<dt>Visits</dt>
+<dd><p>become <code class="code">Encounter</code> resources;
+</p></dd>
+<dt>Lab tests</dt>
+<dd><p>become <code class="code">Observation</code> resources (numeric results as
+<code class="code">valueQuantity</code>, flags as <code class="code">H</code>, <code class="code">L</code> and <code class="code">A</code>
+interpretation codes);
+</p></dd>
+<dt>Vaccinations</dt>
+<dd><p>become <code class="code">Immunization</code> resources.
+</p></dd>
+</dl>
+
+<p>The mapping is intentionally minimal&mdash;display strings, no code-system
+translation&mdash;which is right for personal export and review.
+</p>
+<p>For retrieval, set <code class="code">niori-fhir-server-url</code> to the server&rsquo;s base
+URL and keep the bearer token in <code class="code">auth-source</code>; then <kbd class="kbd">M-x
+niori-fhir-fetch</kbd> issues authenticated requests with the built-in
+<code class="code">url</code> library and returns parsed JSON (see <a class="pxref" href="Data-and-Privacy.html#Network-access">Network access</a>).
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Configuration.html#Configuration" rel="next">Configuration</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Installation.html#Installation" rel="prev">Installation</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

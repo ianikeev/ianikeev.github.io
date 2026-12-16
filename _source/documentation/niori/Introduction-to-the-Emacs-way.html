@@ -1,0 +1,281 @@
+---
+title: "Introduction to the Emacs way"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Introduction-to-the-Emacs-way.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="appendix-level-extent" id="Introduction-to-the-Emacs-way">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Index.html" rel="next">Index</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Troubleshooting.html#Troubleshooting" rel="prev">Troubleshooting</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="appendix" id="Introduction-to-the-Emacs-Way"><span>Appendix A Introduction to the Emacs Way<a class="copiable-link" href="#Introduction-to-the-Emacs-Way"> &para;</a></span></h2>
+
+<a class="index-entry-id" id="index-Emacs_002c-introduction"></a>
+<p>This appendix is for readers who have never used Emacs&mdash;perhaps you
+are coming to Niori as a standalone application, on a computer where
+Emacs was installed mainly to run it (see <a class="pxref" href="Installation.html#Installing-as-a-standalone-application">Installing as a standalone application</a>).  It explains how the key bindings in this manual are
+written, the small set of keys that gets you out of trouble, the words
+Emacs uses for everyday things, and what GPG and EasyPG are.  If you
+have used Emacs before, skip this appendix.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#How-key-bindings-are-written">How key bindings are written</a></li>
+<li><a href="#A-survival-kit">A survival kit</a></li>
+<li><a href="#Words-Emacs-uses">Words Emacs uses</a></li>
+<li><a href="#GPG-and-EasyPG">GPG and EasyPG</a></li>
+<li><a href="#Running-without-an-init-file">Running without an init file</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="How-key-bindings-are-written">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#A-survival-kit" rel="next">A survival kit</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Introduction-to-the-Emacs-way" rel="up">Introduction to the Emacs Way</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="How-key-bindings-are-written-1"><span>A.1 How key bindings are written<a class="copiable-link" href="#How-key-bindings-are-written-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-key-notation"></a>
+<a class="index-entry-id" id="index-Control-key"></a>
+<a class="index-entry-id" id="index-Meta-key"></a>
+<p>Commands in this manual are written as key sequences.  <kbd class="kbd">C-</kbd> means
+the <em class="dfn">Control</em> key: <kbd class="kbd">C-x</kbd> is &ldquo;hold Control and type
+x&rdquo;.  <kbd class="kbd">M-</kbd> means <em class="dfn">Meta</em>: on most keyboards that is the Alt
+key, and on keyboards without one, pressing and releasing Esc before
+the key works as a substitute.  <kbd class="kbd">M-x</kbd> is therefore &ldquo;hold Alt and
+type x&rdquo;.
+</p>
+<p>A sequence of several elements is typed in order, one after another.
+<kbd class="kbd">C-c M b</kbd>, Niori&rsquo;s backup command, means: hold Control and type
+c, release everything, then hold Alt and type b.  Within one element
+the keys are held together; between elements they are not.
+</p>
+<p>Letters matter exactly as written: <kbd class="kbd">C-a</kbd> and <kbd class="kbd">C-A</kbd> are
+different bindings, and <kbd class="kbd">C-A</kbd> means Control with a <em class="emph">shifted</em>
+A.  A few keys have names instead of symbols: <kbd class="key">RET</kbd> is the Enter
+key, <kbd class="key">SPC</kbd> the space bar, <kbd class="key">TAB</kbd> the Tab key.  Where this
+manual writes <kbd class="kbd">M-x customize-group RET niori RET</kbd>, you type
+<kbd class="kbd">M-x</kbd>, the word <code class="code">customize-group</code>, press <kbd class="key">RET</kbd>, type
+<code class="code">niori</code> and press <kbd class="key">RET</kbd> again.
+</p>
+<a class="index-entry-id" id="index-running-commands-by-name"></a>
+<a class="index-entry-id" id="index-prefix-argument"></a>
+<p><kbd class="kbd">M-x</kbd> deserves a second look, because every Niori command can be
+reached through it: <kbd class="kbd">M-x</kbd> asks for a command name in the
+minibuffer (see <a class="pxref" href="#Words-Emacs-uses">Words Emacs uses</a>), and <kbd class="key">RET</kbd> runs it.  A
+prefix argument modifies the command that follows: <kbd class="kbd">C-u C-c M E o</kbd>
+asks the Org export to encrypt itself (see <a class="pxref" href="Using-Niori.html#Exporting-data">Exporting data</a>).
+</p>
+<a class="index-entry-id" id="index-help_002c-built_002din"></a>
+<p>Emacs documents itself.  <kbd class="kbd">C-h k</kbd> asks &ldquo;what does this key do?&rdquo;,
+<kbd class="kbd">C-h m</kbd> describes the current buffer and lists every key binding
+active in it, and <kbd class="kbd">C-h t</kbd> starts the built-in tutorial.  Inside
+Niori, <kbd class="kbd">C-c M C-h</kbd> shows all Niori bindings at once
+(see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="A-survival-kit">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Words-Emacs-uses" rel="next">Words Emacs uses</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#How-key-bindings-are-written" rel="prev">How key bindings are written</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Introduction-to-the-Emacs-way" rel="up">Introduction to the Emacs Way</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="A-survival-kit-1"><span>A.2 A survival kit<a class="copiable-link" href="#A-survival-kit-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-survival-commands"></a>
+<p>Ten keys answer almost every first-day question.  None of them are
+Niori&rsquo;s; they belong to Emacs everywhere.
+</p>
+<dl class="table">
+<dt><a id="index-cancel-a-command"></a><span><kbd class="kbd">C-g</kbd><a class="copiable-link" href="#index-cancel-a-command"> &para;</a></span></dt>
+<dd><p>Quit whatever is happening: a half-typed key sequence, a minibuffer
+prompt, a search, a hung command.  When in doubt, type <kbd class="kbd">C-g</kbd>.
+</p></dd>
+<dt><kbd class="kbd">C-x C-c</kbd></dt>
+<dd><p>Leave Emacs.
+</p></dd>
+<dt><a id="index-open-a-file"></a><span><kbd class="kbd">C-x C-f</kbd><a class="copiable-link" href="#index-open-a-file"> &para;</a></span></dt>
+<dd><p>Open a file: Emacs asks for its name in the minibuffer.  Use this to
+look at an exported Org or CSV file.
+</p></dd>
+<dt><kbd class="kbd">C-x C-s</kbd></dt>
+<dd><p>Save the current buffer to its file.
+</p></dd>
+<dt><a id="index-undo"></a><span><kbd class="kbd">C-/</kbd><a class="copiable-link" href="#index-undo"> &para;</a></span></dt>
+<dd><p>Undo the last change (<kbd class="kbd">C-x u</kbd> also works).
+</p></dd>
+<dt><a id="index-search"></a><span><kbd class="kbd">C-s</kbd><a class="copiable-link" href="#index-search"> &para;</a></span></dt>
+<dd><p>Search forward in the buffer; <kbd class="kbd">C-r</kbd> searches backwards.  <kbd class="key">RET</kbd>
+stops the search where you are.
+</p></dd>
+<dt><kbd class="kbd">C-v</kbd></dt>
+<dd><p>Scroll down a screenful; <kbd class="kbd">M-v</kbd> scrolls up.  The <kbd class="key">PgDn</kbd> and
+<kbd class="key">PgUp</kbd> keys do the same.
+</p></dd>
+<dt><kbd class="kbd">M-x</kbd></dt>
+<dd><p>Run any command by name (see <a class="pxref" href="#How-key-bindings-are-written">How key bindings are written</a>).  Every
+<code class="code">niori-</code> command mentioned in this manual works here, including
+those without a key binding.
+</p></dd>
+<dt><kbd class="kbd">C-h k</kbd></dt>
+<dd><p>Ask what a key does: type the key after <kbd class="kbd">C-h k</kbd> and Emacs shows
+its documentation.
+</p></dd>
+<dt><kbd class="kbd">C-h t</kbd></dt>
+<dd><p>The Emacs tutorial: half an hour that repays itself for the rest of
+the week.
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Words-Emacs-uses">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#GPG-and-EasyPG" rel="next">GPG and EasyPG</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#A-survival-kit" rel="prev">A survival kit</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Introduction-to-the-Emacs-way" rel="up">Introduction to the Emacs Way</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Words-Emacs-uses-1"><span>A.3 Words Emacs uses<a class="copiable-link" href="#Words-Emacs-uses-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-Emacs-vocabulary"></a>
+<p>Emacs calls everyday things by names of its own.  These recur
+throughout the manual:
+</p>
+<dl class="table">
+<dt><em class="dfn">Buffer</em></dt>
+<dd><p>The content you edit or read&mdash;a file, a roster, a form, the
+dashboard.  Niori&rsquo;s rosters, forms and detail views are buffers.
+</p></dd>
+<dt><em class="dfn">Window</em></dt>
+<dd><p>A pane showing one buffer.  Emacs&rsquo;s <em class="dfn">frame</em> is what your desktop
+calls a window; a <em class="dfn">window</em> in Emacs is one pane of it, and Emacs
+shows several buffers side by side by splitting the frame into
+windows.
+</p></dd>
+<dt><em class="dfn">Point</em></dt>
+<dd><p>The cursor.  Commands act at point: in a roster, <kbd class="kbd">RET</kbd> opens the
+record under point (see <a class="pxref" href="Using-Niori.html#Rosters">Rosters</a>).
+</p></dd>
+<dt><a class="index-entry-id" id="index-echo-area"></a>
+<a id="index-minibuffer"></a><span><em class="dfn">Minibuffer</em><a class="copiable-link" href="#index-minibuffer"> &para;</a></span></dt>
+<dd><p>The prompt area at the bottom of the frame, where Emacs asks questions
+and accepts command names after <kbd class="kbd">M-x</kbd>.  <kbd class="key">RET</kbd> confirms and
+<kbd class="kbd">C-g</kbd> cancels.  One-line messages appear next to it, in the
+<em class="dfn">echo area</em>.
+</p></dd>
+<dt><em class="dfn">Mode</em></dt>
+<dd><p>The active behaviour of a buffer.  A <em class="dfn">major mode</em> says what the
+buffer is&mdash;a <code class="code">tabulated-list-mode</code> roster, <code class="code">doc-view</code> for a
+PDF&mdash;and <em class="dfn">minor modes</em> layer extra behaviour on top.
+<code class="code">niori-mode</code> is a <em class="emph">global</em> minor mode, active in every
+buffer, which is why <kbd class="kbd">C-c M</kbd> works everywhere (see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>).
+</p></dd>
+<dt><a id="index-keymap"></a><span><em class="dfn">Keymap</em><a class="copiable-link" href="#index-keymap"> &para;</a></span></dt>
+<dd><p>The table that connects a key to a command; one connection is a
+<em class="dfn">key binding</em>.  Prefix keys like <kbd class="kbd">C-c M</kbd> select a whole
+sub-table: the <kbd class="kbd">b</kbd> in <kbd class="kbd">C-c M b</kbd> is looked up inside Niori&rsquo;s
+own keymap.
+</p></dd>
+<dt><a id="index-init-file"></a><span><em class="dfn">Init file</em><a class="copiable-link" href="#index-init-file"> &para;</a></span></dt>
+<dd><p>The personal startup script Emacs runs at launch
+(<samp class="file">~/.emacs.d/init.el</samp> or <samp class="file">~/.emacs</samp>), where <code class="code">setq</code> and
+<code class="code">use-package</code> lines go.  The standalone application runs
+<em class="emph">without</em> one (see <a class="pxref" href="#Running-without-an-init-file">Running without an init file</a>).
+</p></dd>
+<dt><em class="dfn">Customize</em></dt>
+<dd><p>The built-in settings browser: <kbd class="kbd">M-x customize-group RET niori RET</kbd>
+lists every Niori option with descriptions and types
+(see <a class="pxref" href="Configuration.html#Customizing-Niori">Customizing Niori</a>).
+</p></dd>
+<dt><a class="index-entry-id" id="index-GNU-ELPA"></a>
+<a class="index-entry-id" id="index-MELPA"></a>
+<a id="index-packages"></a><span><em class="dfn">Package</em><a class="copiable-link" href="#index-packages"> &para;</a></span></dt>
+<dd><p>An installable extension.  GNU ELPA is the GNU archive Emacs installs
+from by default; MELPA is a popular community archive.  Niori depends
+on GNU ELPA packages only (see <a class="pxref" href="Overview.html#Requirements">Requirements</a>).
+</p></dd>
+<dt><a id="index-completion"></a><span><em class="dfn">Completion</em><a class="copiable-link" href="#index-completion"> &para;</a></span></dt>
+<dd><p>While you type in the minibuffer, Emacs offers matching choices and
+<kbd class="key">RET</kbd> picks one.  The standalone application installs
+<code class="code">vertico</code>, <code class="code">consult</code> and <code class="code">orderless</code> for this
+(see <a class="pxref" href="Configuration.html#Optional-integrations">Optional integrations</a>).
+</p></dd>
+</dl>
+
+<hr>
+</div>
+<div class="section-level-extent" id="GPG-and-EasyPG">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Running-without-an-init-file" rel="next">Running without an init file</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Words-Emacs-uses" rel="prev">Words Emacs uses</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Introduction-to-the-Emacs-way" rel="up">Introduction to the Emacs Way</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="GPG-and-EasyPG-1"><span>A.4 GPG and EasyPG<a class="copiable-link" href="#GPG-and-EasyPG-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-GPG"></a>
+<a class="index-entry-id" id="index-EasyPG"></a>
+<a class="index-entry-id" id="index-key-pair"></a>
+<a class="index-entry-id" id="index-passphrase"></a>
+<a class="index-entry-id" id="index-gpg_002dagent"></a>
+<p>Two names appear wherever Niori encrypts something (see <a class="pxref" href="Data-and-Privacy.html#Encryption">Encryption</a>).
+</p>
+<p><em class="dfn">GPG</em>, the GNU Privacy Guard, is the free OpenPGP implementation:
+a command-line program, <code class="command">gpg</code>, that encrypts data to key
+pairs.  A <em class="dfn">key pair</em> has a public half, which you may publish and
+which others encrypt <em class="emph">to</em> you, and a secret half, protected by a
+<em class="dfn">passphrase</em>, which decrypts.  You generate a pair with
+<code class="command">gpg --full-generate-key</code> and list the ones you have with
+<code class="command">gpg --list-keys</code>; each is identified by a name and an e-mail
+address.  The <code class="code">niori-encryption-recipients</code> option holds such
+identifiers: an encrypted export is encrypted to those public keys, so
+only someone holding the matching secret keys&mdash;you, or a person you
+chose&mdash;can read it.  A small helper program, <code class="command">gpg-agent</code>,
+remembers the passphrase for a while, so you need not retype it.
+</p>
+<p><em class="dfn">EasyPG</em> is the Emacs side of the same machinery, built into
+Emacs.  The EasyPG Assistant manages keys interactively (<kbd class="kbd">M-x
+epa-list-keys</kbd>), and <code class="code">epa-file</code> makes Emacs treat any file whose
+name ends in <samp class="file">.gpg</samp> transparently: it decrypts on open,
+re-encrypts on save, and asks for the passphrase in the minibuffer
+when <code class="command">gpg-agent</code> does not still have it.  Niori&rsquo;s encrypted
+export simply hands the file to this layer: open the export in Emacs
+and you are reading it; <code class="command">gpg --decrypt</code> does the same outside
+Emacs.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Running-without-an-init-file">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#GPG-and-EasyPG" rel="prev">GPG and EasyPG</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Introduction-to-the-Emacs-way" rel="up">Introduction to the Emacs Way</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Running-without-an-init-file-1"><span>A.5 Running without an init file<a class="copiable-link" href="#Running-without-an-init-file-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-init-file_002c-skipping"></a>
+<a class="index-entry-id" id="index-emacs-_002dQ"></a>
+<p>Emacs normally runs your init file at startup: themes, fonts, key
+tweaks and installed packages&mdash;everything you have put there.  The
+<code class="code">-Q</code> flag, short for &ldquo;quick&rdquo;, starts Emacs without it: no
+personal init file, no site-wide one, no X resources.  You get a
+pristine, stock editor session that behaves the same on every machine
+and every run.
+</p>
+<p>That is exactly how Niori&rsquo;s standalone launcher works
+(see <a class="pxref" href="Installation.html#Installing-as-a-standalone-application">Installing as a standalone application</a>): <code class="command">bin/niori</code>
+starts such a stock Emacs, loads Niori into it and lets you open the
+dashboard with <kbd class="kbd">M-x niori</kbd>, so the application never
+inherits&mdash;and never touches&mdash;any personal configuration.  Two
+practical consequences:
+</p>
+<ul class="itemize mark-bullet">
+<li>What persists between runs is your data&mdash;the data directory
+(see <a class="pxref" href="Data-and-Privacy.html#The-data-directory">The data directory</a>)&mdash;not settings.  To point the standalone
+application at a particular data directory, or to keep it offline, set
+the environment variables <code class="env">NIORI_DATA_DIR</code> and <code class="env">NIORI_NO_NET</code>
+(see <a class="pxref" href="Configuration.html#Environment-variables">Environment variables</a>); there is no init file to set options
+in.
+</li><li>Options you change interactively&mdash;<kbd class="kbd">M-x customize-group RET niori
+RET</kbd>, <kbd class="kbd">M-x cua-mode</kbd> for cut/copy/paste keys (see <a class="pxref" href="Using-Niori.html#Starting-out">Starting out</a>)&mdash;last for the session only.  If you later move Niori into your
+own Emacs, the same settings belong in the init file instead
+(see <a class="pxref" href="Configuration.html#Customizing-Niori">Customizing Niori</a>).
+</li></ul>
+
+<p>If a first contact with Emacs itself feels rough, <kbd class="kbd">C-h t</kbd> (the
+tutorial) and the survival kit above are the shortest way in.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Index.html" rel="next">Index</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Troubleshooting.html#Troubleshooting" rel="prev">Troubleshooting</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

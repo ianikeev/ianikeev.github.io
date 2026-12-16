@@ -1,0 +1,190 @@
+---
+title: "Overview"
+description: "Documentation for the Niori medical information manager."
+layout: base.html
+permalink: /documentation/niori/Overview.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Overview">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Installation.html#Installation" rel="next">Installation</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="index.html" rel="prev">Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h2 class="chapter" id="Overview-1"><span>1 Overview<a class="copiable-link" href="#Overview-1"> &para;</a></span></h2>
+
+<p>This chapter introduces Niori, its purpose and its main concepts.
+</p>
+
+<ul class="mini-toc">
+<li><a href="#What-is-Niori">What is Niori</a></li>
+<li><a href="#Features">Features</a></li>
+<li><a href="#Requirements">Requirements</a></li>
+<li><a href="#Concepts">Concepts</a></li>
+</ul>
+<hr>
+<div class="section-level-extent" id="What-is-Niori">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Features" rel="next">Features</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Overview" rel="up">Overview</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="What-is-Niori-1"><span>1.1 What is Niori<a class="copiable-link" href="#What-is-Niori-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-medical-records"></a>
+<p>Niori is a personal medical information manager for GNU Emacs.  It
+keeps your <em class="dfn">medications</em>, <em class="dfn">visits</em>, <em class="dfn">lab tests</em> and
+<em class="dfn">vaccinations</em> in a single local SQLite database, presented
+through a dashboard that surfaces what needs attention: upcoming
+appointments, abnormal results and boosters that are due.  The reports
+and scans behind those records (PDF, DOCX, images) live in the same
+data directory, attached to the record they belong to.
+</p>
+<p>Rather than reimplementing UI toolkits, it composes the
+platform Emacs already provides: <code class="code">tabulated-list-mode</code> rosters,
+<code class="code">widget</code> forms, the built-in <code class="code">sqlite</code> binding, Modus themes
+and transient menus.
+</p>
+<p>It runs as a package inside your Emacs, or as a standalone application
+on a stock, configuration-free Emacs (see <a class="pxref" href="Installation.html#Installing-as-a-standalone-application">Installing as a standalone application</a>).  Your data stays yours: one data directory holds the
+database and every attached document, offline by default, with an
+optional GPG-encrypted Org export and automatic revision snapshots you
+can diff with <code class="code">ediff</code> (see <a class="pxref" href="Using-Niori.html#History-and-revisions">History and revisions</a>).  Niori is
+free software under GPL-3.0-or-later, uses lexical binding everywhere
+and depends on GNU ELPA packages only.  This manual describes version
+0.1.0 of niori.el.
+</p>
+<p>If Emacs is new to you, start with <a class="ref" href="Introduction-to-the-Emacs-way.html#Introduction-to-the-Emacs-way">Introduction to the Emacs Way</a>
+(Appendix A): it explains how the key bindings in this manual are
+written, the words Emacs uses for everyday things, and what GPG and
+EasyPG are.  If you are already familiar with Emacs, you can skip this
+appendix.  For more about Emacs itself, see
+<a class="uref" href="https://www.gnu.org/software/emacs/">the GNU Emacs web site</a>.
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Features">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Requirements" rel="next">Requirements</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#What-is-Niori" rel="prev">What is Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Overview" rel="up">Overview</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Features-1"><span>1.2 Features<a class="copiable-link" href="#Features-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-modules"></a>
+<p>Niori tracks four kinds of clinical records.  Each is an independent
+module with its own roster, form and dashboard section:
+</p>
+<table class="multitable">
+<thead><tr><th width="20%">Module</th><th width="45%">What you track</th><th width="35%">Dashboard section</th></tr></thead>
+<tbody><tr><td width="20%">Medications</td><td width="45%">name, dosage, form, dates, prescriber, instructions</td><td width="35%">active medications list</td></tr>
+<tr><td width="20%">Visits</td><td width="45%">date, doctor, facility, reason, diagnosis, notes</td><td width="35%">upcoming visits (next 30 days)</td></tr>
+<tr><td width="20%">Lab tests</td><td width="45%">date, name, result, unit, reference range, flag</td><td width="35%">latest result per test, abnormal flags</td></tr>
+<tr><td width="20%">Vaccinations</td><td width="45%">date, vaccine, dose, route, lot, provider, next due</td><td width="35%">boosters due / overdue</td></tr>
+</tbody>
+</table>
+
+<p>Several features cut across all modules:
+</p>
+<ul class="itemize mark-bullet">
+<li><em class="dfn">Rosters</em> (sortable <code class="code">tabulated-list-mode</code> buffers), <em class="dfn">forms</em>
+(validated <code class="code">widget</code> buffers with date checks) and <em class="dfn">detail
+views</em> with buttons.
+</li><li><em class="dfn">Documents</em>: attach any file (PDF, DOCX, image, &hellip;) to a
+record; it is copied into the data directory and opened with
+<code class="code">doc-view</code>, <code class="code">image-mode</code> or an external viewer
+(see <a class="pxref" href="Using-Niori.html#Documents">Documents</a>).
+</li><li><em class="dfn">Letters</em> composed from visit records, with <code class="code">flyspell</code>
+spell-checking and optional <code class="code">yasnippet</code> templates
+(see <a class="pxref" href="Using-Niori.html#Visits-and-letters">Visits and letters</a>).
+</li><li><em class="dfn">Exports</em>: Org (optionally encrypted), CSV and FHIR JSON
+(see <a class="pxref" href="Using-Niori.html#Exporting-data">Exporting data</a>).
+</li><li><em class="dfn">History</em>: every change or deletion is snapshotted, and any record
+can be diffed against its previous revision (see <a class="pxref" href="Using-Niori.html#History-and-revisions">History and revisions</a>).
+</li><li><em class="dfn">Backups</em>: one keystroke copies the database to a timestamped file
+(see <a class="pxref" href="Using-Niori.html#Backups">Backups</a>).
+</li><li>FHIR R4 export plus an authenticated FHIR client
+(see <a class="pxref" href="Using-Niori.html#FHIR-interoperability">FHIR interoperability</a>).
+</li></ul>
+
+<hr>
+</div>
+<div class="section-level-extent" id="Requirements">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="#Concepts" rel="next">Concepts</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Features" rel="prev">Features</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Overview" rel="up">Overview</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Requirements-1"><span>1.3 Requirements<a class="copiable-link" href="#Requirements-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-requirements"></a>
+<p>Niori needs GNU Emacs 29.1 or later, built with SQLite support.  That
+is the default on major distributions; Niori checks at startup and
+tells you if SQLite is missing (see <a class="pxref" href="Troubleshooting.html#No-SQLite-support">No SQLite support</a>).
+</p>
+<p>The following tools are optional; the features they support degrade
+gracefully without them:
+</p>
+<dl class="table">
+<dt><code class="command">gpg</code></dt>
+<dd><p>Needed for the encrypted Org export (see <a class="pxref" href="Data-and-Privacy.html#Encryption">Encryption</a>).
+</p></dd>
+<dt><code class="command">hunspell</code> or <code class="command">aspell</code></dt>
+<dd><p>Needed for spell-checking letters (see <a class="pxref" href="Using-Niori.html#Visits-and-letters">Visits and letters</a>).
+</p></dd>
+<dt>A system opener</dt>
+<dd><p><code class="command">xdg-open</code> on GNU/Linux, <code class="command">open</code> on macOS, the shell&rsquo;s
+own associations on MS-Windows, for documents Emacs cannot display
+(DOCX, XLSX, &hellip;) (see <a class="pxref" href="Using-Niori.html#Documents">Documents</a>).
+</p></dd>
+<dt>A FHIR server</dt>
+<dd><p>Only if you want to retrieve records from one
+(see <a class="pxref" href="Using-Niori.html#FHIR-interoperability">FHIR interoperability</a>).
+</p></dd>
+</dl>
+
+<p>The GNU ELPA dependencies <code class="code">compat</code>, <code class="code">transient</code>,
+<code class="code">auto-dark</code> and <code class="code">fontaine</code> are installed automatically when
+you install the package (see <a class="pxref" href="Installation.html#Installing-as-a-package">Installing as a package</a>).
+</p>
+<hr>
+</div>
+<div class="section-level-extent" id="Concepts">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="#Requirements" rel="prev">Requirements</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="#Overview" rel="up">Overview</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+<h3 class="section" id="Concepts-1"><span>1.4 Concepts<a class="copiable-link" href="#Concepts-1"> &para;</a></span></h3>
+
+<a class="index-entry-id" id="index-concepts"></a>
+<p>These terms recur throughout the manual:
+</p>
+<dl class="table">
+<dt><em class="dfn">Module</em></dt>
+<dd><p>A clinical domain (medications, visits, lab tests, vaccinations).  A
+module registers its database schema, roster columns, form fields and
+dashboard section; a generic view layer renders all of it, so a module
+file contains no buffer code of its own.
+</p></dd>
+<dt><em class="dfn">Roster</em></dt>
+<dd><p>A sortable list buffer showing all records of one kind
+(see <a class="pxref" href="Using-Niori.html#Rosters">Rosters</a>).
+</p></dd>
+<dt><em class="dfn">Form</em></dt>
+<dd><p>A <code class="code">widget</code> buffer for creating or editing one record, with
+validated fields and date checks (see <a class="pxref" href="Using-Niori.html#Forms">Forms</a>).
+</p></dd>
+<dt><em class="dfn">Detail view</em></dt>
+<dd><p>A read-only buffer describing one record, with buttons for the actions
+that apply to it (see <a class="pxref" href="Using-Niori.html#Detail-views">Detail views</a>).
+</p></dd>
+<dt><em class="dfn">Dashboard</em></dt>
+<dd><p>The central buffer combining each module&rsquo;s section into one overview of
+what needs attention (see <a class="pxref" href="Using-Niori.html#The-dashboard">The dashboard</a>).
+</p></dd>
+<dt><em class="dfn">Data directory</em></dt>
+<dd><p>The single directory holding the SQLite database, attached documents,
+backups and exports; the unit of backup, sync and relocation
+(see <a class="pxref" href="Data-and-Privacy.html#The-data-directory">The data directory</a>).
+</p></dd>
+<dt><em class="dfn">Revision</em></dt>
+<dd><p>A JSON snapshot of the previous state of a record, written
+automatically on every update or delete (see <a class="pxref" href="Data-and-Privacy.html#Revisions-and-audit-trail">Revisions and audit trail</a>).
+</p></dd>
+</dl>
+
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Installation.html#Installation" rel="next">Installation</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="index.html" rel="prev">Niori</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">Niori</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span><span class="nav-button">[<a href="Index.html" title="Index" rel="index">Index</a>]</span></p>
+    </article>
+</main>

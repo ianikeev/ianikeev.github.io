@@ -17,23 +17,15 @@ const docs = join(root, 'docs');
 const build = join(docs, 'build');
 const source = join(docs, 'niori.texi');
 
-const htmlOutput = join(build, 'niori.html');
 const infoOutput = join(build, 'niori.info');
 const pdfOutput = join(build, 'niori.pdf');
 const nioriPdfSource = join(docs, 'niori-pdf.texi');
 const nioriPdfBuild = join(build, 'niori-pdf');
-const nioriPdfHtml = join(nioriPdfBuild, 'html');
-const nioriPdfPages = join(
-        root,
-        '_source',
-        'documentation',
-        'niori-pdf',
-);
 const nioriPdfOutput = join(nioriPdfBuild, 'niori-pdf.pdf');
 
 const pdfScript = join(root, 'scripts', 'texi2styledpdf.sh');
-
-const includeOutput = join(root, '_source', '_includes', 'niori-manual.html');
+const legacyNioriHtml = join(build, 'niori.html');
+const legacyNioriInclude = join(root, '_source', '_includes', 'niori-manual.html');
 
 const downloads = join(root, '_source', 'assets', 'downloads', 'documentation');
 
@@ -89,76 +81,100 @@ function runPdfScript(sourceFile, workingDirectory, outputFile, manualName) {
 	}
 }
 
-function generateNioriPdfPages() {
-        rmSync(nioriPdfPages, { recursive: true, force: true });
-        mkdirSync(nioriPdfPages, { recursive: true });
+const texinfoManuals = {
+	niori: {
+		source,
+		buildDirectory: join(build, 'niori', 'html'),
+		pagesDirectory: join(root, '_source', 'documentation', 'niori'),
+		permalink: '/documentation/niori/',
+		title: 'Niori',
+		description: 'Documentation for the Niori medical information manager.',
+		titleSuffix: /\s*\(Niori Manual\)$/,
+	},
+	nioriPdf: {
+		source: nioriPdfSource,
+		buildDirectory: join(nioriPdfBuild, 'html'),
+		pagesDirectory: join(root, '_source', 'documentation', 'niori-pdf'),
+		permalink: '/documentation/niori-pdf/',
+		title: 'niori-pdf',
+		description: 'Documentation for niori-pdf, PDF generation in pure Emacs Lisp.',
+		titleSuffix: /\s*\(niori-pdf:.*$/,
+	},
+};
 
-        for (const filename of readdirSync(nioriPdfHtml)) {
-                if (!filename.endsWith('.html')) {
-                        continue;
-                }
+function generateTexinfoHtmlPages(manual) {
+	const { buildDirectory, pagesDirectory } = manual;
 
-                const html = readFileSync(
-                        join(nioriPdfHtml, filename),
-                        'utf8',
-                );
-
-                const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
-                const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1];
-
-                if (!title || !body) {
-                        throw new Error(
-                                `Could not extract title or body from ${filename}`,
-                        );
-                }
-
-                const pageTitle = title.replace(
-                        /\s*\(niori-pdf:.*$/,
-                        '',
-                );
-
-                const permalink =
-                        filename === 'index.html'
-                                ? '/documentation/niori-pdf/'
-                                : `/documentation/niori-pdf/${filename}`;
-
-                const page = [
-                        '---',
-			`title: ${JSON.stringify(pageTitle)}`,
-                        'description: Documentation for niori-pdf, PDF generation in pure Emacs Lisp.',
-                        'layout: base.html',
-                        `permalink: ${permalink}`,
-                        '---',
-                        '',
-                        '<main class="grid">',
-                        '    <article class="line-length-lg texinfo-manual">',
-                        body.trim(),
-                        '    </article>',
-                        '</main>',
-                        '',
-                ].join('\n');
-
-                writeFileSync(join(nioriPdfPages, filename), page);
-        }
-
-        console.log('Generated niori-pdf Eleventy pages.');
-}
-
-function buildNioriPdf() {
-        rmSync(nioriPdfHtml, { recursive: true, force: true });
-	mkdirSync(nioriPdfHtml, { recursive: true });
+	rmSync(buildDirectory, { recursive: true, force: true });
+	mkdirSync(buildDirectory, { recursive: true });
 
 	runMakeinfo(
 		[
 			'--html',
 			'--split=chapter',
-			`--output=${nioriPdfHtml}/`,
-			nioriPdfSource,
+			`--output=${buildDirectory}/`,
+			manual.source,
 		],
-		'niori-pdf HTML',
+		`${manual.title} HTML`,
 	);
 
-	generateNioriPdfPages();
+	const htmlFiles = readdirSync(buildDirectory)
+		.filter((filename) => filename.endsWith('.html'))
+		.sort((a, b) => a.localeCompare(b));
+
+	if (!htmlFiles.includes('index.html')) {
+		throw new Error(
+			`${manual.title} HTML generation did not produce index.html.`,
+		);
+	}
+
+	rmSync(pagesDirectory, { recursive: true, force: true });
+	mkdirSync(pagesDirectory, { recursive: true });
+
+	for (const filename of htmlFiles) {
+		const html = readFileSync(join(buildDirectory, filename), 'utf8');
+		const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+		const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
+
+		if (!title || !body) {
+			throw new Error(
+				`Could not extract title or body from ${manual.title} HTML file ${filename}.`,
+			);
+		}
+
+		const pageTitle = filename === 'index.html'
+			? manual.title
+			: title.replace(manual.titleSuffix, '');
+		const permalink = filename === 'index.html'
+			? manual.permalink
+			: `${manual.permalink}${filename}`;
+
+		const page = [
+			'---',
+			`title: ${JSON.stringify(pageTitle)}`,
+			`description: ${JSON.stringify(manual.description)}`,
+			'layout: base.html',
+			`permalink: ${permalink}`,
+			'---',
+			'',
+			'<main class="grid">',
+			'    <article class="line-length-lg texinfo-manual">',
+			body.trim(),
+			'    </article>',
+			'</main>',
+			'',
+		].join('\n');
+
+		writeFileSync(join(pagesDirectory, filename), page, 'utf8');
+	}
+
+	console.log(
+		`Generated ${htmlFiles.length} ${manual.title} Eleventy HTML pages.`,
+	);
+}
+
+function buildNioriPdf() {
+	generateTexinfoHtmlPages(texinfoManuals.nioriPdf);
 
 	runPdfScript(
 		nioriPdfSource,
@@ -261,46 +277,10 @@ function generateOtherDocumentsInclude() {
 }
 
 mkdirSync(build, { recursive: true });
-mkdirSync(dirname(includeOutput), { recursive: true });
+rmSync(legacyNioriHtml, { force: true });
+rmSync(legacyNioriInclude, { force: true });
 
-runMakeinfo(['--html', '--no-split', `--output=${htmlOutput}`, source], 'HTML');
-
-const html = readFileSync(htmlOutput, 'utf8');
-const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
-
-if (!body) {
-	throw new Error('Could not extract the HTML body from Texinfo output.');
-}
-
-writeFileSync(includeOutput, `${body[1].trim()}\n`, 'utf8');
-
-const standaloneManual = join(
-    root,
-    '_source',
-    'documentation',
-    'niori',
-    'index.html',
-);
-
-mkdirSync(dirname(standaloneManual), { recursive: true });
-
-writeFileSync(
-    standaloneManual,
-    `---
-title: Niori documentation
-description: Documentation for the Niori medical information manager.
-layout: base.html
-permalink: /documentation/niori/
----
-
-<main class="grid">
-  <article class="line-length-lg niori-manual">
-    {% include "niori-manual.html" %}
-  </article>
-</main>
-`,
-    'utf8',
-);
+generateTexinfoHtmlPages(texinfoManuals.niori);
 
 generateOtherDocumentsInclude();
 
