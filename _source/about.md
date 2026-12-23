@@ -30,9 +30,17 @@ If you want to follow along, start with the [latest posts](/blog/), or read abou
 - **LaTeX** – [LaTeX Project Public License 1.3c (LPPL-1.3c)](https://www.latex-project.org/lppl/lppl-1-3c/). [https://www.latex-project.org/lppl/](https://www.latex-project.org/lppl/)
 
 ### Typography
-- **Erewhon** – [SIL Open Font License 1.1 (OFL-1.1)](https://openfontlicense.org). [https://ctan.org/pkg/erewhon](https://ctan.org/pkg/erewhon)
-- **IBM Plex Sans** – [SIL Open Font License 1.1 (OFL-1.1)](https://openfontlicense.org). [https://fonts.google.com/specimen/IBM+Plex+Sans](https://fonts.google.com/specimen/IBM+Plex+Sans) (source: [https://github.com/IBM/plex](https://github.com/IBM/plex))
-- **Inconsolata** – [SIL Open Font License 1.1 (OFL-1.1)](https://openfontlicense.org). [https://github.com/googlefonts/Inconsolata](https://github.com/googlefonts/Inconsolata) (original project: [https://github.com/cyrealtype/Inconsolata](https://github.com/cyrealtype/Inconsolata))
+- **Alegreya** – [SIL Open Font License 1.1
+  (OFL-1.1)](https://openfontlicense.org). [https://fonts.google.com/specimen/Alegreya](https://fonts.google.com/specimen/Alegreya)
+  (source:
+  [https://github.com/huertatipografica/Alegreya](https://github.com/huertatipografica/Alegreya))
+- **Alegreya Sans** – [SIL Open Font License 1.1
+  (OFL-1.1)](https://openfontlicense.org). [https://fonts.google.com/specimen/Alegreya+Sans](https://fonts.google.com/specimen/Alegreya+Sans)
+  (source:
+  [https://github.com/huertatipografica/Alegreya-Sans](https://github.com/huertatipografica/Alegreya-Sans))
+- **IBM Plex Mono** – [SIL Open Font License 1.1
+  (OFL-1.1)](https://openfontlicense.org). [https://fonts.google.com/specimen/IBM+Plex+Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
+  (source: [https://github.com/IBM/plex](https://github.com/IBM/plex))
 
 ### Color themes
 The color themes available in the site’s theme switcher (`modus`, `modus-tinted`, `ef-elea`, `ef-maris`, `ef-trio`) are directly inspired by the Emacs themes created by **Protesilaos Stavrou**.

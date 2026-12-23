@@ -192,21 +192,23 @@ The website's original software licence is MIT. Third-party notices for the Grea
 
 Blog posts are published under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0).
 
+## Niori documentation
 
-## Niori manual
+The Niori and niori-pdf manuals are built from the latest GitHub releases
+of their respective upstream repositories:
 
-The canonical source for the Niori application manual is
-`docs/niori.texi`. It is written in GNU Texinfo, which produces two
-formats from the same source:
+- [niori.el](https://github.com/ianikeev/niori.el)
+- [niori-pdf](https://github.com/ianikeev/niori-pdf)
 
-- HTML, embedded in the website documentation at `/docs/`.
-- An Info manual at `docs/build/niori.info`, readable in Emacs.
+The website build downloads and extracts these releases into
+`docs/build/sources/`, then generates the published HTML documentation
+and PDF downloads.
 
-Edit `docs/niori.texi` to update the manual. The
-[GNU Texinfo manual](https://www.gnu.org/software/texinfo/manual/texinfo/)
-explains the markup and cross-reference syntax.
+To update the manuals, edit the Texinfo sources in their respective
+upstream repositories and publish new releases. The website will pick
+up the latest releases on its next documentation build.
 
-Build both formats manually with:
+Build the documentation manually with:
 
 ```bash
 npm run docs:build

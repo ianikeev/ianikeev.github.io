@@ -1,12 +1,13 @@
 import { spawnSync } from 'node:child_process';
 import {
-	copyFileSync,
-	existsSync,
-	mkdirSync,
-	readFileSync,
-	readdirSync,
-	rmSync,
-	writeFileSync,
+        copyFileSync,
+        existsSync,
+        mkdirSync,
+        readFileSync,
+        readdirSync,
+        renameSync,
+        rmSync,
+        writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,13 +16,9 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 const docs = join(root, 'docs');
 const build = join(docs, 'build');
-const source = join(docs, 'niori.texi');
+const sources = join(build, 'sources');
 
 const infoOutput = join(build, 'niori.info');
-const pdfOutput = join(build, 'niori.pdf');
-const nioriPdfSource = join(docs, 'niori-pdf.texi');
-const nioriPdfBuild = join(build, 'niori-pdf');
-const nioriPdfOutput = join(nioriPdfBuild, 'niori-pdf.pdf');
 
 const pdfScript = join(root, 'scripts', 'texi2styledpdf.sh');
 const legacyNioriHtml = join(build, 'niori.html');
@@ -29,277 +26,505 @@ const legacyNioriInclude = join(root, '_source', '_includes', 'niori-manual.html
 
 const downloads = join(root, '_source', 'assets', 'downloads', 'documentation');
 
-function runMakeinfo(args, format) {
-	const result = spawnSync('makeinfo', args, {
-		cwd: root,
-		encoding: 'utf8',
-		maxBuffer: 16 * 1024 * 1024,
-	});
+const repositories = {
+        niori: {
+                repository: 'ianikeev/niori.el',
+                texinfoFile: 'niori.texi',
+                sourceDirectory: join(sources, 'niori'),
+        },
+        nioriPdf: {
+                repository: 'ianikeev/niori-pdf',
+                texinfoFile: 'docs/niori-pdf.texi',
+                sourceDirectory: join(sources, 'niori-pdf'),
+        },
+};
 
-	if (result.error) {
-		throw result.error;
-	}
+const texinfoManuals = {
+        niori: {
+                ...repositories.niori,
+                buildDirectory: join(build, 'niori', 'html'),
+                pagesDirectory: join(root, '_source', 'documentation', 'niori'),
+                permalink: '/documentation/niori/',
+                title: 'Niori',
+                description: 'Documentation for the Niori medical information manager.',
+                titleSuffix: /\s*\(Niori Manual\)$/,
+        },
+        nioriPdf: {
+                ...repositories.nioriPdf,
+                buildDirectory: join(build, 'niori-pdf', 'html'),
+                pagesDirectory: join(root, '_source', 'documentation', 'niori-pdf'),
+                permalink: '/documentation/niori-pdf/',
+                title: 'niori-pdf',
+                description: 'Documentation for niori-pdf, PDF generation in pure Emacs Lisp.',
+                titleSuffix: /\s*\(niori-pdf:.*$/,
+        },
+	        nioriPdfUserGuide: {
+                ...repositories.nioriPdf,
+                texinfoFile: 'docs/niori-pdf-user-guide.texi',
+                buildDirectory: join(build, 'niori-pdf-user-guide', 'html'),
+                pagesDirectory: join(
+                        root,
+                        '_source',
+                        'documentation',
+                        'niori-pdf',
+                        'user-guide',
+                ),
+                permalink: '/documentation/niori-pdf/user-guide/',
+                title: 'niori-pdf User Guide',
+                description: 'User guide for niori-pdf, PDF generation in pure Emacs Lisp.',
+                titleSuffix: /\s*\(niori-pdf.*$/,
+        },
+};
 
-	if (result.status !== 0) {
-		throw new Error(
-			`${format} generation failed:\n${result.stderr || result.stdout}`,
-		);
-	}
+function runCommand(command, args, options = {}) {
+        const result = spawnSync(command, args, {
+                encoding: 'utf8',
+                maxBuffer: 16 * 1024 * 1024,
+                ...options,
+        });
 
-	if (result.stderr.trim()) {
-		process.stderr.write(result.stderr);
-	}
+        if (result.error) {
+                throw result.error;
+        }
+
+        if (result.status !== 0) {
+                throw new Error(
+                        `${command} failed:\n${result.stderr || result.stdout}`,
+                );
+        }
+
+        return result;
+}
+
+function getLatestReleaseTag(repository) {
+        const result = runCommand('gh', [
+                'release',
+                'view',
+                '--repo',
+                repository,
+                '--json',
+                'tagName',
+                '--jq',
+                '.tagName',
+        ]);
+
+        const tag = result.stdout.trim();
+
+        if (!tag) {
+                throw new Error(
+                        `Could not determine the latest release tag for ${repository}.`,
+                );
+        }
+
+        console.log(`${repository}: latest release ${tag}`);
+
+        return tag;
+}
+
+function downloadReleaseSource(manual) {
+        const {
+                repository,
+                sourceDirectory,
+                texinfoFile,
+        } = manual;
+
+        const tag = getLatestReleaseTag(repository);
+        const archive = join(build, `${repository.split('/')[1]}-${tag}.tar.gz`);
+        const stagingDirectory = `${sourceDirectory}.tmp`;
+
+        const archiveUrl =
+                `https://codeload.github.com/${repository}/tar.gz/refs/tags/${encodeURIComponent(tag)}`;
+
+        rmSync(archive, { force: true });
+        rmSync(stagingDirectory, { recursive: true, force: true });
+        mkdirSync(stagingDirectory, { recursive: true });
+
+        console.log(`Downloading ${repository} ${tag}...`);
+
+        runCommand('curl', [
+                '--fail',
+                '--location',
+                '--retry',
+                '3',
+                '--output',
+                archive,
+                archiveUrl,
+        ]);
+
+        console.log(`Extracting ${repository}...`);
+
+        runCommand('tar', [
+                '-xzf',
+                archive,
+                '--strip-components=1',
+                '-C',
+                stagingDirectory,
+        ]);
+
+        const texinfoSource = join(stagingDirectory, texinfoFile);
+
+        if (!existsSync(texinfoSource)) {
+                throw new Error(
+                        `${repository} ${tag} archive does not contain ${texinfoFile}.`,
+                );
+        }
+
+        rmSync(sourceDirectory, { recursive: true, force: true });
+        renameSync(stagingDirectory, sourceDirectory);
+        rmSync(archive, { force: true });
+
+        manual.tag = tag;
+        manual.source = join(sourceDirectory, texinfoFile);
+	manual.workingDirectory = dirname(manual.source);
+
+        console.log(`Prepared ${repository} ${tag}: ${manual.source}`);
+}
+
+function runMakeinfo(args, format, workingDirectory) {
+        const result = spawnSync('makeinfo', args, {
+                cwd: workingDirectory,
+                encoding: 'utf8',
+                maxBuffer: 16 * 1024 * 1024,
+        });
+
+        if (result.error) {
+                throw result.error;
+        }
+
+        if (result.status !== 0) {
+                throw new Error(
+                        `${format} generation failed:\n${result.stderr || result.stdout}`,
+                );
+        }
+
+        if (result.stderr.trim()) {
+                process.stderr.write(result.stderr);
+        }
 }
 
 function runPdfScript(sourceFile, workingDirectory, outputFile, manualName) {
-	const result = spawnSync(pdfScript, [sourceFile], {
-		cwd: workingDirectory,
-		encoding: 'utf8',
-		maxBuffer: 16 * 1024 * 1024,
-	});
+        const result = spawnSync(pdfScript, [sourceFile], {
+                cwd: workingDirectory,
+                encoding: 'utf8',
+                maxBuffer: 16 * 1024 * 1024,
+        });
 
-	if (result.error) {
-		throw result.error;
-	}
+        if (result.error) {
+                throw result.error;
+        }
 
-	if (result.stdout) {
-		process.stdout.write(result.stdout);
-	}
+        if (result.stdout) {
+                process.stdout.write(result.stdout);
+        }
 
-	if (result.stderr) {
-		process.stderr.write(result.stderr);
-	}
+        if (result.stderr) {
+                process.stderr.write(result.stderr);
+        }
 
-	if (result.status !== 0) {
-		throw new Error(`${manualName} PDF generation failed.`);
-	}
+        if (result.status !== 0) {
+                throw new Error(`${manualName} PDF generation failed.`);
+        }
 
-	if (!existsSync(outputFile)) {
-		throw new Error(
-			`PDF script completed but did not produce ${outputFile}`,
-		);
-	}
+        if (!existsSync(outputFile)) {
+                throw new Error(
+                        `PDF script completed but did not produce ${outputFile}`,
+                );
+        }
 }
 
-const texinfoManuals = {
-	niori: {
-		source,
-		buildDirectory: join(build, 'niori', 'html'),
-		pagesDirectory: join(root, '_source', 'documentation', 'niori'),
-		permalink: '/documentation/niori/',
-		title: 'Niori',
-		description: 'Documentation for the Niori medical information manager.',
-		titleSuffix: /\s*\(Niori Manual\)$/,
-	},
-	nioriPdf: {
-		source: nioriPdfSource,
-		buildDirectory: join(nioriPdfBuild, 'html'),
-		pagesDirectory: join(root, '_source', 'documentation', 'niori-pdf'),
-		permalink: '/documentation/niori-pdf/',
-		title: 'niori-pdf',
-		description: 'Documentation for niori-pdf, PDF generation in pure Emacs Lisp.',
-		titleSuffix: /\s*\(niori-pdf:.*$/,
-	},
-};
+function copyHtmlAssets(sourceDirectory, destinationDirectory) {
+        for (const entry of readdirSync(sourceDirectory, {
+                withFileTypes: true,
+        })) {
+                const sourcePath = join(sourceDirectory, entry.name);
+                const destinationPath = join(destinationDirectory, entry.name);
+
+                if (entry.isDirectory()) {
+                        mkdirSync(destinationPath, { recursive: true });
+                        copyHtmlAssets(sourcePath, destinationPath);
+                } else if (entry.isFile() && !/\.html?$/i.test(entry.name)) {
+                        copyFileSync(sourcePath, destinationPath);
+                }
+        }
+}
 
 function generateTexinfoHtmlPages(manual) {
-	const { buildDirectory, pagesDirectory } = manual;
+        const {
+                buildDirectory,
+                pagesDirectory,
+                source,
+                sourceDirectory,
+        } = manual;
 
-	rmSync(buildDirectory, { recursive: true, force: true });
-	mkdirSync(buildDirectory, { recursive: true });
+        rmSync(buildDirectory, { recursive: true, force: true });
+        mkdirSync(buildDirectory, { recursive: true });
 
-	runMakeinfo(
-		[
-			'--html',
-			'--split=chapter',
-			`--output=${buildDirectory}/`,
-			manual.source,
-		],
-		`${manual.title} HTML`,
-	);
+        runMakeinfo(
+                [
+                        '--html',
+                        '--split=chapter',
+                        `--output=${buildDirectory}/`,
+                        source,
+                ],
+                `${manual.title} HTML`,
+                manual.workingDirectory,
+        );
 
-	const htmlFiles = readdirSync(buildDirectory)
-		.filter((filename) => filename.endsWith('.html'))
-		.sort((a, b) => a.localeCompare(b));
+        const htmlFiles = readdirSync(buildDirectory)
+                .filter((filename) => filename.endsWith('.html'))
+                .sort((a, b) => a.localeCompare(b));
 
-	if (!htmlFiles.includes('index.html')) {
-		throw new Error(
-			`${manual.title} HTML generation did not produce index.html.`,
-		);
-	}
+        if (!htmlFiles.includes('index.html')) {
+                throw new Error(
+                        `${manual.title} HTML generation did not produce index.html.`,
+                );
+        }
 
-	rmSync(pagesDirectory, { recursive: true, force: true });
-	mkdirSync(pagesDirectory, { recursive: true });
+        rmSync(pagesDirectory, { recursive: true, force: true });
+        mkdirSync(pagesDirectory, { recursive: true });
 
-	for (const filename of htmlFiles) {
-		const html = readFileSync(join(buildDirectory, filename), 'utf8');
-		const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
-		const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
+        for (const filename of htmlFiles) {
+                const html = readFileSync(join(buildDirectory, filename), 'utf8');
+                const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
+                const body = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1];
 
-		if (!title || !body) {
-			throw new Error(
-				`Could not extract title or body from ${manual.title} HTML file ${filename}.`,
-			);
-		}
+                if (!title || !body) {
+                        throw new Error(
+                                `Could not extract title or body from ${manual.title} HTML file ${filename}.`,
+                        );
+                }
 
-		const pageTitle = filename === 'index.html'
-			? manual.title
-			: title.replace(manual.titleSuffix, '');
-		const permalink = filename === 'index.html'
-			? manual.permalink
-			: `${manual.permalink}${filename}`;
+                const pageTitle = filename === 'index.html'
+                        ? manual.title
+                        : title.replace(manual.titleSuffix, '');
 
-		const page = [
-			'---',
-			`title: ${JSON.stringify(pageTitle)}`,
-			`description: ${JSON.stringify(manual.description)}`,
-			'layout: base.html',
-			`permalink: ${permalink}`,
-			'---',
-			'',
-			'<main class="grid">',
-			'    <article class="line-length-lg texinfo-manual">',
-			body.trim(),
-			'    </article>',
-			'</main>',
-			'',
-		].join('\n');
+                const permalink = filename === 'index.html'
+                        ? manual.permalink
+                        : `${manual.permalink}${filename}`;
 
-		writeFileSync(join(pagesDirectory, filename), page, 'utf8');
-	}
+                const page = [
+                        '---',
+                        `title: ${JSON.stringify(pageTitle)}`,
+                        `description: ${JSON.stringify(manual.description)}`,
+                        'layout: base.html',
+                        `permalink: ${permalink}`,
+                        '---',
+                        '',
+                        '<main class="grid">',
+                        '    <article class="line-length-lg texinfo-manual">',
+                        body.trim(),
+                        '    </article>',
+                        '</main>',
+                        '',
+                ].join('\n');
 
-	console.log(
-		`Generated ${htmlFiles.length} ${manual.title} Eleventy HTML pages.`,
-	);
+                writeFileSync(join(pagesDirectory, filename), page, 'utf8');
+        }
+
+        // Preserve images, stylesheets, and other resources referenced by
+        // the generated HTML pages.
+        copyHtmlAssets(buildDirectory, pagesDirectory);
+
+        console.log(
+                `Generated ${htmlFiles.length} ${manual.title} Eleventy HTML pages.`,
+        );
 }
 
-function buildNioriPdf() {
-	generateTexinfoHtmlPages(texinfoManuals.nioriPdf);
+function buildManualPdf(manual, destinationFile) {
+        const outputFile = join(
+                manual.workingDirectory,
+                `${manual.texinfoFile.split('/').at(-1).replace(/\.texi$/, '')}.pdf`,
+        );
 
-	runPdfScript(
-		nioriPdfSource,
-		nioriPdfBuild,
-		nioriPdfOutput,
-		'niori-pdf',
-	);
+        runPdfScript(
+                manual.source,
+                manual.workingDirectory,
+                outputFile,
+                manual.title,
+        );
 
-	const pdfDestination = join(
-		downloads,
-		'niori-pdf',
-		'niori-pdf-manual.pdf',
-	);
+        mkdirSync(dirname(destinationFile), { recursive: true });
+        copyFileSync(outputFile, destinationFile);
 
-	mkdirSync(dirname(pdfDestination), { recursive: true });
-	copyFileSync(nioriPdfOutput, pdfDestination);
-
-	console.log('Generated niori-pdf HTML and PDF manuals.');
+        console.log(`Copied ${manual.title} PDF to ${destinationFile}`);
 }
 
-function copyPdfTree(sourceDir, destinationDir) {
-	if (!existsSync(sourceDir)) {
-		return;
-	}
+function copyPdfTree(sourceDirectory, destinationDirectory) {
+        if (!existsSync(sourceDirectory)) {
+                return;
+        }
 
-	mkdirSync(destinationDir, { recursive: true });
+        mkdirSync(destinationDirectory, { recursive: true });
 
-	for (const entry of readdirSync(sourceDir, {
-		withFileTypes: true,
-	})) {
-		const sourcePath = join(sourceDir, entry.name);
-		const destinationPath = join(destinationDir, entry.name);
+        for (const entry of readdirSync(sourceDirectory, {
+                withFileTypes: true,
+        })) {
+                const sourcePath = join(sourceDirectory, entry.name);
+                const destinationPath = join(destinationDirectory, entry.name);
 
-		if (entry.isDirectory()) {
-			copyPdfTree(sourcePath, destinationPath);
-		} else if (entry.isFile() && /\.pdf$/i.test(entry.name)) {
-			copyFileSync(sourcePath, destinationPath);
-		}
-	}
+                if (entry.isDirectory()) {
+                        copyPdfTree(sourcePath, destinationPath);
+                } else if (entry.isFile() && /\.pdf$/i.test(entry.name)) {
+                        copyFileSync(sourcePath, destinationPath);
+                }
+        }
 }
 
 function escapeHtml(value) {
-	return value
-		.replaceAll('&', '&amp;')
-		.replaceAll('<', '&lt;')
-		.replaceAll('>', '&gt;')
-		.replaceAll('"', '&quot;')
-		.replaceAll("'", '&#39;');
+        return value
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
 }
 
 function collectPdfFiles(directory, relative = '') {
-	if (!existsSync(directory)) {
-		return [];
-	}
+        if (!existsSync(directory)) {
+                return [];
+        }
 
-	const files = [];
+        const files = [];
 
-	for (const entry of readdirSync(directory, {
-		withFileTypes: true,
-	})) {
-		const relativePath = join(relative, entry.name);
-		const fullPath = join(directory, entry.name);
+        for (const entry of readdirSync(directory, {
+                withFileTypes: true,
+        })) {
+                const relativePath = join(relative, entry.name);
+                const fullPath = join(directory, entry.name);
 
-		if (entry.isDirectory()) {
-			files.push(...collectPdfFiles(fullPath, relativePath));
-		} else if (entry.isFile() && /\.pdf$/i.test(entry.name)) {
-			files.push(relativePath);
-		}
-	}
+                if (entry.isDirectory()) {
+                        files.push(...collectPdfFiles(fullPath, relativePath));
+                } else if (entry.isFile() && /\.pdf$/i.test(entry.name)) {
+                        files.push(relativePath);
+                }
+        }
 
-	return files.sort((a, b) => a.localeCompare(b));
+        return files.sort((a, b) => a.localeCompare(b));
 }
 
 function generateOtherDocumentsInclude() {
-	const sourceDir = join(docs, 'pdf');
-	const includeDir = join(root, '_source', '_includes');
-	const includeFile = join(includeDir, 'other-documents.html');
+        const sourceDirectory = join(docs, 'pdf');
+        const includeDirectory = join(root, '_source', '_includes');
+        const includeFile = join(includeDirectory, 'other-documents.html');
 
-	mkdirSync(includeDir, { recursive: true });
+        mkdirSync(includeDirectory, { recursive: true });
 
-	const files = collectPdfFiles(sourceDir);
+        const files = collectPdfFiles(sourceDirectory);
 
-	let output;
+        let output;
 
-	if (files.length === 0) {
-		output = '<p>No additional documents are currently available.</p>\n';
-	} else {
-		output = '<ul>\n';
+        if (files.length === 0) {
+                output = '<p>No additional documents are currently available.</p>\n';
+        } else {
+                output = '<ul>\n';
 
-		for (const file of files) {
-			const urlPath = file.split(/[\\/]/).map(encodeURIComponent).join('/');
+                for (const file of files) {
+                        const urlPath = file
+                                .split(/[\\/]/)
+                                .map(encodeURIComponent)
+                                .join('/');
 
-			output += `  <li><a href="/assets/downloads/documentation/pdf/${urlPath}">${escapeHtml(file)}</a></li>\n`;
-		}
+                        output += `  <li><a href="/assets/downloads/documentation/pdf/${urlPath}">${escapeHtml(file)}</a></li>\n`;
+                }
 
-		output += '</ul>\n';
-	}
+                output += '</ul>\n';
+        }
 
-	writeFileSync(includeFile, output, 'utf8');
+        writeFileSync(includeFile, output, 'utf8');
 }
 
-mkdirSync(build, { recursive: true });
-rmSync(legacyNioriHtml, { force: true });
-rmSync(legacyNioriInclude, { force: true });
+function buildNiori() {
+        const manual = texinfoManuals.niori;
 
-generateTexinfoHtmlPages(texinfoManuals.niori);
+        generateTexinfoHtmlPages(manual);
 
-generateOtherDocumentsInclude();
+        runMakeinfo(
+                [
+                        '--info',
+                        '--no-split',
+                        `--output=${infoOutput}`,
+                        manual.source,
+                ],
+                'Niori Info',
+                manual.workingDirectory,
+        );
 
-runMakeinfo(['--info', '--no-split', `--output=${infoOutput}`, source], 'Info');
+        buildManualPdf(
+                manual,
+                join(downloads, 'niori', 'niori-manual.pdf'),
+        );
 
-runPdfScript(source, build, pdfOutput, 'Niori');
+        const cheatSheet = join(docs, 'niori-cheat-sheet.pdf');
 
-const nioriDownloads = join(downloads, 'niori');
-mkdirSync(nioriDownloads, { recursive: true });
+        if (existsSync(cheatSheet)) {
+                copyFileSync(
+                        cheatSheet,
+                        join(downloads, 'niori', 'niori-cheat-sheet.pdf'),
+                );
+        } else {
+                console.warn(`Cheat sheet not found: ${cheatSheet}`);
+        }
+}
 
-copyFileSync(pdfOutput, join(nioriDownloads, 'niori-manual.pdf'));
+function buildNioriPdf() {
+        const manual = texinfoManuals.nioriPdf;
+        const userGuide = texinfoManuals.nioriPdfUserGuide;
 
-copyFileSync(
-	join(docs, 'niori-cheat-sheet.pdf'),
-	join(nioriDownloads, 'niori-cheat-sheet.pdf'),
-);
+        // Reference manual: HTML and PDF.
+        generateTexinfoHtmlPages(manual);
 
-copyPdfTree(join(docs, 'pdf'), join(downloads, 'pdf'));
+        buildManualPdf(
+                manual,
+                join(downloads, 'niori-pdf', 'niori-pdf-manual.pdf'),
+        );
 
-buildNioriPdf();
+        // User guide: HTML and PDF.
+        generateTexinfoHtmlPages(userGuide);
 
-console.log('Generated Niori and niori-pdf documentation.');
+        buildManualPdf(
+                userGuide,
+                join(downloads, 'niori-pdf', 'niori-pdf-user-guide.pdf'),
+        );
+}
+
+function main() {
+        mkdirSync(build, { recursive: true });
+        mkdirSync(sources, { recursive: true });
+
+        rmSync(legacyNioriHtml, { force: true });
+        rmSync(legacyNioriInclude, { force: true });
+
+	        // Resolve and download both releases before starting the builds.
+        downloadReleaseSource(texinfoManuals.niori);
+        downloadReleaseSource(texinfoManuals.nioriPdf);
+
+        // The user guide belongs to the same niori-pdf release archive.
+        // Reuse its extracted source tree rather than downloading it again.
+        texinfoManuals.nioriPdfUserGuide.tag =
+                texinfoManuals.nioriPdf.tag;
+
+        texinfoManuals.nioriPdfUserGuide.source = join(
+                texinfoManuals.nioriPdfUserGuide.sourceDirectory,
+                texinfoManuals.nioriPdfUserGuide.texinfoFile,
+        );
+
+        texinfoManuals.nioriPdfUserGuide.workingDirectory = dirname(
+                texinfoManuals.nioriPdfUserGuide.source,
+        );
+
+        generateOtherDocumentsInclude();
+
+        buildNiori();
+        buildNioriPdf();
+
+        copyPdfTree(
+                join(docs, 'pdf'),
+                join(downloads, 'pdf'),
+        );
+
+        console.log(
+                `Generated Niori ${texinfoManuals.niori.tag} and niori-pdf ${texinfoManuals.nioriPdf.tag} documentation.`,
+        );
+}
+
+main();

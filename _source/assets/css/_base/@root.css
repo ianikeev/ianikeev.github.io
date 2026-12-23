@@ -52,10 +52,10 @@
   --------------------------------------------------------------------------- */
 
 	/* font stacks */
-	--font-family-main: "Erewhon", Georgia, serif;
-	--font-family-heading: "IBM Plex Sans", system-ui, sans-serif;
-	--font-family-interface: var(--font-family-heading);
-	--font-family-code: "Inconsolata", ui-monospace, monospace;
+    --font-family-main: "Alegreya", Georgia, serif;
+    --font-family-heading: "Alegreya Sans", system-ui, sans-serif;
+    --font-family-interface: var(--font-family-heading);
+    --font-family-code: "IBM Plex Mono", ui-monospace, monospace;
 
 	/* font properties */
 	--font-weight-xs: 200;

@@ -21,10 +21,10 @@
 # Default fonts (mode FONT_MODE=texlive: the OpenType files shipped by these
 # TeX Live packages are loaded by FILENAME via kpathsea, so they do NOT need
 # to be installed system-wide):
-#   body text ........ Erewhon (Regular)      package: erewhon
-#   headings ......... IBM Plex Mono (Medium) package: plex
-#   sans (@sansserif)  IBM Plex Sans (Medium) package: plex
-#   code/mono ........ Inconsolata (zi4)      package: inconsolata
+#   body text ........ Alegreya (Regular)          package: alegreya
+#   headings ......... Alegreya Sans (Medium)       package: alegreya
+#   sans (@sansserif)  Alegreya Sans (Regular)      package: alegreya
+#   code/mono ........ IBM Plex Mono (Regular)      package: plex
 #
 # Index note: the generated file starts a new page before EVERY @printindex
 # list — and because the book class is two-sided, imakeidx's default
@@ -40,9 +40,9 @@
 # Heading typography: the LaTeX backend emits plain book-class sectioning
 # (\chapter/\section/...), which by default typesets headings in the MAIN
 # serif font (bold) — the sans family is NOT used for headings. To put
-# IBM Plex Mono on every heading, this script patches the class's heading
-# macros (etoolbox \patchcmd; deliberately NO titlesec — it conflicts with
-# the generated document) and inserts \NioriHeadingFont (IBM Plex Mono)
+# Alegreya Sans Medium on every heading, this script patches the class's
+# heading macros (etoolbox \patchcmd; deliberately NO titlesec — it conflicts
+# with the generated document) and inserts \NioriHeadingFont (Alegreya Sans)
 # into chapter/part heads, all \@startsection levels, the title-page
 # heading and the titleps running heads. Patch failures degrade to a
 # build-time warning instead of breaking the compile.
@@ -86,17 +86,22 @@
 #     # in niori.tex preamble: DELETE \usepackage[utf8]{inputenc} and
 #     # \usepackage[T1]{fontenc}, then ADD right after \documentclass{book}:
 #     #   \usepackage{fontspec}
-#     #   \setmainfont{Erewhon-Regular.otf}[ BoldFont = Erewhon-Bold.otf,
-#     #     ItalicFont = Erewhon-Italic.otf,
-#     #     BoldItalicFont = Erewhon-BoldItalic.otf ]
-#     #   \newfontfamily\NioriHeadingFont{IBMPlexMono-Medium.otf}[
+#     #   \setmainfont{Alegreya-Regular.otf}[
+#     #     BoldFont = Alegreya-Bold.otf,
+#     #     ItalicFont = Alegreya-Italic.otf,
+#     #     BoldItalicFont = Alegreya-BoldItalic.otf ]
+#     #   \newfontfamily\NioriHeadingFont{AlegreyaSans-Medium.otf}[
+#     #     BoldFont = AlegreyaSans-Bold.otf,
+#     #     ItalicFont = AlegreyaSans-MediumItalic.otf,
+#     #     BoldItalicFont = AlegreyaSans-BoldItalic.otf ]
+#     #   \setsansfont{AlegreyaSans-Regular.otf}[
+#     #     BoldFont = AlegreyaSans-Bold.otf,
+#     #     ItalicFont = AlegreyaSans-Italic.otf,
+#     #     BoldItalicFont = AlegreyaSans-BoldItalic.otf ]
+#     #   \setmonofont{IBMPlexMono-Regular.otf}[
 #     #     BoldFont = IBMPlexMono-Bold.otf,
-#     #     ItalicFont = IBMPlexMono-MediumItalic.otf,
-#     #     BoldItalicFont = IBMPlexMono-BoldItalic.otf ]
-#     #   \setsansfont{IBMPlexSans-Medium.otf}[ BoldFont = IBMPlexSans-Bold.otf,
-#     #     ItalicFont = IBMPlexSans-MediumItalic.otf,
-#     #     BoldItalicFont = IBMPlexSans-BoldItalic.otf ]
-#     #   \setmonofont{Inconsolatazi4-Regular.otf}[ BoldFont = Inconsolatazi4-Bold.otf,
+#     #     ItalicFont = IBMPlexMono-Italic.otf,
+#     #     BoldItalicFont = IBMPlexMono-BoldItalic.otf,
 #     #     Scale = MatchLowercase ]
 #     #   plus \usepackage{framed} and the heading/code-box/table \AtBeginDocument
 #     #   block — copy it verbatim from FONTBLOCK in this script
@@ -105,20 +110,19 @@
 # Requirements:
 #   * GNU Texinfo >= 7.0 for `texi2any --latex` (7.1+ recommended).
 #       Debian/Ubuntu:  sudo apt install texinfo texlive-xetex latexmk
-#                       texlive-fonts-extra   (erewhon, plex, inconsolata)
+#                       TeX Live packages for Alegreya, Plex and framed
 #                       (Ubuntu 22.04 ships texinfo 6.8 — too old; build a
 #                        newer one from source, see TEXINFO_FROM_SOURCE below)
 #       Fedora:         sudo dnf install texinfo texlive-xetex latexmk
-#                       texlive-erewhon texlive-plex texlive-inconsolata
-#                       texlive-framed
+#                       plus the TeX Live Alegreya, Plex and framed packages
 #       macOS:          brew install texinfo && export PATH="$(brew --prefix texinfo)/bin:$PATH"
-#                       plus MacTeX (BasicTeX: sudo tlmgr install erewhon
-#                       plex inconsolata latexmk framed)
+#                       plus MacTeX (BasicTeX: sudo tlmgr install alegreya
+#                       plex latexmk framed)
 #       Windows:        use WSL; MiKTeX alone does not ship texi2any.
 #   * In texlive mode the fonts come from the packages above; in fontspec
 #     mode the three families must be installed system-wide.
-#   * Inconsolata has no italic/bold-italic design upstream — bold italic
-#     code will be substituted by bold; everything else is covered.
+#   * All four styles (regular, bold, italic and bold italic) are available
+#     for all three font families.
 #
 # If texi2any is too old and you cannot get a distro upgrade:
 #   TEXINFO_FROM_SOURCE:  curl -O https://ftp.gnu.org/gnu/texinfo/texinfo-7.3.tar.xz
@@ -132,29 +136,34 @@ set -euo pipefail
 FONT_MODE="${FONT_MODE:-texlive}"   # texlive | fontspec (system-wide)
 
 # --- texlive mode: OTF files shipped in TeX Live packages -------------------
-MAIN_UP="${MAIN_UP:-Erewhon-Regular.otf}"
-MAIN_BOLD="${MAIN_BOLD:-Erewhon-Bold.otf}"
-MAIN_ITALIC="${MAIN_ITALIC:-Erewhon-Italic.otf}"
-MAIN_BOLDITALIC="${MAIN_BOLDITALIC:-Erewhon-BoldItalic.otf}"
-# --- headings: IBM Plex Mono (patched into the class heading macros) --------
-HEADING_UP="${HEADING_UP:-IBMPlexMono-Medium.otf}"       # Medium upright — heading weight
-HEADING_BOLD="${HEADING_BOLD:-IBMPlexMono-Bold.otf}"     # bold headings = full Bold
-HEADING_ITALIC="${HEADING_ITALIC:-IBMPlexMono-MediumItalic.otf}"
-HEADING_BOLDITALIC="${HEADING_BOLDITALIC:-IBMPlexMono-BoldItalic.otf}"
+MAIN_UP="${MAIN_UP:-Alegreya-Regular.otf}"
+MAIN_BOLD="${MAIN_BOLD:-Alegreya-Bold.otf}"
+MAIN_ITALIC="${MAIN_ITALIC:-Alegreya-Italic.otf}"
+MAIN_BOLDITALIC="${MAIN_BOLDITALIC:-Alegreya-BoldItalic.otf}"
 
-# --- sans family (only @sansserif in body text reaches it) ------------------
-SANS_UP="${SANS_UP:-IBMPlexSans-Medium.otf}"
-SANS_BOLD="${SANS_BOLD:-IBMPlexSans-Bold.otf}"
-SANS_ITALIC="${SANS_ITALIC:-IBMPlexSans-MediumItalic.otf}"
-SANS_BOLDITALIC="${SANS_BOLDITALIC:-IBMPlexSans-BoldItalic.otf}"
-MONO_UP="${MONO_UP:-Inconsolatazi4-Regular.otf}"     # zi4 = the package's tuned cut
-MONO_BOLD="${MONO_BOLD:-Inconsolatazi4-Bold.otf}"    # (slashed zero, upright quotes)
+# --- headings: Alegreya Sans Medium -----------------------------------------
+HEADING_UP="${HEADING_UP:-AlegreyaSans-Medium.otf}"
+HEADING_BOLD="${HEADING_BOLD:-AlegreyaSans-Bold.otf}"
+HEADING_ITALIC="${HEADING_ITALIC:-AlegreyaSans-MediumItalic.otf}"
+HEADING_BOLDITALIC="${HEADING_BOLDITALIC:-AlegreyaSans-BoldItalic.otf}"
+
+# --- sans family: Alegreya Sans ---------------------------------------------
+SANS_UP="${SANS_UP:-AlegreyaSans-Regular.otf}"
+SANS_BOLD="${SANS_BOLD:-AlegreyaSans-Bold.otf}"
+SANS_ITALIC="${SANS_ITALIC:-AlegreyaSans-Italic.otf}"
+SANS_BOLDITALIC="${SANS_BOLDITALIC:-AlegreyaSans-BoldItalic.otf}"
+
+# --- code: IBM Plex Mono -----------------------------------------------------
+MONO_UP="${MONO_UP:-IBMPlexMono-Regular.otf}"
+MONO_BOLD="${MONO_BOLD:-IBMPlexMono-Bold.otf}"
+MONO_ITALIC="${MONO_ITALIC:-IBMPlexMono-Italic.otf}"
+MONO_BOLDITALIC="${MONO_BOLDITALIC:-IBMPlexMono-BoldItalic.otf}"
 
 # --- fontspec mode: families installed system-wide --------------------------
-MAIN_FONT="${MAIN_FONT:-Erewhon}"
-HEADING_FONT="${HEADING_FONT:-IBM Plex Mono}"
-SANS_FONT="${SANS_FONT:-IBM Plex Sans}"
-MONO_FONT="${MONO_FONT:-Inconsolata}"
+MAIN_FONT="${MAIN_FONT:-Alegreya}"
+HEADING_FONT="${HEADING_FONT:-Alegreya Sans}"
+SANS_FONT="${SANS_FONT:-Alegreya Sans}"
+MONO_FONT="${MONO_FONT:-IBM Plex Mono}"
 
 # --- page layout and visual style --------------------------------------------
 PAPER="${PAPER:-a4paper}"
@@ -178,7 +187,7 @@ TEXT_COLOR="${TEXT_COLOR:-26313D}"
 HEADING_COLOR="${HEADING_COLOR:-214F98}"
 ACCENT_COLOR="${ACCENT_COLOR:-005C62}"
 CODE_BACKGROUND="${CODE_BACKGROUND:-EEF5FC}"
-CODE_RULE="${CODE_RULE:-7D8FA0}"
+CODE_RULE="${CODE_RULE:-5B8FCB}"
 
 # NEW: --- table styling ------------------------------------------------------
 # Header/term text of every table is recoloured to TABLE_HEADER_COLOR (default
@@ -186,7 +195,7 @@ CODE_RULE="${CODE_RULE:-7D8FA0}"
 # TABLE_STRIPE_COLOR (a very light blue-grey; decorative, so it is below the
 # 3:1 non-text rule — set something like DCE9F5 if the stripe itself must pass).
 TABLE_HEADER_COLOR="${TABLE_HEADER_COLOR:-1A3A5C}"
-TABLE_STRIPE_COLOR="${TABLE_STRIPE_COLOR:-F0F5FA}"
+TABLE_STRIPE_COLOR="${TABLE_STRIPE_COLOR:-DCE9F5}"
 
 # Wrap Texinfo preformatted (code) blocks in a page-breakable box filled
 # with NioriCodeBackground and edged in NioriCodeRule ("framed" package).
@@ -235,7 +244,7 @@ if [ "$FONT_MODE" = "texlive" ]; then
     MAIN_SPEC="$(family_spec setmainfont  "$MAIN_UP"  "$MAIN_BOLD"  "$MAIN_ITALIC"  "$MAIN_BOLDITALIC"  "$MAIN_OPTS")"
     HEADING_SPEC="$(family_spec 'newfontfamily\NioriHeadingFont' "$HEADING_UP" "$HEADING_BOLD" "$HEADING_ITALIC" "$HEADING_BOLDITALIC" "$HEADING_OPTS")"
     SANS_SPEC="$(family_spec setsansfont  "$SANS_UP"  "$SANS_BOLD"  "$SANS_ITALIC"  "$SANS_BOLDITALIC"  "$SANS_OPTS")"
-    MONO_SPEC="$(family_spec setmonofont  "$MONO_UP"  "$MONO_BOLD"  "-"             "-"                 "$MONO_OPTS")"
+    MONO_SPEC="$(family_spec setmonofont  "$MONO_UP"  "$MONO_BOLD"  "$MONO_ITALIC" "$MONO_BOLDITALIC" "$MONO_OPTS")"
 elif [ "$FONT_MODE" = "fontspec" ]; then
     MAIN_SPEC="$(named_family setmainfont "$MAIN_FONT" "$MAIN_OPTS")"
     HEADING_SPEC="$(named_family 'newfontfamily\NioriHeadingFont' "$HEADING_FONT" "$HEADING_OPTS")"
@@ -287,16 +296,16 @@ if [ "$CODE_BOX" = "1" ]; then
   \\global\\@newlistfalse}{\\endframed}"
 fi
 FONTBLOCK="$FONTBLOCK
-\\AtBeginDocument{%
-  \\color{NioriText}%
+\\AtBeginDocument{
+  \\color{NioriText}
   \\hypersetup{%
     colorlinks=true,
     linkcolor=NioriHeading,
     urlcolor=NioriAccent,
     citecolor=NioriHeading,
     bookmarksnumbered=true
-  }%
-  % --- IBM Plex Mono on chapter/part heads (book-class internals) ---
+  }
+  % --- Alegreya Sans on chapter/part heads (book-class internals) ---
   \\patchcmd{\\@makechapterhead}{\\raggedright\\normalfont}%
     {\\raggedright\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{chapter head}}%
   \\patchcmd{\\@makeschapterhead}{\\raggedright\\normalfont}%
@@ -325,7 +334,7 @@ if [ "$CODE_BOX" = "1" ]; then
     {\\NioriPreEnd\\end{NioriCodeBox}}"
 fi
 FONTBLOCK="$FONTBLOCK
-  % --- IBM Plex Mono on all \\@startsection levels
+  % --- Alegreya Sans on all \\@startsection levels
   \\renewcommand\\section{\\@startsection {section}{1}{\\z@}%
     {-3.5ex \\@plus -1ex \\@minus -.2ex}%
     {2.3ex \\@plus.2ex}%
@@ -410,11 +419,11 @@ fi
 
 if [ "$FONT_MODE" = "texlive" ]; then
     for f in "$MAIN_UP" "$MAIN_BOLD" "$MAIN_ITALIC" "$MAIN_BOLDITALIC" \
-             "$HEADING_UP" "$HEADING_BOLD" "$HEADING_ITALIC" "$HEADING_BOLDITALIC" \
-             "$SANS_UP" "$SANS_BOLD" "$SANS_ITALIC" "$SANS_BOLDITALIC" \
-             "$MONO_UP" "$MONO_BOLD"; do
+                        "$HEADING_UP" "$HEADING_BOLD" "$HEADING_ITALIC" "$HEADING_BOLDITALIC" \
+                        "$SANS_UP" "$SANS_BOLD" "$SANS_ITALIC" "$SANS_BOLDITALIC" \
+                        "$MONO_UP" "$MONO_BOLD" "$MONO_ITALIC" "$MONO_BOLDITALIC"; do
         kpsewhich --must-exist "$f" >/dev/null 2>&1 || \
-            say "      WARNING: '$f' not found in the TeX tree — install its package (erewhon / plex / inconsolata, see Requirements)."
+            say "      WARNING: '$f' not found in the TeX tree — install the required font package."
     done
 else
     if command -v fc-list >/dev/null 2>&1; then
@@ -442,25 +451,158 @@ texi2any --latex -o "$JOB.tex" "$SRC"
 # Pass the block via the environment: `awk -v` values undergo escape
 # processing (gawk turns \u into "u" and \s into "s", destroying the
 # backslashes), while ENVIRON values are taken literally by every awk.
+
 FONTBLOCK="$FONTBLOCK" PAPER="$PAPER" INDEX_COMPACT="$INDEX_COMPACT" awk '
+    function fix_multitable(line,    prefix, rest, check, n, e, w, out, i, deduction) {
+      prefix = "\\begin{tabular}{"
+
+      if (index(line, prefix) != 1)
+          return line
+
+      rest = substr(line, length(prefix) + 1)
+      check = rest
+      n = 0
+
+      while (substr(check, 1, 2) == "m{") {
+          e = index(check, "}")
+          if (!e)
+              return line
+
+          n++
+          check = substr(check, e + 1)
+
+          if (substr(check, 1, 1) == " ")
+              check = substr(check, 2)
+      }
+
+      if (n < 2 || substr(check, 1, 1) != "}")
+          return line
+
+      deduction = "\\tabcolsep"
+      out = "\\noindent\\begin{tabular}{@{}"
+
+      for (i = 1; i <= n; i++) {
+          e = index(rest, "}")
+          if (!e)
+              return line
+
+          w = substr(rest, 3, e - 3)
+
+          if (i > 1)
+              out = out " "
+
+          out = out "m{\\dimexpr " w " - " deduction " + \\tabcolsep/" n " + \\tabcolsep/" n "\\relax}"
+
+          rest = substr(rest, e + 1)
+
+          if (substr(rest, 1, 1) == " ")
+              rest = substr(rest, 2)
+      }
+
+      return out "@{}" rest
+  }
+
+      function break_long_identifier(line,    out, i, n, c, nextc, last) {
+      out = ""
+      n = length(line)
+      i = 1
+
+      while (i <= n) {
+          if (!in_texttt) {
+              if (substr(line, i, 8) == "\\texttt{") {
+                  out = out "\\texttt{"
+                  in_texttt = 1
+                  texttt_depth = 1
+                  i += 8
+              } else {
+                  out = out substr(line, i, 1)
+                  i++
+              }
+              continue
+          }
+
+          c = substr(line, i, 1)
+
+          # Preserve TeX control sequences and escaped characters.
+          if (c == "\\") {
+              out = out c
+              i++
+
+              if (i <= n) {
+                  c = substr(line, i, 1)
+
+                  if (c ~ /[A-Za-z]/) {
+                      while (i <= n && substr(line, i, 1) ~ /[A-Za-z]/) {
+                          out = out substr(line, i, 1)
+                          i++
+                      }
+                  } else {
+                      out = out c
+                      i++
+                  }
+              }
+              continue
+          }
+
+          out = out c
+
+          if (c == "{") {
+              texttt_depth++
+          } else if (c == "}") {
+              texttt_depth--
+
+              if (texttt_depth == 0)
+                  in_texttt = 0
+          } else if (in_texttt) {
+              if (c == "-" || c == "/" || c == "," ||
+                  c == "|" || c == " " || c == "\t") {
+                  nextc = substr(line, i + 1, 11)
+
+                  # Do not duplicate a breakpoint already present.
+                  if (nextc != "\\allowbreak")
+                      out = out "\\allowbreak{}"
+              }
+          }
+
+          i++
+      }
+
+      # A physical newline inside \texttt is also a possible break.
+      if (in_texttt && n > 0) {
+          last = substr(line, n, 1)
+
+          if (last != "-" && last != "/" && last != "," &&
+              last != "|" && last != " " && last != "\t")
+              out = out "\\allowbreak{}"
+      }
+
+      return out
+    }
+
   BEGIN {
       block = ENVIRON["FONTBLOCK"]
       paper = ENVIRON["PAPER"]
       compact = (ENVIRON["INDEX_COMPACT"] == "0") ? 0 : 1
+
       if (compact) {
           t["cp"] = "Concept Index"; t["fn"] = "Function Index"
           t["vr"] = "Variable Index"; t["ky"] = "Key Index"
           t["tp"] = "Type Index";     t["pg"] = "Program Index"
       }
   }
+
   !done && /^\\documentclass/ {
       if (paper != "letterpaper" && match($0, /\\documentclass(\[[^]]*\])?\{[A-Za-z]+\}/)) {
           cls = substr($0, RSTART, RLENGTH)
           sub(/.*\{/, "", cls); sub(/\}.*/, "", cls)
           $0 = "\\documentclass[" paper "]{" cls "}"
       }
-      print; print block; done = 1; next
-  }
+      print
+      print block
+      done = 1
+      next
+         }
+
   compact && /^\\indexsetup\{/ && $0 !~ /noclearpage/ {
       # Without noclearpage imakeidx issues \cleardoublepage before EVERY
       # \printindex (book class -> jump to next odd page). With several
@@ -470,45 +612,81 @@ FONTBLOCK="$FONTBLOCK" PAPER="$PAPER" INDEX_COMPACT="$INDEX_COMPACT" awk '
       # subheadings.
       line = $0
       sub(/level=\\relax/, "level=\\section*", line)
-      if (line ~ /\}%[ \t]*$/) { sub(/\}%[ \t]*$/, ",noclearpage}%", line) }
-      else if (line ~ /\}[ \t]*$/) { sub(/\}[ \t]*$/, ",noclearpage}", line) }
-      print line; next
+
+      if (line ~ /\}%[ \t]*$/)
+          sub(/\}%[ \t]*$/, ",noclearpage}%", line)
+      else if (line ~ /\}[ \t]*$/)
+          sub(/\}[ \t]*$/, ",noclearpage}", line)
+
+      print line
+      next
   }
+
   compact && /^\\makeindex\[/ && $0 ~ /,title=\]/ {
-      # backend emits "title=" (empty) for every index; give the standard
-      # Texinfo indices their usual names so the subheadings say something
+      # Backend emits "title=" (empty) for every index; give the standard
+      # Texinfo indices their usual names so the subheadings say something.
       line = $0
+
       if (match(line, /name=[A-Za-z]+/)) {
           nm = substr(line, RSTART + 5, RLENGTH - 5)
-          if (nm in t) sub(/title=\]/, "title=" t[nm] "]", line)
+          if (nm in t)
+              sub(/title=\]/, "title=" t[nm] "]", line)
       }
-      print line; next
+
+      print line
+      next
   }
+
   /\\chaptertitle/ {
-      # titleps running heads: put the heading font in front of the marks
+      # titleps running heads: put the heading font in front of the marks.
       sub(/\[\\chaptername/, "[\\NioriHeadingFont\\chaptername")
       sub(/\{\\chaptername/, "{\\NioriHeadingFont\\chaptername")
-      print; next
+      print
+      next
   }
+
   /\{\\huge \\bfseries / {
-      # title page: backend emits {\huge \bfseries @title} — heading font
+      # Title page: backend emits {\huge \bfseries @title}.
       sub(/\{\\huge \\bfseries /, "{\\NioriHeadingFont\\huge \\bfseries ")
-      print; next
+      print
+      next
   }
-  # swap the hyperref hidelinks option for colorlinks: hidelinks would
-  # kill the palette link colors (it hard-disables coloring, and a
-  # later \hypersetup{colorlinks=true} is ignored as "already
-  # used"). colorlinks=true at load time gives colored links AND no
-  # borders; the \hypersetup in the font block only switches
-  # WHICH colors are used. index() avoids ERE bracket-expression traps.
-  index($0, "\\usepackage") > 0 && \
-      index($0, "[hidelinks]") > 0 && index($0, "{hyperref}") > 0 {
-      sub(/hidelinks/, "colorlinks")
-      print; next
-  }
-  /^\\usepackage(\[[^]]*\])?\{inputenc\}/ ||
-  /^\\usepackage(\[[^]]*\])?\{fontenc\}/   { print "% stripped for fontspec: " $0; next }
-  { print }
+
+# Swap hyperrefs hidelinks option for colorlinks.
+index($0, "\\usepackage") > 0 && index($0, "[hidelinks]") > 0 && index($0, "{hyperref}") > 0 {
+        sub(/hidelinks/, "colorlinks")
+print
+next
+           }
+
+/^\\usepackage(\[[^]]*\])?\{inputenc\}/ ||
+    /^\\usepackage(\[[^]]*\])?\{fontenc\}/ {
+    print "% stripped for fontspec: " $0
+    next
+}
+
+/^\\begin\{tabular\}\{m\{/ {
+    $0 = fix_multitable($0)
+print
+next
+}
+/^\\begin\{tabularx\}/ {
+    in_tabularx = 1
+    print
+    next
+}
+
+/^\\end\{tabularx\}/ {
+    in_tabularx = 0
+    print
+    next
+}
+{
+    if (!in_tabularx && index($0, "\\index[") != 1)
+        $0 = break_long_identifier($0)
+
+    print
+}
 ' "$JOB.tex" > "$JOB.tex.tmp" && mv "$JOB.tex.tmp" "$JOB.tex"
 if ! grep -q 'usepackage{fontspec}' "$JOB.tex"; then
     say "ERROR: font block was not injected — no \\documentclass line found in $JOB.tex?"
