@@ -1,0 +1,107 @@
+---
+title: "niori-pdf User Guide"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="top-level-extent" id="Top">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Welcome.html" rel="next">Welcome</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h1 class="top" id="niori_002dpdf-User-Guide"><span>niori-pdf User Guide<a class="copiable-link" href="#niori_002dpdf-User-Guide"> &para;</a></span></h1>
+
+<p>This guide shows how to create PDF documents with niori-pdf, from a
+first document to complete reports.  It is intended for people who
+want to make documents rather than study the library&rsquo;s implementation.
+</p>
+
+<div class="region-contents" id="SEC_Contents">
+<h2 class="contents-heading">Table of Contents</h2>
+
+<div class="contents">
+
+<ul class="toc-numbered-mark">
+  <li><a id="toc-Welcome" href="Welcome.html">1 Welcome</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-What-you-will-find-in-this-guide" href="Welcome.html#What-you-will-find-in-this-guide">1.1 What you will find in this guide</a></li>
+  </ul></li>
+  <li><a id="toc-Getting-started" href="Getting-started.html">2 Getting started</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Install-and-load" href="Getting-started.html#Install-and-load">2.1 Install and load</a></li>
+    <li><a id="toc-Your-first-document" href="Getting-started.html#Your-first-document">2.2 Your first document</a></li>
+  </ul></li>
+  <li><a id="toc-The-two-APIs" href="The-two-APIs.html">3 The two APIs</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-A-minimal-flow-document" href="The-two-APIs.html#A-minimal-flow-document">3.1 A minimal flow document</a></li>
+  </ul></li>
+  <li><a id="toc-Text-elements" href="Text-elements.html">4 Text elements</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Headings" href="Text-elements.html#Headings">4.1 Headings</a></li>
+    <li><a id="toc-Paragraphs-and-alignment" href="Text-elements.html#Paragraphs-and-alignment">4.2 Paragraphs and alignment</a></li>
+    <li><a id="toc-Styled-runs" href="Text-elements.html#Styled-runs">4.3 Styled runs</a></li>
+    <li><a id="toc-Lists" href="Text-elements.html#Lists">4.4 Lists</a></li>
+    <li><a id="toc-Footnotes" href="Text-elements.html#Footnotes">4.5 Footnotes</a></li>
+  </ul></li>
+  <li><a id="toc-Page-setup-and-vertical-glue" href="Page-setup-and-vertical-glue.html">5 Page setup and vertical glue</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-The-page" href="Page-setup-and-vertical-glue.html#The-page">5.1 The page</a></li>
+    <li><a id="toc-Vertical-glue-and-title-pages" href="Page-setup-and-vertical-glue.html#Vertical-glue-and-title-pages">5.2 Vertical glue and title pages</a></li>
+  </ul></li>
+  <li><a id="toc-Tables" href="Tables.html">6 Tables</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-A-basic-table" href="Tables.html#A-basic-table">6.1 A basic table</a></li>
+    <li><a id="toc-Cell-options-and-spans" href="Tables.html#Cell-options-and-spans">6.2 Cell options and spans</a></li>
+    <li><a id="toc-Long-tables" href="Tables.html#Long-tables">6.3 Long tables</a></li>
+  </ul></li>
+  <li><a id="toc-Images-and-figures" href="Images-and-figures.html">7 Images and figures</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Images-in-flow-documents" href="Images-and-figures.html#Images-in-flow-documents">7.1 Images in flow documents</a></li>
+  </ul></li>
+  <li><a id="toc-Charts" href="Charts.html">8 Charts</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Charts-inside-flow-documents" href="Charts.html#Charts-inside-flow-documents">8.1 Charts inside flow documents</a></li>
+  </ul></li>
+  <li><a id="toc-Boxes_002c-cards-and-columns" href="Boxes.html">9 Boxes, cards and columns</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-KPI-cards_003a-boxes-plus-columns" href="Boxes.html#KPI-cards_003a-boxes-plus-columns">9.1 KPI cards: boxes plus columns</a></li>
+  </ul></li>
+  <li><a id="toc-Floats-and-footnotes" href="Floats-and-footnotes.html">10 Floats and footnotes</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Floats" href="Floats-and-footnotes.html#Floats">10.1 Floats</a></li>
+    <li><a id="toc-Footnotes-1" href="Floats-and-footnotes.html#Footnotes-1">10.2 Footnotes</a></li>
+  </ul></li>
+  <li><a id="toc-Contents_002c-bookmarks-and-cross_002dreferences" href="Contents-and-references.html">11 Contents, bookmarks and cross-references</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Cross_002dreferences" href="Contents-and-references.html#Cross_002dreferences">11.1 Cross-references</a></li>
+  </ul></li>
+  <li><a id="toc-Drawing_002c-colors-and-transforms" href="Drawing-and-transforms.html">12 Drawing, colors and transforms</a></li>
+  <li><a id="toc-Barcodes-and-QR-codes" href="Barcodes-and-QR-codes.html">13 Barcodes and QR codes</a></li>
+  <li><a id="toc-Interactive-forms-_0028AcroForm_0029" href="Interactive-forms.html">14 Interactive forms (AcroForm)</a></li>
+  <li><a id="toc-Embedded-fonts-and-Unicode" href="Embedded-fonts-and-Unicode.html">15 Embedded fonts and Unicode</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-A-tour-of-writing-systems" href="Embedded-fonts-and-Unicode.html#A-tour-of-writing-systems">15.1 A tour of writing systems</a></li>
+  </ul></li>
+  <li><a id="toc-Archival-PDF_002fA-documents" href="Archival-PDF_002fA-documents.html">16 Archival PDF/A documents</a></li>
+  <li><a id="toc-Recipe-gallery" href="Recipe-gallery.html">17 Recipe gallery</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-Invoice" href="Recipe-gallery.html#Invoice">17.1 Invoice</a></li>
+    <li><a id="toc-Certificate" href="Recipe-gallery.html#Certificate">17.2 Certificate</a></li>
+    <li><a id="toc-Project-one_002dpager" href="Recipe-gallery.html#Project-one_002dpager">17.3 Project one-pager</a></li>
+  </ul></li>
+  <li><a id="toc-A-complete-report_002c-step-by-step" href="A-complete-report.html">18 A complete report, step by step</a></li>
+  <li><a id="toc-Troubleshooting-and-FAQ" href="Troubleshooting-and-FAQ.html">19 Troubleshooting and FAQ</a>
+  <ul class="toc-numbered-mark">
+    <li><a id="toc-FAQ" href="Troubleshooting-and-FAQ.html#FAQ">19.1 FAQ</a></li>
+  </ul></li>
+  <li><a id="toc-Glossary" href="Glossary.html">Glossary</a></li>
+</ul>
+</div>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Welcome.html" rel="next">Welcome</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

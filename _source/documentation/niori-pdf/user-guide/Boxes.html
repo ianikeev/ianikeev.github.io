@@ -1,0 +1,67 @@
+---
+title: "Boxes"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Boxes.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Boxes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Floats-and-footnotes.html" rel="next">Floats and footnotes</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Charts.html" rel="prev">Charts</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Boxes_002c-cards-and-columns"><span>9 Boxes, cards and columns<a class="copiable-link" href="#Boxes_002c-cards-and-columns"> &para;</a></span></h2>
+
+<p>A box is a card: padding, background, border, and its own nested
+content.  Columns lay several boxes side by side, and the row is as
+tall as the tallest column.  Together they cover KPI rows, side notes,
+framed figures and callouts.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-021.png" alt="Three-card KPI row with each card rendered as a box in a column row">
+</div><div class="center"><em class="emph">Figure 21: A three-card KPI row: each card is a box inside one column row.</em>
+</div>
+<ul class="mini-toc">
+<li><a href="#KPI-cards_003a-boxes-plus-columns">KPI cards: boxes plus columns</a></li>
+</ul>
+<div class="section-level-extent" id="KPI-cards_003a-boxes-plus-columns">
+<h3 class="section"><span>9.1 KPI cards: boxes plus columns<a class="copiable-link" href="#KPI-cards_003a-boxes-plus-columns"> &para;</a></span></h3>
+
+<p>A box builder can contain any flow blocks.  The following helper
+creates a centered metric and its explanatory label, then places three
+instances in a single row.
+</p>
+<div class="example">
+<pre class="example-preformatted">(defun kpi (big small)
+  (niori-pdf-flow-box
+   (lambda ()
+     (niori-pdf-flow-paragraph
+      (list (list big :font &quot;Helvetica-Bold&quot; :size 17
+                  :color '(0.2 0.35 0.5)))
+      :align 'center)
+     (niori-pdf-flow-paragraph
+      (list (list small :size 8 :color '(0.45 0.45 0.45)))
+      :align 'center))
+   :background '(0.967 0.973 0.984)
+   :border '(0.86 0.88 0.91) :padding 8))
+
+(niori-pdf-flow-columns
+ (list (lambda () (kpi &quot;156 k&quot; &quot;Revenue Q4&quot;))
+       (lambda () (kpi &quot;2,481&quot; &quot;Active users&quot;))
+       (lambda () (kpi &quot;1.9%&quot; &quot;Churn&quot;)))
+ :widths '(140 140 130) :gap 12)
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="32%">Call</th><th width="68%">Keywords</th></tr></thead>
+<tbody><tr><td width="32%"><code class="code">niori-pdf-flow-box</code></td><td width="68%"><code class="code">:background</code> and <code class="code">:border</code> accept RGB lists; <code class="code">nil</code> removes the corresponding fill or border. <code class="code">:padding</code> defaults to 8 points, <code class="code">:width</code> to the full text width, and <code class="code">:align</code> controls horizontal placement.</td></tr>
+<tr><td width="32%"><code class="code">niori-pdf-flow-columns</code></td><td width="68%"><code class="code">:widths</code> gives the column widths (equal widths by default); <code class="code">:gap</code> defaults to 10 points; <code class="code">:row-height</code> defaults to the tallest column.</td></tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Floats-and-footnotes.html" rel="next">Floats and footnotes</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Charts.html" rel="prev">Charts</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

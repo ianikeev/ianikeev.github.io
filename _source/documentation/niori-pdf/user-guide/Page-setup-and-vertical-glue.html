@@ -1,0 +1,99 @@
+---
+title: "Page setup and vertical glue"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Page-setup-and-vertical-glue.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Page-setup-and-vertical-glue">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Tables.html" rel="next">Tables</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Text-elements.html" rel="prev">Text elements</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Page-setup-and-vertical-glue-1"><span>5 Page setup and vertical glue<a class="copiable-link" href="#Page-setup-and-vertical-glue-1"> &para;</a></span></h2>
+
+<ul class="mini-toc">
+<li><a href="#The-page">The page</a></li>
+<li><a href="#Vertical-glue-and-title-pages">Vertical glue and title pages</a></li>
+</ul>
+<div class="section-level-extent" id="The-page">
+<h3 class="section"><span>5.1 The page<a class="copiable-link" href="#The-page"> &para;</a></span></h3>
+
+<p>A flow document defaults to A4 paper.  You can specify the page width
+and height explicitly and set all four margins in a single list.  The
+margin order is left, top, right, bottom.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-012.png" alt="Flow page anatomy showing page size">
+</div><div class="center"><em class="emph">Figure 12: Anatomy of a flow page: A4 by default, symmetric 54/56 pt margins, header and footer templates outside the text area.</em>
+</div>
+<p><strong class="strong">Page size and margins</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-with-flow-document
+    (:width 595.28 :height 841.89       ; A4, the default
+     :margins '(54 56 54 56)            ; left top right bottom
+     :title &quot;My document&quot;)
+  ...)
+</pre></div>
+
+<p>The header and footer functions receive the flow context and page
+number.  The built-in functions print the document title in the header
+and a centered page number in the footer.
+</p>
+<p><strong class="strong">Header and footer templates</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-with-flow-document
+    (:footer-fn #'niori-pdf-flow-page-footer
+     :header-fn #'niori-pdf-flow-page-header)
+  ...)
+
+;; A custom footer; the contract is (FLOW PAGE-NUMBER):
+(defun my-footer (flow page-number)
+  (niori-pdf-set-font &quot;Helvetica&quot; 8)
+  (niori-pdf-draw-right-text
+   (- (niori-pdf-flow-page-w flow) 54) 30
+   (format &quot;page %d&quot; page-number)))
+</pre></div>
+
+</div>
+<div class="section-level-extent" id="Vertical-glue-and-title-pages">
+<h3 class="section"><span>5.2 Vertical glue and title pages<a class="copiable-link" href="#Vertical-glue-and-title-pages"> &para;</a></span></h3>
+
+<p>Normal blocks stack from the top.  To push content toward the bottom,
+or to center a title page, use elastic space.
+<code class="code">niori-pdf-flow-vglue</code> stretches a little;
+<code class="code">niori-pdf-flow-vfill</code> stretches as much as needed and takes
+precedence over other glue on the page.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-013.png" alt="A title page vertically arranged using flexible glue">
+</div><div class="center"><em class="emph">Figure 13: A title page built from two vfill calls: everything between them ends up vertically centered-ish and pushed off the top.</em>
+</div>
+<p><strong class="strong">A title page from glue and a rule</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-flow-vfill)                 ; stretch above
+(niori-pdf-flow-heading &quot;Layout blocks&quot; :level 1 :size 26
+                        :toc nil :bookmark nil)
+(niori-pdf-flow-paragraph &quot;Boxes, columns, floats, images&quot;
+                          :align 'center :size 12)
+(niori-pdf-flow-rule :thickness 1.2 :color '(0.2 0.35 0.5))
+(niori-pdf-flow-vfill)                 ; stretch below
+(niori-pdf-flow-page-break)
+</pre></div>
+
+<p>Other rhythm helpers include <code class="code">niori-pdf-flow-spacer</code>, which moves
+the cursor by a fixed number of points, <code class="code">niori-pdf-flow-rule</code>,
+which draws a thin horizontal line, and
+<code class="code">niori-pdf-flow-page-break</code>, which starts a new page.  Documents
+can also enable <code class="code">:vjustify t</code> to distribute leftover page space
+between blocks, which is useful for certificates and one-page layouts.
+</p>
+
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Tables.html" rel="next">Tables</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Text-elements.html" rel="prev">Text elements</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

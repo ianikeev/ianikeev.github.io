@@ -1,0 +1,68 @@
+---
+title: "Floats and footnotes"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Floats-and-footnotes.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Floats-and-footnotes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Contents-and-references.html" rel="next">Contents, bookmarks and cross-references</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Boxes.html" rel="prev">Boxes, cards and columns</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Floats-and-footnotes-1"><span>10 Floats and footnotes<a class="copiable-link" href="#Floats-and-footnotes-1"> &para;</a></span></h2>
+
+<ul class="mini-toc">
+<li><a href="#Floats">Floats</a></li>
+<li><a href="#Footnotes-1">Footnotes</a></li>
+</ul>
+<div class="section-level-extent" id="Floats">
+<h3 class="section"><span>10.1 Floats<a class="copiable-link" href="#Floats"> &para;</a></span></h3>
+
+<p>A float is a narrow box that running text flows around.  Place it
+before the paragraph that should wrap, choose the side and the gap,
+and the engine re-breaks the following lines at the reduced width.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-022.png" alt="Left-side floated note with paragraph text wrapping around it">
+</div><div class="center"><em class="emph">Figure 22: A floated side note on the left with the paragraph wrapping around it.</em>
+</div>
+<p><strong class="strong">A left float with wrap-around</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-float
+ (lambda ()
+   (niori-pdf-flow-box
+    (lambda ()
+      (niori-pdf-flow-paragraph &quot;Side note&quot;
+                                 :font &quot;Helvetica-Bold&quot; :size 9)
+      (niori-pdf-flow-paragraph &quot;A float is a narrow box that
+text flows around.&quot; :size 8.5))
+    :background '(0.94 0.96 0.98) :padding 7))
+ :width 120 :side 'left :gap 10)
+(niori-pdf-flow-paragraph
+ &quot;The paragraph text flows around the floated box ...&quot;)
+</pre></div>
+
+<p>Only paragraphs and rules wrap around floats; tables and images keep
+the full width.  A float belongs to the page on which it was placed
+and never travels across a page break.  QR codes, logos and pull quotes
+are common uses.
+</p>
+</div>
+<div class="section-level-extent" id="Footnotes-1">
+<h3 class="section"><span>10.2 Footnotes<a class="copiable-link" href="#Footnotes-1"> &para;</a></span></h3>
+
+<p>Footnotes were introduced in the chapter on text elements.  The
+important detail is that <code class="code">niori-pdf-flow-footnote</code> returns the
+marker string.  Include that string as a superscript run in the same
+paragraph.  Numbering restarts on every page automatically, and the
+note appears at the bottom of the page that is current when the call
+runs.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Contents-and-references.html" rel="next">Contents, bookmarks and cross-references</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Boxes.html" rel="prev">Boxes, cards and columns</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

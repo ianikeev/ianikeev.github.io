@@ -1,0 +1,39 @@
+---
+title: "Glossary"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Glossary.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="unnumbered-level-extent" id="Glossary">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Troubleshooting-and-FAQ.html" rel="prev">Troubleshooting and FAQ</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="unnumbered" id="Glossary-1"><span>Glossary<a class="copiable-link" href="#Glossary-1"> &para;</a></span></h2>
+
+<p>The handful of PDF words this guide uses, in plain language.
+</p>
+<table class="multitable">
+<thead><tr><th width="25%">Term</th><th width="75%">Plain-language meaning</th></tr></thead>
+<tbody><tr><td width="25%">point (pt)</td><td width="75%">1/72 inch; A4 is 595 x 842 points.  All coordinates in the library are points.</td></tr>
+<tr><td width="25%">xref</td><td width="75%">The table at the end of a PDF file that tells readers where each object starts &mdash; the library writes the classic form of it.</td></tr>
+<tr><td width="25%">object</td><td width="75%">A numbered chunk of a PDF (a page, a font, an image); pages and fonts are objects the writer assembles for you.</td></tr>
+<tr><td width="25%">glyph</td><td width="75%">A drawn character shape.  Fonts are embedded with just the glyphs the document uses (subsetting).</td></tr>
+<tr><td width="25%">FlateDecode</td><td width="75%">Standard zip-style compression of page content; niori-pdf implements it in pure Elisp.</td></tr>
+<tr><td width="25%">Knuth&ndash;Plass</td><td width="75%">The line-breaking algorithm that decides where paragraphs wrap; same family as TeX.</td></tr>
+<tr><td width="25%">Liang patterns</td><td width="75%">Pattern dictionaries that find legal hyphenation points; ten languages ship with the library.</td></tr>
+<tr><td width="25%">AcroForm</td><td width="75%">The PDF form system &mdash; fields a reader can fill in and save.</td></tr>
+<tr><td width="25%">ExtGState</td><td width="75%">A PDF side-object holding graphics state such as transparency.</td></tr>
+<tr><td width="25%">ToUnicode / Identity-H</td><td width="75%">Tables that make embedded-font text searchable and copyable.</td></tr>
+<tr><td width="25%">PDF/A-2b</td><td width="75%">The ISO archival profile: everything embedded and self-describing, for documents meant to outlive their software.</td></tr>
+<tr><td width="25%">ERT</td><td width="75%">Emacs&rsquo;s built-in test tool; the library&rsquo;s 66 tests are ERT tests you can run with <code class="command">make test</code>.</td></tr>
+</tbody>
+</table>
+
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Troubleshooting-and-FAQ.html" rel="prev">Troubleshooting and FAQ</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

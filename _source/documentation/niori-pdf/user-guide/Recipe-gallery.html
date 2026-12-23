@@ -1,0 +1,128 @@
+---
+title: "Recipe gallery"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Recipe-gallery.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Recipe-gallery">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="A-complete-report.html" rel="next">A complete report, step by step</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Archival-PDF_002fA-documents.html" rel="prev">Archival PDF/A documents</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Recipe-gallery-1"><span>17 Recipe gallery<a class="copiable-link" href="#Recipe-gallery-1"> &para;</a></span></h2>
+
+<p>Three complete documents, each one code file long.  The screenshots
+are real renders of the code shown; adapt the data, keep the structure,
+and you have an invoice run, a certificate generator and a status
+one-pager.
+</p>
+<ul class="mini-toc">
+<li><a href="#Invoice">Invoice</a></li>
+<li><a href="#Certificate">Certificate</a></li>
+<li><a href="#Project-one_002dpager">Project one-pager</a></li>
+</ul>
+<div class="section-level-extent" id="Invoice">
+<h3 class="section"><span>17.1 Invoice<a class="copiable-link" href="#Invoice"> &para;</a></span></h3>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-030.png" alt="Invoice with items table">
+</div><div class="center"><em class="emph">Figure 30: The invoice: a two-column header, an items table, a bold total row, a VAT box floated at the bottom and a payment note.</em>
+</div>
+<p><strong class="strong">Invoice skeleton &mdash; the full file ships in the demo set</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-generate
+ (lambda ()
+   (niori-pdf-with-flow-document
+       (:title &quot;Invoice 2026-014&quot; :margins '(48 46 48 46))
+     (niori-pdf-flow-paragraph &quot;Niori Components GmbH&quot;
+                                :font &quot;Helvetica-Bold&quot; :size 16)
+     (niori-pdf-flow-paragraph &quot;Werkstrasse 4, 80331 Munich&quot;
+                                :size 9 :color '(0.4 0.4 0.4))
+     (niori-pdf-flow-rule :thickness 1.1 :color '(0.2 0.35 0.5)
+                           :space-before 8 :space-after 12)
+     (niori-pdf-flow-columns
+      (list (lambda () ...)       ; BILL TO block
+            (lambda () ...))      ; INVOICE NO / DATE block
+      :widths '(200 200) :gap 24)
+     (niori-pdf-flow-table
+      (list :header [&quot;Description&quot; &quot;Qty&quot; &quot;Unit price&quot; &quot;Amount&quot;]
+            :rows '((&quot;Cabinet hardware set&quot; &quot;24&quot; &quot;12.50&quot; &quot;300.00&quot;)
+                    (&quot;Hinge, soft close&quot; &quot;48&quot; &quot;4.10&quot; &quot;196.80&quot;)
+                    (&quot;Drawer slide, 450 mm&quot; &quot;24&quot; &quot;9.30&quot; &quot;223.20&quot;)
+                    (&quot;Shipping&quot; &quot;1&quot; &quot;18.00&quot; &quot;18.00&quot;))
+            :cols '(220 40 80 80)
+            :align '(left right right right)))
+     (niori-pdf-flow-table           ; the total row
+      (list :rows (list (list &quot;Total&quot; &quot;&quot; &quot;&quot;
+                               (list :text &quot;738.00 EUR&quot;
+                                     :font &quot;Helvetica-Bold&quot;)))
+            :cols '(220 40 80 80)
+            :align '(left right right right)
+            :borders nil))
+     (niori-pdf-flow-vfill)          ; push the footer down
+     (niori-pdf-flow-paragraph
+      &quot;Payable within 30 days.&quot; :size 9)
+     (niori-pdf-flow-float           ; VAT box, bottom right
+      (lambda () (niori-pdf-flow-box ... :padding 8))
+      :width 110 :side 'right :gap 12))))
+</pre></div>
+
+</div>
+<div class="section-level-extent" id="Certificate">
+<h3 class="section"><span>17.2 Certificate<a class="copiable-link" href="#Certificate"> &para;</a></span></h3>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-031.png" alt="Certificate with centered type and vertical fill spacing">
+</div><div class="center"><em class="emph">Figure 31: The certificate: two rules, centered type in four sizes, and vfill glue holding it in the vertical middle.</em>
+</div>
+<p><strong class="strong">Certificate &mdash; complete</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-with-flow-document
+    (:title &quot;Certificate of completion&quot;
+     :margins '(60 56 60 56) :vjustify t)
+  (niori-pdf-flow-vfill)
+  (niori-pdf-flow-rule :thickness 2 :color '(0.2 0.35 0.5)
+                       :space-after 14)
+  (niori-pdf-flow-paragraph &quot;CERTIFICATE OF COMPLETION&quot;
+                            :align 'center :size 13
+                            :font &quot;Helvetica-Bold&quot;)
+  (niori-pdf-flow-paragraph &quot;This is to certify that&quot;
+                            :align 'center :size 11)
+  (niori-pdf-flow-paragraph &quot;Maria Weber&quot;
+                            :align 'center :size 26
+                            :font &quot;Helvetica-Bold&quot;)
+  (niori-pdf-flow-paragraph &quot;has completed the workshop&quot;
+                            :align 'center :size 11)
+  (niori-pdf-flow-paragraph &quot;Typesetting with Emacs Lisp&quot;
+                            :align 'center :size 15
+                            :font &quot;Helvetica-Oblique&quot;)
+  (niori-pdf-flow-paragraph &quot;26 November 2026 - Munich&quot;
+                            :align 'center :size 10)
+  (niori-pdf-flow-rule :thickness 2 :color '(0.2 0.35 0.5)
+                       :space-before 14)
+  (niori-pdf-flow-vfill))
+</pre></div>
+
+</div>
+<div class="section-level-extent" id="Project-one_002dpager">
+<h3 class="section"><span>17.3 Project one-pager<a class="copiable-link" href="#Project-one_002dpager"> &para;</a></span></h3>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-002.png" alt="Project one-pager with KPI columns">
+</div><div class="center"><em class="emph">Figure 32: The one-pager again: everything shown here is a block from chapters 4&ndash;13 &mdash; KPI columns, a status table, a risks card and a float with a QR code.</em>
+</div>
+<p>The full generator (85 lines) combines the KPI helper from chapter 9,
+the table from chapter 6, the risks card as a tinted box with an
+itemize inside, and the QR float pattern from chapter 13 &mdash; the QR is
+drawn into the float&rsquo;s box by computing the box origin from the flow
+context, exactly like the chart-in-box pattern of chapter 8.  All
+three recipe files are included in the demo set that accompanies this
+guide; change the strings, re-run, done.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="A-complete-report.html" rel="next">A complete report, step by step</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Archival-PDF_002fA-documents.html" rel="prev">Archival PDF/A documents</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

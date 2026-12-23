@@ -1,0 +1,117 @@
+---
+title: "Embedded fonts and Unicode"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Embedded-fonts-and-Unicode.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Embedded-fonts-and-Unicode">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Archival-PDF_002fA-documents.html" rel="next">Archival PDF/A documents</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Interactive-forms.html" rel="prev">Interactive forms (AcroForm)</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Embedded-fonts-and-Unicode-1"><span>15 Embedded fonts and Unicode<a class="copiable-link" href="#Embedded-fonts-and-Unicode-1"> &para;</a></span></h2>
+
+<p>The fourteen built-in fonts (Helvetica, Times, Courier families plus
+Symbol and ZapfDingbats) cover Western text with real typographic
+metrics and never need a font file.  For anything beyond that &mdash;
+Unicode, other typefaces, CJK, Hebrew, Arabic and Indic scripts &mdash;
+pass a font file, and the library subsets and embeds it automatically:
+only the glyphs your document actually uses travel into the PDF.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-027.png" alt="TrueType">
+</div><div class="center"><em class="emph">Figure 27: Three font file formats in one document: TrueType (DejaVu Sans), OpenType/CFF (Nimbus Sans) and a Type 1 PFB (Nimbus Roman).</em>
+</div>
+<p><strong class="strong">Font specs beyond the base 14</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">;; a TTF by path - full Unicode, glyph-subsetted:
+(niori-pdf-flow-paragraph
+ (list (list &quot;Unicode works: Ω ≈ ∑ ✓ é ü ß €&quot;
+             :font &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf&quot;)))
+
+;; a member of a .ttc collection, by index - TrueType-outline
+;; members embed cleanly:
+(list (list &quot;Simplified Chinese from WenQuanYi Zen Hei&quot;
+            :font '(:file &quot;/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc&quot;
+                    :index 0)))
+</pre></div>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-028.png" alt="TrueType collection and regional CJK font examples">
+</div><div class="center"><em class="emph">Figure 28: Collections and the four regional CJK variants: WenQuanYi Zen Hei through a TrueType-outline .ttc (<code class="code">:index 0</code>), then the Simplified, Traditional, Japanese and Korean lines from the per-region Noto files &mdash; every line embeds only the glyphs it uses, mapped with Identity-H.</em>
+</div>
+<table class="multitable">
+<thead><tr><th width="34%">Spec</th><th width="66%">What you get</th></tr></thead>
+<tbody><tr><td width="34%"><code class="code">&quot;Helvetica&quot;</code> ... <code class="code">&quot;ZapfDingbats&quot;</code></td><td width="66%">The base 14 with Adobe metrics; WinAnsi text; no file needed.</td></tr>
+<tr><td width="34%"><code class="code">&quot;path/font.ttf&quot;</code></td><td width="66%">TrueType, embedded as Type0/CIDFontType2 with glyph subsetting and a ToUnicode map.</td></tr>
+<tr><td width="34%"><code class="code">&quot;path/font.otf&quot;</code></td><td width="66%">OpenType/CFF, embedded as CIDFontType0 with charstring-level subsetting.</td></tr>
+<tr><td width="34%"><code class="code">(:file &quot;book.ttc&quot; :index 1)</code></td><td width="66%">One member of a TrueType collection.  TrueType-outline members embed cleanly; CFF-outline members measure but are written unembedded &mdash; a known 0.1.3 gap (see the callout below).</td></tr>
+<tr><td width="34%"><code class="code">&quot;path/font.pfb&quot;</code> / <code class="code">.pfa</code></td><td width="66%">Type 1, embedded whole; widths recovered from the font itself.</td></tr>
+</tbody>
+</table>
+
+<p><strong class="strong">CFF outlines inside a collection</strong>
+</p>
+<p>A <samp class="file">.ttc</samp> whose members use CFF outlines &mdash; the Noto Sans CJK
+family bundles the JP, KR, SC and TC variants of one typeface in a
+single file &mdash; parses and measures correctly, but 0.1.3 writes such
+members unembedded, so viewers substitute them.  Until the CID-keyed
+CFF fix lands (phase 3 of the developer guide&rsquo;s bug list), use the
+per-region single-file fonts &mdash; <code class="code">NotoSansSC</code>, <code class="code">NotoSansTC</code>,
+<code class="code">NotoSansJP</code>, <code class="code">NotoSansKR</code> &mdash; for the four variants, as the
+figure above does.
+</p>
+<p><strong class="strong">ZapfDingbats and Symbol</strong>
+</p>
+<p>The two special base-14 fonts encode from Unicode directly: draw
+scissors, stars and check marks from the ZapfDingbats range and Greek
+letters from Symbol by passing the characters as text &mdash; the sample
+report&rsquo;s section 7 shows the full character run.
+</p>
+<ul class="mini-toc">
+<li><a href="#A-tour-of-writing-systems">A tour of writing systems</a></li>
+</ul>
+<div class="section-level-extent" id="A-tour-of-writing-systems">
+<h3 class="section"><span>15.1 A tour of writing systems<a class="copiable-link" href="#A-tour-of-writing-systems"> &para;</a></span></h3>
+
+<p>Embedding is per-run, so one paragraph can mix scripts freely: each
+run picks its own font file, and the engine maps the text through that
+font&rsquo;s cmap, subsets the glyphs and embeds them with Identity-H.  The
+gallery below renders thirteen writing systems side by side &mdash; Greek
+and Cyrillic (already inside DejaVu Sans), Hebrew, Arabic, the major
+Indic and Southeast Asian scripts, Armenian, Georgian and Ethiopic.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-029.png" alt="Thirteen writing systems rendered with per-script fonts">
+</div><div class="center"><em class="emph">Figure 29: Thirteen writing systems, one paragraph each: a small gray label plus the script text in a per-script font. Hebrew and Arabic show their logical-order, unshaped render; the Indic, Khmer and Myanmar lines show unshaped matras, conjuncts and stacking.</em>
+</div>
+<p><strong class="strong">The scripts gallery, one line at a time</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">;; every gallery line is two runs: a small gray label
+;; plus the script text in its own font file
+(niori-pdf-flow-paragraph
+ (list (list &quot;Georgian - &quot; :size 8 :color '(0.42 0.46 0.47))
+       (list &quot;the script text goes here&quot;
+             :font &quot;fonts/Noto/NotoSansGeorgian-Regular.ttf&quot;)))
+;; same pattern for Hebrew, Arabic, Devanagari, Tamil,
+;; Bengali, Thai, Lao, Khmer, Myanmar, Armenian, Ethiopic
+</pre></div>
+
+<p><strong class="strong">What 0.1.3 does not do (yet)</strong>
+</p>
+<p>Line-level script processing is not in 0.1.3: there is no BiDi
+reordering (Hebrew and Arabic strings draw in logical order, so they
+read left-to-right), no Arabic contextual joining (letters stay in
+isolated forms), and no GSUB/GPOS shaping (Indic matras and conjuncts,
+Khmer coeng stacking and Myanmar stacking render as-is).  Embedding,
+cmap selection and subsetting already work for every script in the
+gallery; script shaping is phase 4 of the roadmap in the developer
+guide.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Archival-PDF_002fA-documents.html" rel="next">Archival PDF/A documents</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Interactive-forms.html" rel="prev">Interactive forms (AcroForm)</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

@@ -1,0 +1,112 @@
+---
+title: "Tables"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Tables.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Tables">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Images-and-figures.html" rel="next">Images and figures</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Page-setup-and-vertical-glue.html" rel="prev">Page setup and vertical glue</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Tables-1"><span>6 Tables<a class="copiable-link" href="#Tables-1"> &para;</a></span></h2>
+
+<p>Tables take one specification: column widths, an optional header row,
+body rows, and style keywords.  Cells wrap their text, rows never split
+in half, the header repeats after automatic page breaks, and a table
+wider than the text area is scaled down instead of overflowing.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-014.png" alt="Table anatomy: header">
+</div><div class="center"><em class="emph">Figure 14: Table anatomy: header row (1), striped body rows (2),</em>
+</div><div class="center"><em class="emph">grid lines and per-column alignment.</em>
+</div>
+<ul class="mini-toc">
+<li><a href="#A-basic-table">A basic table</a></li>
+<li><a href="#Cell-options-and-spans">Cell options and spans</a></li>
+<li><a href="#Long-tables">Long tables</a></li>
+</ul>
+<div class="section-level-extent" id="A-basic-table">
+<h3 class="section"><span>6.1 A basic table<a class="copiable-link" href="#A-basic-table"> &para;</a></span></h3>
+
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-flow-table
+ (list :header [&quot;Product&quot; &quot;Units&quot; &quot;Price&quot;]
+       :rows '((&quot;Keyboard&quot; &quot;12&quot; &quot;49 EUR&quot;)
+               (&quot;Monitor&quot; &quot;7&quot; &quot;199 EUR&quot;))
+       :cols '(160 60 90)      ; widths in points
+       :align '(left right right)))
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="22%">Spec key</th><th width="78%">Meaning</th></tr></thead>
+<tbody><tr><td width="22%"><code class="code">:cols</code></td><td width="78%">List of column widths in points; the keyword <code class="code">:auto</code> gives a column an equal share of what remains.</td></tr>
+<tr><td width="22%"><code class="code">:header</code></td><td width="78%">Header row (vector or list of cells); drawn with the header background and repeated on every page.</td></tr>
+<tr><td width="22%"><code class="code">:rows</code></td><td width="78%">Body rows. A row is a list of cells, or a plist with <code class="code">:cells</code>, <code class="code">:keep-with-next</code> and <code class="code">:background</code>.</td></tr>
+<tr><td width="22%"><code class="code">:align</code></td><td width="78%">Per-column alignment: <code class="code">left</code>, <code class="code">right</code> or <code class="code">center</code>.</td></tr>
+<tr><td width="22%"><code class="code">:padding</code></td><td width="78%">Cell padding in points (default 4).</td></tr>
+<tr><td width="22%"><code class="code">:header-bg</code> / <code class="code">:header-fg</code></td><td width="78%">Header colors as RGB lists (defaults: dark blue / white).</td></tr>
+<tr><td width="22%"><code class="code">:borders</code></td><td width="78%">Grid line color; <code class="code">nil</code> removes all lines.</td></tr>
+<tr><td width="22%"><code class="code">:font</code> / <code class="code">:size</code></td><td width="78%">Body cell font and size.</td></tr>
+<tr><td width="22%"><code class="code">:space-after</code></td><td width="78%">Gap between the closing rule and the next block.</td></tr>
+</tbody>
+</table>
+
+</div>
+<div class="section-level-extent" id="Cell-options-and-spans">
+<h3 class="section"><span>6.2 Cell options and spans<a class="copiable-link" href="#Cell-options-and-spans"> &para;</a></span></h3>
+
+<p>A cell can be a plain string or a plist with its own text, font, size,
+color, alignment and background.  It can also span columns or rows,
+with vertical alignment inside the spanned area.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-015.png" alt="Rowspan and colspan cells with vertical alignment and background">
+</div><div class="center"><em class="emph">Figure 15: A rowspan cell centered across two rows and a colspan cell</em>
+</div><div class="center"><em class="emph">with its own background across two columns.</em>
+</div>
+<p><strong class="strong">Spans and vertical alignment</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-flow-table
+ (list :header [&quot;Alpha&quot; &quot;Beta&quot; &quot;Note&quot;]
+       :rows (list
+              ;; A cell that spans two rows.
+              (list (list :text &quot;Tall&quot; :rowspan 2
+                          :valign 'center :align 'center)
+                    ;; A cell that spans two columns.
+                    (list :text &quot;Two columns wide&quot;
+                          :colspan 2 :align 'center
+                          :background '(0.91 0.94 0.97)))
+              (list &quot;Left cell&quot; &quot;Right cell&quot;))
+       :cols '(120 120 80)))
+</pre></div>
+
+<p><strong class="strong">One caveat with spans</strong>
+</p>
+<p>The column count is taken from the first row of the table.  If the
+very first row contains a <code class="code">colspan</code> cell, give the table a
+<code class="code">:header</code> row (as above) or keep the first row at full width;
+otherwise the grid collapses and the call errors.  This is a known
+limitation with a simple workaround.
+</p>
+</div>
+<div class="section-level-extent" id="Long-tables">
+<h3 class="section"><span>6.3 Long tables<a class="copiable-link" href="#Long-tables"> &para;</a></span></h3>
+
+<p>Long tables continue across page boundaries.  A row is kept together,
+and the header row is repeated at the top of the next page so that the
+continued table remains understandable without referring back to the
+previous page.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-016.png" alt="A long table continued across a page break with its header repeated">
+</div><div class="center"><em class="emph">Figure 16: The 28-row table continues across the page break:</em>
+</div><div class="center"><em class="emph">page 1 ends after Item 15; page 2 opens with the repeated header.</em>
+</div><div class="center"><em class="emph">No row is split.</em>
+</div>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Images-and-figures.html" rel="next">Images and figures</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Page-setup-and-vertical-glue.html" rel="prev">Page setup and vertical glue</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

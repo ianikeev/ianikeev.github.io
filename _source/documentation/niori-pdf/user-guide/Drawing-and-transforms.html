@@ -1,0 +1,67 @@
+---
+title: "Drawing and transforms"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Drawing-and-transforms.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Drawing-and-transforms">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Barcodes-and-QR-codes.html" rel="next">Barcodes and QR codes</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Contents-and-references.html" rel="prev">Contents, bookmarks and cross-references</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Drawing_002c-colors-and-transforms"><span>12 Drawing, colors and transforms<a class="copiable-link" href="#Drawing_002c-colors-and-transforms"> &para;</a></span></h2>
+
+<p>Underneath the flow API sits a thin drawing layer &mdash; the same one
+that powers charts and barcodes.  You will need it for forms, tickets,
+diagrams and any page where you want exact control.  Remember the one
+rule of this API: coordinates are points, origin at the bottom-left,
+y pointing up.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-024.png" alt="Drawing primitives and transformations">
+</div><div class="center"><em class="emph">Figure 24: The drawing layer in one page: Bezier curves and control points, arcs and pie wedges, rounded rectangles, a polyline star, dashed strokes, transparent fills, transforms, and glyph outlines from a TrueType font.</em>
+</div>
+<p><strong class="strong">Drawing primitives</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">;; text
+(niori-pdf-set-font &quot;Helvetica-Bold&quot; 14)
+(niori-pdf-draw-text 60 780 &quot;Paths&quot;)
+(niori-pdf-draw-centered-text 297 750 &quot;centered&quot;)
+
+;; a curve with a control point marked
+(niori-pdf-set-rgb-stroke 0.21 0.51 0.65)
+(niori-pdf-set-line-width 1.6)
+(niori-pdf-move-to 60 640)
+(niori-pdf-curve-to 140 760 240 560 340 690)
+(niori-pdf-stroke)
+
+;; filled shapes and state
+(niori-pdf-with-saved-state
+  (niori-pdf-translate 330 180)
+  (niori-pdf-rotate 20)              ; degrees
+  (niori-pdf-set-rgb-fill 0.25 0.4 0.3)
+  (niori-pdf-rectangle 0 0 90 50)
+  (niori-pdf-fill))
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="38%">Want to...</th><th width="62%">Call</th></tr></thead>
+<tbody><tr><td width="38%">draw a line / curve</td><td width="62%"><code class="code">niori-pdf-move-to</code>, <code class="code">niori-pdf-line-to</code>, <code class="code">niori-pdf-curve-to</code>, then <code class="code">niori-pdf-stroke</code></td></tr>
+<tr><td width="38%">fill a shape</td><td width="62%">Build the path, then <code class="code">niori-pdf-fill</code> or <code class="code">niori-pdf-fill-stroke</code></td></tr>
+<tr><td width="38%">circle / arc / ellipse</td><td width="62%"><code class="code">niori-pdf-circle</code>, <code class="code">niori-pdf-arc</code> (degrees!), <code class="code">niori-pdf-ellipse</code></td></tr>
+<tr><td width="38%">use a color by name or hex</td><td width="62%"><code class="code">(niori-pdf-set-color-fill &quot;#2c5f8a&quot;)</code></td></tr>
+<tr><td width="38%">transparent fills</td><td width="62%"><code class="code">(niori-pdf-set-fill-alpha 0.75)</code></td></tr>
+<tr><td width="38%">dashed lines</td><td width="62%"><code class="code">(niori-pdf-set-dash-pattern '(4 3) 0)</code></td></tr>
+<tr><td width="38%">place an image</td><td width="62%"><code class="code">(niori-pdf-draw-image IMG X Y [DX DY])</code></td></tr>
+<tr><td width="38%">draw a glyph as vector art</td><td width="62%"><code class="code">niori-pdf-draw-glyph-outline</code></td></tr>
+</tbody>
+</table>
+
+
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Barcodes-and-QR-codes.html" rel="next">Barcodes and QR codes</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Contents-and-references.html" rel="prev">Contents, bookmarks and cross-references</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

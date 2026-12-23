@@ -1,0 +1,51 @@
+---
+title: "Troubleshooting and FAQ"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Troubleshooting-and-FAQ.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Troubleshooting-and-FAQ">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Glossary.html" rel="next">Glossary</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="A-complete-report.html" rel="prev">A complete report, step by step</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Troubleshooting-and-FAQ-1"><span>19 Troubleshooting and FAQ<a class="copiable-link" href="#Troubleshooting-and-FAQ-1"> &para;</a></span></h2>
+
+<table class="multitable">
+<thead><tr><th width="31%">Symptom</th><th width="69%">Cause and fix</th></tr></thead>
+<tbody><tr><td width="31%">The PDF is blank or nearly empty</td><td width="69%">You saved before drawing, or drew outside a page.  Everything must happen inside <code class="code">with-page</code> (primitives) or inside the flow document body; call save last.</td></tr>
+<tr><td width="31%">Text shows as question marks</td><td width="69%">You used a base-14 font for characters it cannot encode (Unicode beyond WinAnsi).  Switch to a TTF/OTF font &mdash; chapter 15.</td></tr>
+<tr><td width="31%">CJK or emoji boxes in the output</td><td width="69%">The chosen font lacks the glyphs.  Use a font that has them, e.g. a <samp class="file">.ttc</samp> member (chapter 15); base-14 fonts have no CJK at all.</td></tr>
+<tr><td width="31%">CFF subset layout did not converge</td><td width="69%">A rare font trips the subsetter&rsquo;s layout loop.  Report the font file to the project; try the TTF version of the family.</td></tr>
+<tr><td width="31%">zlib unavailable when embedding a PNG</td><td width="69%">Your Emacs was built without zlib.  Use a standard build, or convert the image to JPEG.</td></tr>
+<tr><td width="31%">Args out of range in a table</td><td width="69%">First row contains a colspan cell (chapter 6 caveat).  Add a <code class="code">:header</code> row or a full-width first row.</td></tr>
+<tr><td width="31%">QR code refuses to encode</td><td width="69%">Payload too long for versions 1&ndash;10 at that error level.  Raise <code class="code">:version</code>, lower <code class="code">:ecl</code>, or shorten the string.</td></tr>
+<tr><td width="31%">Colors look wrong in PDF/A mode</td><td width="69%">CMYK is not allowed in PDF/A; use RGB or gray lists.</td></tr>
+<tr><td width="31%">Example scripts fail with <code class="code">file-missing</code></td><td width="69%">Create the output directory: <code class="command">mkdir -p /tmp/niori-test</code>.</td></tr>
+<tr><td width="31%">Fields do not show values in one viewer</td><td width="69%">niori-pdf embeds appearance streams; if a viewer still misbehaves, enable with <code class="code">(niori-pdf-acroforms-enable doc t)</code> to ask the viewer to redraw (<code class="code">NeedAppearances</code>).</td></tr>
+</tbody>
+</table>
+
+<ul class="mini-toc">
+<li><a href="#FAQ">FAQ</a></li>
+</ul>
+<div class="section-level-extent" id="FAQ">
+<h3 class="section"><span>19.1 FAQ<a class="copiable-link" href="#FAQ"> &para;</a></span></h3>
+
+<ul class="itemize mark-bullet">
+<li>Do I need to learn Elisp?  Only the shape of it: call functions inside a macro body.  If you can copy a snippet and change strings and numbers, you can use this library.
+</li><li>Can I mix the two APIs?  Yes &mdash; draw primitives inside flow boxes (chapter 8&rsquo;s chart pattern) or embed whole primitives pages into a flow document via <code class="code">niori-pdf-flow-box</code>.
+</li><li>How big are the PDFs?  Text pages are a few KB; fonts are subsetted to used glyphs only, and JPEGs pass through unchanged, so a photo report stays close to the size of its images.
+</li><li>Is the output accessible / searchable?  Text is real text with ToUnicode maps, so search and copy work; tagged-PDF accessibility is not implemented.
+</li><li>What about page numbers &rsquo;of N&rsquo;?  Templates receive the page number; totals are not printed (see chapter 5).
+</li><li>Where do I report bugs?  The GitHub issue tracker &mdash; include the smallest code that shows the problem and your Emacs version.
+</li></ul>
+
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Glossary.html" rel="next">Glossary</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="A-complete-report.html" rel="prev">A complete report, step by step</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

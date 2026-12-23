@@ -1,0 +1,52 @@
+---
+title: "Archival PDF/A documents"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Archival-PDF_002fA-documents.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Archival-PDF_002fA-documents">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Recipe-gallery.html" rel="next">Recipe gallery</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Embedded-fonts-and-Unicode.html" rel="prev">Embedded fonts and Unicode</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Archival-PDF_002fA-documents-1"><span>16 Archival PDF/A documents<a class="copiable-link" href="#Archival-PDF_002fA-documents-1"> &para;</a></span></h2>
+
+<p>PDF/A-2b is the ISO standard for documents that must render identically
+for decades: every font embedded, colors tied to a known profile,
+metadata consistent.  niori-pdf produces conforming output with one
+keyword &mdash; <code class="code">:pdfa t</code> on a flow document &mdash; and handles the
+standard&rsquo;s paperwork for you: an embedded sRGB ICC profile, XMP
+metadata mirroring the document info, and a 1.7 file header with an
+<code class="code">/ID</code> trailer.
+</p>
+<p><strong class="strong">PDF/A in three lines</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">;; base-14 fonts cannot travel unembedded in PDF/A:
+;; map each name you use to a real font file first
+(setq niori-pdf-pdfa-base14-substitutions
+      '((&quot;Helvetica&quot;      . &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf&quot;)
+        (&quot;Helvetica-Bold&quot; . &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf&quot;)
+        (&quot;Courier&quot;        . &quot;/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf&quot;)))
+
+(niori-pdf-flow-generate
+ (lambda ()
+   (niori-pdf-with-flow-document (:title &quot;Archival report&quot;
+                                  :pdfa t)
+     ...)))
+</pre></div>
+
+<ul class="itemize mark-bullet">
+<li>Use RGB or gray colors only &mdash; CMYK calls raise an error in PDF/A mode (the output intent is sRGB).
+</li><li>Every font must be embedded: either use file fonts directly or provide the substitution map above for the base-14 names you use.
+</li><li>Transparency, links and internal navigation remain legal &mdash; PDF/A-2 re-allowed what PDF/A-1 forbade.
+</li><li>Verify with a tool such as VeraPDF if you need certified conformance for an archive workflow.
+</li></ul>
+
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Recipe-gallery.html" rel="next">Recipe gallery</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Embedded-fonts-and-Unicode.html" rel="prev">Embedded fonts and Unicode</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

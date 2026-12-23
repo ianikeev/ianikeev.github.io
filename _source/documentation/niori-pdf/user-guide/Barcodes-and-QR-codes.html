@@ -1,0 +1,70 @@
+---
+title: "Barcodes and QR codes"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Barcodes-and-QR-codes.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Barcodes-and-QR-codes">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Interactive-forms.html" rel="next">Interactive forms (AcroForm)</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Drawing-and-transforms.html" rel="prev">Drawing, colors and transforms</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Barcodes-and-QR-codes-1"><span>13 Barcodes and QR codes<a class="copiable-link" href="#Barcodes-and-QR-codes-1"> &para;</a></span></h2>
+
+<p>Four symbologies are built in: Code 128, Code 39, EAN-13 and QR.
+All of them draw into the current page at a coordinate and take a
+small set of keywords; the QR encoder implements ISO 18004 in full
+(versions 1&ndash;10, all error-correction levels, mask optimization).
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-025.png" alt="Code 128">
+</div><div class="center"><em class="emph">Figure 25: Code 128, EAN-13 (check digit computed, human-readable text built in), Code 39, and three QR codes with their parameters.</em>
+</div>
+<p>Two anchor conventions are worth memorizing.  The 1D barcodes rise
+upward from the baseline <code class="code">y</code>, and their built-in human-readable
+text is spread evenly under the bars &mdash; pass <code class="code">:show-string nil</code>
+(Code 128 / Code 39) and draw a centered label yourself when you want
+a tighter look.  The QR functions anchor at the top-left corner: the
+symbol extends downward from <code class="code">y</code>, so give it headroom.
+</p>
+<p><strong class="strong">The barcodes from the screenshot</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">;; 1D codes rise upward from the baseline; hide the built-in
+;; spread-out text and set a centered label instead:
+(niori-pdf-barcode-code128 &quot;NIORI-PDF 2026&quot; 60 690
+                            :height 55 :width 340
+                            :show-string nil)
+(niori-pdf-draw-centered-text 230 678 &quot;NIORI-PDF 2026&quot;)
+(niori-pdf-barcode-ean13 &quot;4006381333931&quot; 60 545
+                          :height 60 :width 220 :show-text t)
+(niori-pdf-barcode-code39 &quot;NIORI 2026&quot; 60 425
+                           :height 45 :width 240 :show-text nil)
+(niori-pdf-draw-centered-text 180 413 &quot;NIORI 2026&quot;)
+;; QR codes hang DOWNWARD from their top-left anchor:
+(niori-pdf-barcode-qr-string
+ &quot;https://github.com/ianikeev/niori-pdf&quot; 60 335
+ :point-size 2.6 :ecl 'M)
+(niori-pdf-barcode-qr-string &quot;niori-pdf 0.1&quot; 330 335
+                              :point-size 2.6 :ecl 'M
+                              :version 1)
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="38%">Call</th><th width="62%">Notes</th></tr></thead>
+<tbody><tr><td width="38%"><code class="code">niori-pdf-barcode-code128</code></td><td width="62%">Auto-selects subcodes A/B/C; digits pair up in the compact numeric mode.  <code class="code">:show-string nil</code> hides the text.</td></tr>
+<tr><td width="38%"><code class="code">niori-pdf-barcode-code39</code></td><td width="62%">Uppercase, digits and seven punctuation characters; guard asterisks added for you.</td></tr>
+<tr><td width="38%"><code class="code">niori-pdf-barcode-ean13</code></td><td width="62%">12 digits (check digit computed) or 13; the first digit prints left of the bars.</td></tr>
+<tr><td width="38%"><code class="code">niori-pdf-barcode-qr-string</code></td><td width="62%"><code class="code">:ecl</code> L/M/Q/H (default M), optional <code class="code">:version</code> 1&ndash;10, <code class="code">:point-size</code> sets the module size.  The payload must fit the version (forced versions are not auto-widened); the anchor is the top-left corner and the symbol grows downward.</td></tr>
+<tr><td width="38%"><code class="code">niori-pdf-qr-encode</code></td><td width="62%">Returns the raw matrix for custom rendering: <code class="code">(MATRIX . VERSION)</code>.</td></tr>
+</tbody>
+</table>
+
+
+
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Interactive-forms.html" rel="next">Interactive forms (AcroForm)</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Drawing-and-transforms.html" rel="prev">Drawing, colors and transforms</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

@@ -1,0 +1,56 @@
+---
+title: "Images and figures"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Images-and-figures.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Images-and-figures">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Charts.html" rel="next">Charts</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Tables.html" rel="prev">Tables</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Images-and-figures-1"><span>7 Images and figures<a class="copiable-link" href="#Images-and-figures-1"> &para;</a></span></h2>
+
+<p>PNG and JPEG images can be embedded with one call.  PNG alpha channels
+become a soft transparency mask in the PDF; JPEGs pass through
+untouched, keeping their file size low.  Width, alignment and a caption
+are keyword arguments.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-017.png" alt="An image block with a centered caption in a flow document">
+</div><div class="center"><em class="emph">Figure 17: An image block with a centered caption (width 240 pt); the paragraph below it is ordinary flow text. Center is the default alignment.</em>
+</div>
+<ul class="mini-toc">
+<li><a href="#Images-in-flow-documents">Images in flow documents</a></li>
+</ul>
+<div class="section-level-extent" id="Images-in-flow-documents">
+<h3 class="section"><span>7.1 Images in flow documents<a class="copiable-link" href="#Images-in-flow-documents"> &para;</a></span></h3>
+
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-image &quot;examples/chart.png&quot; :width 240
+                     :caption &quot;Figure 1: revenue trend.&quot;)
+(niori-pdf-flow-image &quot;photo.png&quot;
+                     :width 200 :max-height 150 :align 'left)
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="22%">Keyword</th><th width="78%">Default and meaning</th></tr></thead>
+<tbody><tr><td width="22%"><code class="code">:width</code></td><td width="78%">Natural size; a value scales the image to that width in points while preserving its aspect ratio.</td></tr>
+<tr><td width="22%"><code class="code">:max-height</code></td><td width="78%"><code class="code">nil</code>; shrink the image to fit a height budget so a tall image does not push a page over.</td></tr>
+<tr><td width="22%"><code class="code">:align</code></td><td width="78%"><code class="code">center</code>; also accepts <code class="code">left</code> or <code class="code">right</code>.</td></tr>
+<tr><td width="22%"><code class="code">:caption</code></td><td width="78%"><code class="code">nil</code>; a centered 8.5 pt caption paragraph under the image.</td></tr>
+</tbody>
+</table>
+
+<p>On primitives pages the equivalent is <code class="code">niori-pdf-draw-image</code>,
+which places an image at a coordinate with an optional target box and
+rotation.  See the later chapter on
+primitives.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Charts.html" rel="next">Charts</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Tables.html" rel="prev">Tables</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

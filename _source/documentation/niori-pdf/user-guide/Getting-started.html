@@ -1,0 +1,94 @@
+---
+title: "Getting started"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Getting-started.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Getting-started">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="The-two-APIs.html" rel="next">The two APIs</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Welcome.html" rel="prev">Welcome</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Getting-started-1"><span>2 Getting started<a class="copiable-link" href="#Getting-started-1"> &para;</a></span></h2>
+
+<ul class="mini-toc">
+<li><a href="#Install-and-load">Install and load</a></li>
+<li><a href="#Your-first-document">Your first document</a></li>
+</ul>
+<div class="section-level-extent" id="Install-and-load">
+<h3 class="section"><span>2.1 Install and load<a class="copiable-link" href="#Install-and-load"> &para;</a></span></h3>
+
+<p>The library is not on MELPA yet, so you use it from a checkout.  Clone
+it, put the folder on Emacs&rsquo;s <code class="code">load-path</code>, and require it.  That
+is the whole installation.
+</p>
+<p>Installation &mdash; two lines of Elisp:
+</p>
+<div class="example">
+<pre class="example-preformatted"> git clone https://github.com/ianikeev/niori-pdf.git
+
+ ;; in your Elisp file:
+ (add-to-list 'load-path &quot;/path/to/niori-pdf&quot;)
+ (require 'niori-pdf)
+</pre></div>
+
+<p>You need Emacs 27.1 or newer, nothing else.  Inside a running Emacs
+you can evaluate the examples in this guide directly with
+<kbd class="kbd">M-x eval-expression</kbd> or in a scratch buffer; the usual way to
+work is a small <samp class="file">.el</samp> script run with <code class="command">emacs --batch</code> so
+it can live in version control and be re-run on demand.
+</p>
+</div>
+<div class="section-level-extent" id="Your-first-document">
+<h3 class="section"><span>2.2 Your first document<a class="copiable-link" href="#Your-first-document"> &para;</a></span></h3>
+
+<p>The document pipeline is always the same five steps, whether the
+document is one page or eighty-seven.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-003.png" alt="The five steps in the niori-pdf pipeline">
+</div><div class="center"><em class="emph">Figure 3: From code to PDF: the five steps every niori-pdf document goes through.</em>
+</div>
+<p><strong class="strong"><samp class="file">hello.el</samp> &mdash; a complete document in ten lines</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">;; hello.el - run with: emacs --batch -l hello.el
+(add-to-list 'load-path &quot;/path/to/niori-pdf&quot;)
+(require 'niori-pdf)
+
+(niori-pdf-save
+ (niori-pdf-with-document (:title &quot;Hello&quot;)
+   (niori-pdf-with-page ()
+     (niori-pdf-set-font &quot;Helvetica-Bold&quot; 24)
+     (niori-pdf-draw-text 72 720 &quot;Hello, PDF world&quot;)
+     (niori-pdf-set-font &quot;Helvetica&quot; 12)
+     (niori-pdf-draw-text 72 690 &quot;Written in pure Emacs Lisp.&quot;)))
+ &quot;/tmp/hello.pdf&quot;)
+</pre></div>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-004.png" alt="The rendered Hello PDF page with two text lines">
+</div><div class="center"><em class="emph">Figure 4: The produced page, cropped to its content. (1) is the bold 24 pt line;</em>
+</div><div class="center"><em class="emph">(2) is the 12 pt line. Both were placed using coordinates counted in points</em>
+</div><div class="center"><em class="emph">from the bottom-left corner of the page.</em>
+</div>
+<p>Two things to notice.  First, <code class="code">niori-pdf-with-document</code>
+establishes a document and <code class="code">niori-pdf-with-page</code> a page inside it;
+drawing calls between them append to that page.  Second, coordinates
+are in points (a point is 1/72 inch, so an A4 page is 595 by 842), and
+the origin is the bottom-left corner &mdash; <code class="code">(72 720)</code> means one
+inch from the left, three inches from the top.
+</p>
+<p><strong class="strong">Where is my file?</strong>
+</p>
+<p>The last argument of <code class="code">niori-pdf-save</code> is the output path &mdash; in
+the example above, <samp class="file">/tmp/hello.pdf</samp>.  Open it with any PDF viewer,
+or inside Emacs with <code class="code">pdf-tools</code> if you have it installed.
+Nothing is printed to the screen unless you ask.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="The-two-APIs.html" rel="next">The two APIs</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Welcome.html" rel="prev">Welcome</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

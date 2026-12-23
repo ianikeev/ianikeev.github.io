@@ -1,0 +1,53 @@
+---
+title: "A complete report"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/A-complete-report.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="A-complete-report">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Troubleshooting-and-FAQ.html" rel="next">Troubleshooting and FAQ</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Recipe-gallery.html" rel="prev">Recipe gallery</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="A-complete-report_002c-step-by-step"><span>18 A complete report, step by step<a class="copiable-link" href="#A-complete-report_002c-step-by-step"> &para;</a></span></h2>
+
+<p>The repository ships with a finished example:
+<samp class="file">examples/sample-report.el</samp> generates a ten-page business report
+using every major feature.  Run it with one command and study it
+section by section &mdash; it is the best bridge between this guide&rsquo;s
+building blocks and a real document.
+</p>
+<p><strong class="strong">Running the sample report</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">emacs --batch -L . -L examples -l examples/sample-report.el
+ls /tmp/niori-test/sample-report.pdf   # 10 pages
+
+;; two variants:
+emacs --batch -L . -L examples -l examples/sample-report.el \
+     -- --no-hyphenation               ; compare hyphenation
+emacs --batch -L . -L examples -l examples/sample-report.el \
+     -- --pdfa                          ; archival output
+</pre></div>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-032.png" alt="Page 2 of the sample report: executive summary">
+</div><div class="center"><em class="emph">Figure 33: Page 2 of the sample: an executive summary with a real footnote, styled runs, and a product table &mdash; every ingredient is a block from this guide.</em>
+</div>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-033.png" alt="Page 3 of the sample report: grouped histogram and pie chart">
+</div><div class="center"><em class="emph">Figure 34: Page 3: the chart section with a grouped histogram and a pie chart, each inside a framed figure box (the chapter 8 pattern).</em>
+</div>
+<p>Reading order for the file: the top-level <code class="code">sample-report</code>
+function opens the flow document; each <code class="code">sample-*-section</code> helper
+below it builds one chapter and maps one-to-one to a section of the
+PDF.  The CLI flags at the bottom show the idiomatic way to make one
+generator produce several variants.  To adapt it, start by renaming
+the document info keys, then delete the sections you do not need &mdash;
+the remaining ones re-paginate automatically.
+</p>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Troubleshooting-and-FAQ.html" rel="next">Troubleshooting and FAQ</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Recipe-gallery.html" rel="prev">Recipe gallery</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

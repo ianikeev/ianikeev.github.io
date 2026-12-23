@@ -1,0 +1,74 @@
+---
+title: "The two APIs"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/The-two-APIs.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="The-two-APIs">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Text-elements.html" rel="next">Text elements</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Getting-started.html" rel="prev">Getting started</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="The-two-APIs-1"><span>3 The two APIs<a class="copiable-link" href="#The-two-APIs-1"> &para;</a></span></h2>
+
+<p>The library offers two ways to build pages, and choosing between them
+is the most important early decision.  Most documents want the flow
+API; fixed, precisely-positioned layouts want the primitives.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-005.png" alt="Comparison of the flow and primitives APIs">
+</div><div class="center"><em class="emph">Figure 5: Two APIs, two jobs.  Pick flow for running text, primitives for precise placement.</em>
+</div>
+<ul class="mini-toc">
+<li><a href="#A-minimal-flow-document">A minimal flow document</a></li>
+</ul>
+<div class="section-level-extent" id="A-minimal-flow-document">
+<h3 class="section"><span>3.1 A minimal flow document<a class="copiable-link" href="#A-minimal-flow-document"> &para;</a></span></h3>
+
+<p>In the flow API you never compute coordinates.  You list blocks in
+order, and the engine wraps text with real font metrics, hyphenates
+long words, breaks pages, draws footers, and can add a table of
+contents with correct page numbers.
+</p>
+<p><strong class="strong">The flow API in one snippet</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-flow-save
+ (niori-pdf-flow-generate
+  (lambda ()
+    (niori-pdf-with-flow-document
+        (:title &quot;Q4 report&quot;
+         :footer-fn #'niori-pdf-flow-page-footer)
+      (niori-pdf-flow-heading &quot;Q4 report&quot; :level 1 :size 24)
+      (niori-pdf-flow-paragraph
+       &quot;Justified text with real font metrics, wrapped and
+paginated automatically. Tables, images and boxes flow
+around it.&quot; :align 'justified)
+      (niori-pdf-flow-itemize '(&quot;first point&quot; &quot;second point&quot;))
+      (niori-pdf-flow-table
+       (list :header [&quot;Region&quot; &quot;Revenue&quot;]
+             :rows '((&quot;North&quot; &quot;156&quot;) (&quot;South&quot; &quot;134&quot;))
+             :cols '(200 120)))
+      (niori-pdf-flow-toc))))
+ &quot;/tmp/report.pdf&quot;)
+</pre></div>
+
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-006.png" alt="Rendered flow document with a heading and table of contents">
+</div><div class="center"><em class="emph">Figure 6: The flow document produced by the snippet: heading, justified</em>
+</div><div class="center"><em class="emph">paragraph, list, table and an auto-numbered table of contents.</em>
+</div>
+<p>Why the extra <code class="code">flow-generate</code> wrapper?  Page numbers depend on
+layout, and layout can depend on page numbers (a table of contents
+shifts everything after it).  So the engine runs your builder twice
+or more until every number is stable &mdash; you never have to think
+about it.  The two remaining chapters of the &quot;basics&quot; half of this
+guide use the flow API throughout; the primitives return in chapter
+12 and in the forms chapter.
+</p>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Text-elements.html" rel="next">Text elements</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Getting-started.html" rel="prev">Getting started</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

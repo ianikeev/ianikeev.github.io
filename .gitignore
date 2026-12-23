@@ -10,12 +10,20 @@ _public/
 docs/build/
 _source/_includes/niori-manual.html
 
+
 # Generated documentation downloads
 /_source/assets/downloads/documentation/
 !/_source/assets/downloads/documentation/
-/_source/assets/downloads/documentation/*
+
+# Niori downloads
+!/_source/assets/downloads/documentation/niori/
+!/_source/assets/downloads/documentation/niori/niori-manual.pdf
+!/_source/assets/downloads/documentation/niori/niori-cheat-sheet.pdf
+
+# Niori PDF downloads
 !/_source/assets/downloads/documentation/niori-pdf/
-/_source/assets/downloads/documentation/niori-pdf/*
+!/_source/assets/downloads/documentation/niori-pdf/niori-pdf-manual.pdf
+!/_source/assets/downloads/documentation/niori-pdf/niori-pdf-user-guide.pdf
 !/_source/assets/downloads/documentation/niori-pdf/alice-in-wonderland.pdf
 !/_source/assets/downloads/documentation/niori-pdf/alice-in-wonderland-pdfa.pdf
 !/_source/assets/downloads/documentation/niori-pdf/sample-report.pdf

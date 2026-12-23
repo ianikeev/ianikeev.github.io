@@ -1,0 +1,165 @@
+---
+title: "Text elements"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Text-elements.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Text-elements">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Page-setup-and-vertical-glue.html" rel="next">Page setup and vertical glue</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="The-two-APIs.html" rel="prev">The two APIs</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Text-elements-1"><span>4 Text elements<a class="copiable-link" href="#Text-elements-1"> &para;</a></span></h2>
+
+<p>Text is where the flow engine earns its keep.  The demonstration page
+in the original guide exercises every text block at once; the sections
+below give the corresponding calls and options.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-007.png" alt="Headings">
+</div><div class="center"><em class="emph">Figure 7: Headings, paragraphs in four alignments, styled runs, bullet and numbered lists, and a footnote &mdash; all flow blocks.</em>
+</div>
+<ul class="mini-toc">
+<li><a href="#Headings">Headings</a></li>
+<li><a href="#Paragraphs-and-alignment">Paragraphs and alignment</a></li>
+<li><a href="#Styled-runs">Styled runs</a></li>
+<li><a href="#Lists">Lists</a></li>
+<li><a href="#Footnotes">Footnotes</a></li>
+</ul>
+<div class="section-level-extent" id="Headings">
+<h3 class="section"><span>4.1 Headings<a class="copiable-link" href="#Headings"> &para;</a></span></h3>
+
+<p>A heading&rsquo;s level determines its default size.  You can override the
+size, font and color, and control whether it appears in the table of
+contents or PDF bookmarks.
+</p>
+<p><strong class="strong">Headings</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-heading &quot;Quarterly figures&quot; :level 1)
+(niori-pdf-flow-heading &quot;Regional detail&quot; :level 2)
+(niori-pdf-flow-heading &quot;A title page title&quot; :level 1
+                        :size 26 :toc nil :bookmark nil)
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="22%">Keyword</th><th width="22%">Default</th><th width="56%">Meaning</th></tr></thead>
+<tbody><tr><td width="22%"><code class="code">:level</code></td><td width="22%">1</td><td width="56%">Levels 1&ndash;4; default sizes are 17, 13.5, 11.5 and 10.5 pt.</td></tr>
+<tr><td width="22%"><code class="code">:size</code></td><td width="22%">per level</td><td width="56%">Override the level&rsquo;s size.</td></tr>
+<tr><td width="22%"><code class="code">:font</code> / <code class="code">:color</code></td><td width="22%">Helvetica-Bold / black</td><td width="56%">Any font specification (see the later chapter on embedded fonts and Unicode) and any RGB list.</td></tr>
+<tr><td width="22%"><code class="code">:space-before</code> / <code class="code">:space-after</code></td><td width="22%">per level</td><td width="56%">Vertical padding around the heading, in points.</td></tr>
+<tr><td width="22%"><code class="code">:toc</code></td><td width="22%"><code class="code">t</code></td><td width="56%">Include the heading in the table of contents.</td></tr>
+<tr><td width="22%"><code class="code">:bookmark</code></td><td width="22%">same as <code class="code">:toc</code></td><td width="56%">Create a PDF bookmark even when the heading is excluded from the table of contents.</td></tr>
+</tbody>
+</table>
+
+<p>Headings keep with the next block, so a heading never sits alone at
+the bottom of a page.  Their numbering (for example, &ldquo;1.&rdquo; and
+&ldquo;2.&rdquo;) is yours to write; the engine does not renumber titles.
+</p>
+</div>
+<div class="section-level-extent" id="Paragraphs-and-alignment">
+<h3 class="section"><span>4.2 Paragraphs and alignment<a class="copiable-link" href="#Paragraphs-and-alignment"> &para;</a></span></h3>
+
+<p>Paragraphs are left-aligned by default.  Reports commonly use
+justification; centered and right-aligned paragraphs are also available.
+The <code class="code">:indent</code> option adds a first-line indentation.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-008.png" alt="The same paragraph set in justified">
+</div><div class="center"><em class="emph">Figure 8: The same paragraph set as justified (default for reports), left, centered and right aligned.</em>
+</div>
+<p><strong class="strong">Paragraph alignments</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-paragraph &quot;Ragged right, the default.&quot;)
+(niori-pdf-flow-paragraph &quot;Both edges line up.&quot; :align 'justified)
+(niori-pdf-flow-paragraph &quot;Centered.&quot; :align 'center)
+(niori-pdf-flow-paragraph &quot;Right-aligned.&quot; :align 'right)
+(niori-pdf-flow-paragraph &quot;Indented quote style.&quot; :indent 18)
+</pre></div>
+
+</div>
+<div class="section-level-extent" id="Styled-runs">
+<h3 class="section"><span>4.3 Styled runs<a class="copiable-link" href="#Styled-runs"> &para;</a></span></h3>
+
+<p>A paragraph is usually a plain string, but it can also be a list of
+runs: smaller pieces of text with their own font, size, color or
+decoration.  A run has the form <code class="code">(TEXT :keyword VALUE ...)</code> and
+sits inside the list.  Adjacent runs that touch without whitespace are
+typeset as one word.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-009.png" alt="Styled text runs showing font and decoration variations">
+</div><div class="center"><em class="emph">Figure 9: Styled runs: a bold word, an italic one, a larger one, a colored one, and superscript, subscript, underline, strikethrough and highlight.</em>
+</div>
+<p><strong class="strong">Runs inside a paragraph</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-flow-paragraph
+ (list &quot;A paragraph body is a plain string, or a list of &quot;
+       (list &quot;runs&quot; :font &quot;Helvetica-Bold&quot;)
+       &quot; with their own &quot;
+       (list &quot;color&quot; :color '(0.72 0.22 0.16))
+       &quot; and decoration: &quot;
+       (list &quot;superscript&quot; :superscript t)
+       &quot;, &quot; (list &quot;underline&quot; :underline t)
+       &quot;, &quot; (list &quot;highlight&quot; :background '(0.98 0.92 0.62))
+       &quot;.&quot;))
+</pre></div>
+
+</div>
+<div class="section-level-extent" id="Lists">
+<h3 class="section"><span>4.4 Lists<a class="copiable-link" href="#Lists"> &para;</a></span></h3>
+
+<p>The flow API provides bulleted and numbered lists.  Wrapped lines
+hang beneath the item text rather than beneath the marker; numbered
+markers are aligned in their own column.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-010.png" alt="Bulleted and numbered lists with hanging indentation">
+</div><div class="center"><em class="emph">Figure 10: Bullets hang: wrapped lines line up under the text, not under the marker. Numbered lists right-align their markers in one column.</em>
+</div>
+<p><strong class="strong">Lists</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-itemize
+ '(&quot;first point&quot; &quot;second point&quot; &quot;third point&quot;)
+ :indent 16 :gap 6)
+(niori-pdf-flow-enumerate
+ '(&quot;numbered one&quot; &quot;numbered two&quot;)
+ :start 1 :format &quot;%d.&quot; :marker-color '(0.2 0.35 0.5))
+</pre></div>
+
+<p>List items accept the same runs as paragraphs.  Every keyword has a
+sensible default, so most lists in the guide&rsquo;s recipes pass only the
+items.
+</p>
+</div>
+<div class="section-level-extent" id="Footnotes">
+<h3 class="section"><span>4.5 Footnotes<a class="copiable-link" href="#Footnotes"> &para;</a></span></h3>
+
+<p>Footnotes are registered with <code class="code">niori-pdf-flow-footnote</code>; the
+returned marker is then inserted into a paragraph as a superscript run.
+Numbers are assigned per page.  The layout pass shortens the citing
+page&rsquo;s text column to make room for the notes.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-011.png" alt="A page footnote with per-page numbering">
+</div><div class="center"><em class="emph">Figure 11: A footnote at the bottom of its page: per-page numbering, a short rule, and 8 pt note text.</em>
+</div>
+<p><strong class="strong">Footnotes: register, then cite</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(let ((fn (niori-pdf-flow-footnote
+           &quot;Footnotes are numbered per page and the citing
+page's text column is shortened on the next layout pass.&quot;)))
+  (niori-pdf-flow-paragraph
+   (list &quot;Register the note next to the citing paragraph&quot;
+         (list fn :superscript t)
+         &quot; and set the returned marker as a superscript run.&quot;)))
+</pre></div>
+
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Page-setup-and-vertical-glue.html" rel="next">Page setup and vertical glue</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="The-two-APIs.html" rel="prev">The two APIs</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

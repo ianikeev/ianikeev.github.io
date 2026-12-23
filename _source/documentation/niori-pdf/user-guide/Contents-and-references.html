@@ -1,0 +1,72 @@
+---
+title: "Contents and references"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Contents-and-references.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Contents-and-references">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Drawing-and-transforms.html" rel="next">Drawing, colors and transforms</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Floats-and-footnotes.html" rel="prev">Floats and footnotes</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Contents_002c-bookmarks-and-cross_002dreferences"><span>11 Contents, bookmarks and cross-references<a class="copiable-link" href="#Contents_002c-bookmarks-and-cross_002dreferences"> &para;</a></span></h2>
+
+<p>A table of contents is generated with one call,
+<code class="code">niori-pdf-flow-toc</code>, placed wherever the contents should appear
+(normally immediately after a title page).  Entries come from
+headings that have not been excluded with <code class="code">:toc nil</code>.  Page
+numbers are correct because the engine re-runs the document until
+they stop moving.  Each row is clickable, and every heading also
+creates a PDF bookmark.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-023.png" alt="Generated table of contents with dotted leaders and clickable entries">
+</div><div class="center"><em class="emph">Figure 23: A generated contents page: dotted leaders, right-aligned page numbers, and link annotations over each row.</em>
+</div>
+<p><strong class="strong">Where the TOC call goes</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-page-break)
+(niori-pdf-flow-toc)
+(niori-pdf-flow-page-break)
+...
+</pre></div>
+
+<ul class="mini-toc">
+<li><a href="#Cross_002dreferences">Cross-references</a></li>
+</ul>
+<div class="section-level-extent" id="Cross_002dreferences">
+<h3 class="section"><span>11.1 Cross-references<a class="copiable-link" href="#Cross_002dreferences"> &para;</a></span></h3>
+
+<p>Mark a reference point anywhere, typically at a table or figure, and
+cite it from another block.  On the first layout pass the page number
+is not yet known and prints as a dash; a later pass fills it in.
+</p>
+<p><strong class="strong">Reference points</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-flow-mark-ref-point 'quarterly-figures)
+(niori-pdf-flow-table ...)
+
+;; later, inline in a paragraph:
+(list &quot;The product table appears on page &quot;
+      (niori-pdf-flow-ref-page-number 'quarterly-figures))
+
+;; or as a flush-right number with a label:
+(niori-pdf-flow-put-ref-page-number 'quarterly-figures)
+</pre></div>
+
+<p>PDF bookmarks (the outline panel in a viewer) are created
+automatically for headings.  For custom entries, call
+<code class="code">niori-pdf-outlines-add</code> with a title, page number and level; the
+tree nests entries according to their levels.
+</p>
+
+
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Drawing-and-transforms.html" rel="next">Drawing, colors and transforms</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Floats-and-footnotes.html" rel="prev">Floats and footnotes</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

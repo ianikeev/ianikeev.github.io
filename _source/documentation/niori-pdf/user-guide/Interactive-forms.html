@@ -1,0 +1,76 @@
+---
+title: "Interactive forms"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Interactive-forms.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Interactive-forms">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Embedded-fonts-and-Unicode.html" rel="next">Embedded fonts and Unicode</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Barcodes-and-QR-codes.html" rel="prev">Barcodes and QR codes</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Interactive-forms-_0028AcroForm_0029"><span>14 Interactive forms (AcroForm)<a class="copiable-link" href="#Interactive-forms-_0028AcroForm_0029"> &para;</a></span></h2>
+
+<p>PDF forms are rectangles that readers can fill in and save.  niori-pdf
+generates the widget annotations and their visible appearance, so the
+form looks complete even in viewers that do not redraw fields.  Enable
+forms once per document, then place fields at coordinates on a
+primitives page.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-026.png" alt="A feedback form with text">
+</div><div class="center"><em class="emph">Figure 26: A feedback form with all five field types: (1) single-line text fields, (2) a multiline comments area, (3) a checkbox, (4) a radio group with three buttons, (5) a dropdown choice, and (6) a push button that opens a URL.</em>
+</div>
+<p><strong class="strong">All five field types</strong>
+</p>
+<div class="example">
+<pre class="example-preformatted">(niori-pdf-save
+ (niori-pdf-with-document (:title &quot;Feedback form&quot;)
+   (niori-pdf-acroforms-enable niori-pdf--doc)
+   (niori-pdf-with-page ()
+     (niori-pdf-acroforms-text-field
+      niori-pdf--doc &quot;name&quot; 150 742 220 20)
+     (niori-pdf-acroforms-text-field
+      niori-pdf--doc &quot;comments&quot; 150 595 340 75
+      :value &quot;Type here...&quot; :multiline t)
+     (niori-pdf-acroforms-checkbox
+      niori-pdf--doc &quot;subscribe&quot; 250 555 16 16 :checked t)
+     (niori-pdf-acroforms-radio-group
+      niori-pdf--doc &quot;plan&quot;
+      '((150 516 14 &quot;basic&quot;) (220 516 14 &quot;pro&quot;)
+        (290 516 14 &quot;enterprise&quot;))
+      :value &quot;pro&quot;)
+     (niori-pdf-acroforms-choice
+      niori-pdf--doc &quot;country&quot; 150 476 160 20
+      '(&quot;Germany&quot; &quot;Spain&quot; &quot;France&quot; &quot;Italy&quot; &quot;Other&quot;)
+      :value &quot;Spain&quot;)
+     (niori-pdf-acroforms-push-button
+      niori-pdf--doc &quot;download&quot; 150 410 170 26
+      :caption &quot;Submit feedback&quot;
+      :uri &quot;https://niori.example.com&quot;))))
+ &quot;form.pdf&quot;)
+</pre></div>
+
+<table class="multitable">
+<thead><tr><th width="30%">Field</th><th width="70%">Useful keywords</th></tr></thead>
+<tbody><tr><td width="30%"><code class="code">-text-field</code></td><td width="70%"><code class="code">:value</code>, <code class="code">:multiline</code>, <code class="code">:password</code>, <code class="code">:max-len</code>, <code class="code">:align</code> (0/1/2 = left/center/right), <code class="code">:tooltip</code>, colors.</td></tr>
+<tr><td width="30%"><code class="code">-checkbox</code></td><td width="70%"><code class="code">:checked</code>, mark and box colors.</td></tr>
+<tr><td width="30%"><code class="code">-radio-group</code></td><td width="70%">Buttons are <code class="code">(X Y SIZE EXPORT-STRING)</code> lists; <code class="code">:value</code> selects the initial one.</td></tr>
+<tr><td width="30%"><code class="code">-choice</code></td><td width="70%">Options list; <code class="code">:editable t</code> allows free text; <code class="code">:value</code> preselects.</td></tr>
+<tr><td width="30%"><code class="code">-push-button</code></td><td width="70%"><code class="code">:caption</code>; <code class="code">:uri</code> makes it a link button.</td></tr>
+</tbody>
+</table>
+
+<p>Values can be changed after the fact with
+<code class="code">niori-pdf-acroforms-set-value</code> (text, boolean, export string or
+choice value), and <code class="code">niori-pdf-acroforms-fields</code> lists everything
+a document contains.  Note for PDF/A users: forms need single-byte
+fonts for their appearance streams, so the sample report drops the
+form section in its PDF/A variant.
+</p>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Embedded-fonts-and-Unicode.html" rel="next">Embedded fonts and Unicode</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Barcodes-and-QR-codes.html" rel="prev">Barcodes and QR codes</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>

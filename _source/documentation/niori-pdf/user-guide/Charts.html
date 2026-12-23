@@ -1,0 +1,103 @@
+---
+title: "Charts"
+description: "User guide for niori-pdf, PDF generation in pure Emacs Lisp."
+layout: base.html
+permalink: /documentation/niori-pdf/user-guide/Charts.html
+---
+
+<main class="grid">
+    <article class="line-length-lg texinfo-manual">
+<div class="chapter-level-extent" id="Charts">
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Boxes.html" rel="next">Boxes, cards and columns</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Images-and-figures.html" rel="prev">Images and figures</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+<h2 class="chapter" id="Charts-1"><span>8 Charts<a class="copiable-link" href="#Charts-1"> &para;</a></span></h2>
+
+<p>Three chart functions cover everyday cases: grouped or stacked bar
+charts, pie charts, and XY line plots.  They are pure vector graphics
+drawn with PDF paths, so they stay crisp at any zoom and add almost
+nothing to file size.  Titles, legends, axis ticks and gridlines are
+included and can be restyled with keywords.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-018.png" alt="An XY plot and grouped histogram with legends">
+</div><div class="center"><em class="emph">Figure 18: An XY plot of two series with markers and a grouped histogram with a legend - both drawn by the chart module.</em>
+</div>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-019.png" alt="Pie chart with five slices and a manually placed legend">
+</div><div class="center"><em class="emph">Figure 19: A pie chart with five slices and a hand-placed legend beside it.</em>
+</div>
+<p><strong class="strong">The three charts from the screenshots</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-chart-plot-xy
+ 60 470 470 280                      ; x y width height (pt)
+ '(((0 12) (1 18) (2 24) (3 31) (4 27) (5 38) (6 44))
+   ((0 8) (1 11) (2 15) (3 17) (4 22) (5 21) (6 29)))
+ '(&quot;revenue&quot; &quot;steelblue&quot;)
+ :title &quot;Revenue vs cost, first half year&quot;)
+
+(niori-pdf-chart-histogram
+ 60 110 370 290
+ '((118 134 129 156) (74 81 79 95))
+ '(&quot;Q1&quot; &quot;Q2&quot; &quot;Q3&quot; &quot;Q4&quot;)
+ '((&quot;revenue&quot; &quot;steelblue&quot;) (&quot;cost&quot; &quot;indianred&quot;))
+ :title &quot;Quarterly revenue and cost (k EUR)&quot;)
+
+(niori-pdf-chart-pie
+ 60 400 240 240
+ '(34.1 19.0 9.9 4.3 32.7)
+ '((&quot;Core platform&quot; &quot;steelblue&quot;) (&quot;Add-on modules&quot; &quot;indianred&quot;)
+   (&quot;Support contracts&quot; &quot;seagreen&quot;) (&quot;Training&quot; &quot;darkorchid&quot;)
+   (&quot;Other&quot; &quot;goldenrod&quot;))
+ :title &quot;Revenue mix&quot;)
+</pre></div>
+
+<ul class="mini-toc">
+<li><a href="#Charts-inside-flow-documents">Charts inside flow documents</a></li>
+</ul>
+<div class="section-level-extent" id="Charts-inside-flow-documents">
+<h3 class="section"><span>8.1 Charts inside flow documents<a class="copiable-link" href="#Charts-inside-flow-documents"> &para;</a></span></h3>
+
+<p>Chart functions draw at fixed coordinates, which makes them
+primitives-API citizens.  Inside a flow document, a useful pattern is
+a fixed-height box whose builder computes the box origin from the flow
+context, draws the chart there, and then advances the flow cursor by
+the height the chart occupied.  Charts are outside the block stream,
+so nothing moves the cursor automatically.
+</p>
+<p><strong class="strong">A chart inside a flow box (sample-report pattern)</strong>
+</p>
+<div class="example lisp">
+<pre class="lisp-preformatted">(niori-pdf-flow-box
+ (lambda ()
+   (let* ((flow niori-pdf--flow)
+          (x (niori-pdf-flow-x0 flow))
+          (w (- (niori-pdf-flow-x1 flow) x))
+          (y (niori-pdf-flow--pdf-y flow
+                                   (+ (niori-pdf-flow-y flow)
+                                      185))))
+     (niori-pdf-chart-histogram
+      (+ x 28) y (- w 138) 170   ; leave 138 pt for the legend
+      '((118 134 129 156) (74 81 79 95))
+      '(&quot;Q1&quot; &quot;Q2&quot; &quot;Q3&quot; &quot;Q4&quot;)
+      '((&quot;revenue&quot; &quot;steelblue&quot;) (&quot;cost&quot; &quot;indianred&quot;)))
+     (niori-pdf-flow--advance flow 212)))
+ :border '(0.86 0.88 0.91) :background '(0.99 0.99 1.0)
+ :padding 12 :width 460 :align 'center)
+</pre></div>
+
+<p>Three numbers must agree for the layout to come out clean: the chart&rsquo;s
+height budget (185 points from the flow cursor down), the height passed
+to <code class="code">niori-pdf-flow--advance</code> (212 points, including the chart area,
+axis labels and box padding), and the box padding.  The chart width
+reserves 138 points on the right for the automatic legend, so nothing
+spills past the box.
+</p>
+<div class="center"><img class="image" src="niori-pdf-user-guide-images/image-020.png" alt="A histogram inside a fixed-height flow box with its legend">
+</div><div class="center"><em class="emph">Figure 20: The pattern at work: the histogram lives in a fixed-height flow box, the legend fits inside it, and the paragraph continues below the box without overlapping.</em>
+</div>
+</div>
+</div>
+<hr>
+<p class="nav-panel">
+<span class="nav-button"><span class="nav-label">Next: </span><span class="nav-link"><a href="Boxes.html" rel="next">Boxes, cards and columns</a></span></span>, <span class="nav-button"><span class="nav-label">Previous: </span><span class="nav-link"><a href="Images-and-figures.html" rel="prev">Images and figures</a></span></span>, <span class="nav-button"><span class="nav-label">Up: </span><span class="nav-link"><a href="index.html" rel="up">niori-pdf User Guide</a></span></span><span class="nav-button"> &nbsp; </span><span class="nav-button">[<a href="index.html#SEC_Contents" title="Table of contents" rel="contents">Contents</a>]</span></p>
+    </article>
+</main>
