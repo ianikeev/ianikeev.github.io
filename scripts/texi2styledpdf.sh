@@ -271,6 +271,7 @@ FONTBLOCK="$FONTBLOCK
   bottom=$BOTTOM_MARGIN,
   headheight=$HEAD_HEIGHT
 ]{geometry}
+\\raggedbottom
 \\definecolor{NioriText}{HTML}{$TEXT_COLOR}
 \\definecolor{NioriHeading}{HTML}{$HEADING_COLOR}
 \\definecolor{NioriAccent}{HTML}{$ACCENT_COLOR}
@@ -310,6 +311,26 @@ FONTBLOCK="$FONTBLOCK
     {\\raggedright\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{chapter head}}%
   \\patchcmd{\\@makeschapterhead}{\\raggedright\\normalfont}%
     {\\raggedright\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{unnumbered chapter head}}%
+    % --- Compact chapter-heading vertical spacing ---
+  \\patchcmd{\\@makechapterhead}{\\vspace*{50\\p@}}%
+    {\\vspace*{18\\p@}}{}%
+    {\\PackageWarning{niori-texi2pdf}{Could not compact numbered chapter top spacing}}%
+
+  \\patchcmd{\\@makechapterhead}{\\vskip 20\\p@}%
+    {\\vskip 10\\p@}{}%
+    {\\PackageWarning{niori-texi2pdf}{Could not compact chapter number/title spacing}}%
+
+  \\patchcmd{\\@makechapterhead}{\\vskip 40\\p@}%
+    {\\vskip 18\\p@}{}%
+    {\\PackageWarning{niori-texi2pdf}{Could not compact numbered chapter bottom spacing}}%
+
+  \\patchcmd{\\@makeschapterhead}{\\vspace*{50\\p@}}%
+    {\\vspace*{18\\p@}}{}%
+    {\\PackageWarning{niori-texi2pdf}{Could not compact unnumbered chapter top spacing}}%
+
+  \\patchcmd{\\@makeschapterhead}{\\vskip 40\\p@}%
+    {\\vskip 18\\p@}{}%
+    {\\PackageWarning{niori-texi2pdf}{Could not compact unnumbered chapter bottom spacing}}%
   % hyperref+nameref rewrite \@part/\@spart into an anchor chain; the
   % original book.cls body ends up in \NR@part/\NR@spart — patch whichever
   % macro currently holds it

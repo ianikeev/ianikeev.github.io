@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process';
 import {
-        copyFileSync,
-        existsSync,
+    copyFileSync,
+    cpSync,
+    existsSync,
         mkdirSync,
         readFileSync,
         readdirSync,
@@ -9,7 +10,7 @@ import {
         rmSync,
         writeFileSync,
 } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -62,6 +63,9 @@ const texinfoManuals = {
                 ...repositories.nioriPdf,
                 texinfoFile: 'docs/niori-pdf-user-guide.texi',
                 buildDirectory: join(build, 'niori-pdf-user-guide', 'html'),
+                assetDirectories: [
+                    join(repositories.nioriPdf.sourceDirectory, 'docs', 'niori-pdf-user-guide-images'),
+                ],
                 pagesDirectory: join(
                         root,
                         '_source',
@@ -323,9 +327,19 @@ function generateTexinfoHtmlPages(manual) {
 
         // Preserve images, stylesheets, and other resources referenced by
         // the generated HTML pages.
-        copyHtmlAssets(buildDirectory, pagesDirectory);
+    copyHtmlAssets(buildDirectory, pagesDirectory);
 
-        console.log(
+    for (const assetDirectory of manual.assetDirectories ?? []) {
+        if (existsSync(assetDirectory)) {
+            cpSync(
+                assetDirectory,
+                join(pagesDirectory, basename(assetDirectory)),
+                { recursive: true },
+            );
+        }
+    }
+
+    console.log(
                 `Generated ${htmlFiles.length} ${manual.title} Eleventy HTML pages.`,
         );
 }

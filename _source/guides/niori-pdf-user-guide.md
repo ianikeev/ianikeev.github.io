@@ -15,6 +15,10 @@ A practical, illustrated guide to creating PDF documents with niori-pdf.
 
 This guide is intended for people who want to create documents rather than develop the library itself. It introduces the main concepts and walks through common document-generation tasks, from a first PDF to complete reports.
 
+### Read online
+
+[Read the niori-pdf User Guide (HTML)](/documentation/niori-pdf/user-guide/)
+
 ### Download
 
 [Download the niori-pdf User Guide (PDF, 2.5 MB)](/assets/downloads/documentation/niori-pdf/niori-pdf-user-guide.pdf)

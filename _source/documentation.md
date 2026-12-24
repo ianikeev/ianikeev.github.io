@@ -21,9 +21,17 @@ Niori is an Emacs-based personal medical information manager.
 
 niori-pdf is an Emacs Lisp library for generating PDF documents.
 
-### User manual
+### User guide
 
-[Read the manual online (HTML)](/documentation/niori-pdf/)
+[Read the User Guide online (HTML)](/documentation/niori-pdf/user-guide/)
+
+[Download the User Guide (PDF)](/assets/downloads/documentation/niori-pdf/niori-pdf-user-guide.pdf)
+
+### Technical manual
+
+[Read the technical manual online (HTML)](/documentation/niori-pdf/)
+
+[Download the technical manual (PDF)](/assets/downloads/documentation/niori-pdf/niori-pdf-manual.pdf)
 
 ## Other documents
 

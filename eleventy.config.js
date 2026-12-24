@@ -88,6 +88,9 @@ export default async function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy('_source/favicon.ico');
 	eleventyConfig.addPassthroughCopy('_source/assets/downloads');
 	eleventyConfig.addPassthroughCopy('_source/keys');
+    eleventyConfig.addPassthroughCopy(
+        '_source/documentation/niori-pdf/user-guide/niori-pdf-user-guide-images',
+    );
 
 	eleventyConfig.amendLibrary('md', (mdLib) => {
 		mdLib.use(footnotePlugin);

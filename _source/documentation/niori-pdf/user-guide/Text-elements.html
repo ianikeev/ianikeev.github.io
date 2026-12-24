@@ -16,9 +16,9 @@ permalink: /documentation/niori-pdf/user-guide/Text-elements.html
 in the original guide exercises every text block at once; the sections
 below give the corresponding calls and options.
 </p>
+<div class="float" id="fig_003aflow_002dblocks">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-007.png" alt="Headings">
-</div><div class="center"><em class="emph">Figure 7: Headings, paragraphs in four alignments, styled runs, bullet and numbered lists, and a footnote &mdash; all flow blocks.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 4.1: </strong>Headings, paragraphs in four alignments, styled runs, bullet and numbered lists, and a footnote &mdash; all flow blocks.</p></div></div>
 <ul class="mini-toc">
 <li><a href="#Headings">Headings</a></li>
 <li><a href="#Paragraphs-and-alignment">Paragraphs and alignment</a></li>
@@ -65,9 +65,9 @@ the bottom of a page.  Their numbering (for example, &ldquo;1.&rdquo; and
 justification; centered and right-aligned paragraphs are also available.
 The <code class="code">:indent</code> option adds a first-line indentation.
 </p>
+<div class="float" id="fig_003aparagraph_002dalignments">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-008.png" alt="The same paragraph set in justified">
-</div><div class="center"><em class="emph">Figure 8: The same paragraph set as justified (default for reports), left, centered and right aligned.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 4.2: </strong>The same paragraph set as justified (default for reports), left, centered and right aligned.</p></div></div>
 <p><strong class="strong">Paragraph alignments</strong>
 </p>
 <div class="example">
@@ -88,9 +88,9 @@ decoration.  A run has the form <code class="code">(TEXT :keyword VALUE ...)</co
 sits inside the list.  Adjacent runs that touch without whitespace are
 typeset as one word.
 </p>
+<div class="float" id="fig_003astyled_002druns">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-009.png" alt="Styled text runs showing font and decoration variations">
-</div><div class="center"><em class="emph">Figure 9: Styled runs: a bold word, an italic one, a larger one, a colored one, and superscript, subscript, underline, strikethrough and highlight.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 4.3: </strong>Styled runs: a bold word, an italic one, a larger one, a colored one, and superscript, subscript, underline, strikethrough and highlight.</p></div></div>
 <p><strong class="strong">Runs inside a paragraph</strong>
 </p>
 <div class="example lisp">
@@ -114,9 +114,9 @@ typeset as one word.
 hang beneath the item text rather than beneath the marker; numbered
 markers are aligned in their own column.
 </p>
+<div class="float" id="fig_003alists">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-010.png" alt="Bulleted and numbered lists with hanging indentation">
-</div><div class="center"><em class="emph">Figure 10: Bullets hang: wrapped lines line up under the text, not under the marker. Numbered lists right-align their markers in one column.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 4.4: </strong>Bullets hang: wrapped lines line up under the text, not under the marker. Numbered lists right-align their markers in one column.</p></div></div>
 <p><strong class="strong">Lists</strong>
 </p>
 <div class="example">
@@ -141,9 +141,9 @@ returned marker is then inserted into a paragraph as a superscript run.
 Numbers are assigned per page.  The layout pass shortens the citing
 page&rsquo;s text column to make room for the notes.
 </p>
+<div class="float" id="fig_003apage_002dfootnote">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-011.png" alt="A page footnote with per-page numbering">
-</div><div class="center"><em class="emph">Figure 11: A footnote at the bottom of its page: per-page numbering, a short rule, and 8 pt note text.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 4.5: </strong>A footnote at the bottom of its page: per-page numbering, a short rule, and 8 pt note text.</p></div></div>
 <p><strong class="strong">Footnotes: register, then cite</strong>
 </p>
 <div class="example lisp">

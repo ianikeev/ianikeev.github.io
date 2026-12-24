@@ -23,9 +23,9 @@ permalink: /documentation/niori-pdf/user-guide/Page-setup-and-vertical-glue.html
 and height explicitly and set all four margins in a single list.  The
 margin order is left, top, right, bottom.
 </p>
+<div class="float" id="fig_003aflow_002dpage_002danatomy">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-012.png" alt="Flow page anatomy showing page size">
-</div><div class="center"><em class="emph">Figure 12: Anatomy of a flow page: A4 by default, symmetric 54/56 pt margins, header and footer templates outside the text area.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 5.1: </strong>Anatomy of a flow page: A4 by default, symmetric 54/56 pt margins, header and footer templates outside the text area.</p></div></div>
 <p><strong class="strong">Page size and margins</strong>
 </p>
 <div class="example lisp">
@@ -66,9 +66,9 @@ or to center a title page, use elastic space.
 <code class="code">niori-pdf-flow-vfill</code> stretches as much as needed and takes
 precedence over other glue on the page.
 </p>
+<div class="float" id="fig_003atitle_002dpage_002dglue">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-013.png" alt="A title page vertically arranged using flexible glue">
-</div><div class="center"><em class="emph">Figure 13: A title page built from two vfill calls: everything between them ends up vertically centered-ish and pushed off the top.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 5.2: </strong>A title page built from two vfill calls: everything between them ends up vertically centered-ish and pushed off the top.</p></div></div>
 <p><strong class="strong">A title page from glue and a rule</strong>
 </p>
 <div class="example lisp">

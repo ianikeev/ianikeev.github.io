@@ -16,9 +16,9 @@ permalink: /documentation/niori-pdf/user-guide/The-two-APIs.html
 is the most important early decision.  Most documents want the flow
 API; fixed, precisely-positioned layouts want the primitives.
 </p>
+<div class="float" id="fig_003atwo_002dapis">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-005.png" alt="Comparison of the flow and primitives APIs">
-</div><div class="center"><em class="emph">Figure 5: Two APIs, two jobs.  Pick flow for running text, primitives for precise placement.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 3.1: </strong>Two APIs, two jobs.  Pick flow for running text, primitives for precise placement.</p></div></div>
 <ul class="mini-toc">
 <li><a href="#A-minimal-flow-document">A minimal flow document</a></li>
 </ul>
@@ -53,10 +53,9 @@ around it.&quot; :align 'justified)
  &quot;/tmp/report.pdf&quot;)
 </pre></div>
 
+<div class="float" id="fig_003aminimal_002dflow_002ddocument">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-006.png" alt="Rendered flow document with a heading and table of contents">
-</div><div class="center"><em class="emph">Figure 6: The flow document produced by the snippet: heading, justified</em>
-</div><div class="center"><em class="emph">paragraph, list, table and an auto-numbered table of contents.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 3.2: </strong>The flow document produced by the snippet: heading, justified paragraph, list, table and an auto-numbered table of contents.</p></div></div>
 <p>Why the extra <code class="code">flow-generate</code> wrapper?  Page numbers depend on
 layout, and layout can depend on page numbers (a table of contents
 shifts everything after it).  So the engine runs your builder twice

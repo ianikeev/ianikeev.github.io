@@ -46,9 +46,9 @@ it can live in version control and be re-run on demand.
 <p>The document pipeline is always the same five steps, whether the
 document is one page or eighty-seven.
 </p>
+<div class="float" id="fig_003apdf_002dpipeline">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-003.png" alt="The five steps in the niori-pdf pipeline">
-</div><div class="center"><em class="emph">Figure 3: From code to PDF: the five steps every niori-pdf document goes through.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 2.1: </strong>From code to PDF: the five steps every niori-pdf document goes through.</p></div></div>
 <p><strong class="strong"><samp class="file">hello.el</samp> &mdash; a complete document in ten lines</strong>
 </p>
 <div class="example lisp">
@@ -66,11 +66,9 @@ document is one page or eighty-seven.
  &quot;/tmp/hello.pdf&quot;)
 </pre></div>
 
+<div class="float" id="fig_003ahello_002dpdf_002doutput">
 <div class="center"><img class="image" src="niori-pdf-user-guide-images/image-004.png" alt="The rendered Hello PDF page with two text lines">
-</div><div class="center"><em class="emph">Figure 4: The produced page, cropped to its content. (1) is the bold 24 pt line;</em>
-</div><div class="center"><em class="emph">(2) is the 12 pt line. Both were placed using coordinates counted in points</em>
-</div><div class="center"><em class="emph">from the bottom-left corner of the page.</em>
-</div>
+</div><div class="caption"><p><strong class="strong">Figure 2.2: </strong>The produced page, cropped to its content. (1) is the bold 24 pt line; (2) is the 12 pt line. Both were placed using coordinates counted in points from the bottom-left corner of the page.</p></div></div>
 <p>Two things to notice.  First, <code class="code">niori-pdf-with-document</code>
 establishes a document and <code class="code">niori-pdf-with-page</code> a page inside it;
 drawing calls between them append to that page.  Second, coordinates
