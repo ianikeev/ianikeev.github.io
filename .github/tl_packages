@@ -3,6 +3,7 @@ latexmk
 xetex
 fontspec
 erewhon
+alegreya
 plex
 inconsolata
 microtype
