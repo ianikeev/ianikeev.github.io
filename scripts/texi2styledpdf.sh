@@ -195,6 +195,7 @@ CODE_RULE="${CODE_RULE:-5B8FCB}"
 # TABLE_STRIPE_COLOR (a very light blue-grey; decorative, so it is below the
 # 3:1 non-text rule — set something like DCE9F5 if the stripe itself must pass).
 TABLE_HEADER_COLOR="${TABLE_HEADER_COLOR:-1A3A5C}"
+TABLE_HEADER_TEXT_COLOR="${TABLE_HEADER_TEXT_COLOR:-FFFFFF}"
 TABLE_STRIPE_COLOR="${TABLE_STRIPE_COLOR:-DCE9F5}"
 
 # Wrap Texinfo preformatted (code) blocks in a page-breakable box filled
@@ -244,7 +245,7 @@ if [ "$FONT_MODE" = "texlive" ]; then
     MAIN_SPEC="$(family_spec setmainfont  "$MAIN_UP"  "$MAIN_BOLD"  "$MAIN_ITALIC"  "$MAIN_BOLDITALIC"  "$MAIN_OPTS")"
     HEADING_SPEC="$(family_spec 'newfontfamily\NioriHeadingFont' "$HEADING_UP" "$HEADING_BOLD" "$HEADING_ITALIC" "$HEADING_BOLDITALIC" "$HEADING_OPTS")"
     SANS_SPEC="$(family_spec setsansfont  "$SANS_UP"  "$SANS_BOLD"  "$SANS_ITALIC"  "$SANS_BOLDITALIC"  "$SANS_OPTS")"
-    MONO_SPEC="$(family_spec setmonofont  "$MONO_UP"  "$MONO_BOLD"  "$MONO_ITALIC" "$MONO_BOLDITALIC" "$MONO_OPTS")"
+    MONO_SPEC="$(family_spec setmonofont "$MONO_UP" "$MONO_BOLD" "$MONO_ITALIC" "$MONO_BOLDITALIC" "$MONO_OPTS")"
 elif [ "$FONT_MODE" = "fontspec" ]; then
     MAIN_SPEC="$(named_family setmainfont "$MAIN_FONT" "$MAIN_OPTS")"
     HEADING_SPEC="$(named_family 'newfontfamily\NioriHeadingFont' "$HEADING_FONT" "$HEADING_OPTS")"
@@ -277,63 +278,59 @@ FONTBLOCK="$FONTBLOCK
 \\definecolor{NioriAccent}{HTML}{$ACCENT_COLOR}
 \\definecolor{NioriCodeBackground}{HTML}{$CODE_BACKGROUND}
 \\definecolor{NioriCodeRule}{HTML}{$CODE_RULE}
-% NEW: table palette
-\\definecolor{NioriTableHeaderFg}{HTML}{$TABLE_HEADER_COLOR}
+% Table palette
+\\definecolor{NioriTableHeaderBg}{HTML}{$TABLE_HEADER_COLOR}
+\\definecolor{NioriTableHeaderFg}{HTML}{$TABLE_HEADER_TEXT_COLOR}
 \\definecolor{NioriTableStripe}{HTML}{$TABLE_STRIPE_COLOR}
-\\makeatletter % the box/patch code below uses @-macros: read with the right catcodes
-% loud-but-harmless warning if a heading patch stops matching the class
+\\newcommand{\\NioriHeaderCell}[1]{\\textcolor{NioriTableHeaderFg}{\\textbf{#1}}}
+\\newcommand{\\NioriMultitableHeader}{\\rowcolor{NioriTableHeaderBg}}
+\\makeatletter
 \\newcommand{\\NIORIfail}[1]{\\PackageWarning{niori-texi2pdf}{Heading-font patch failed for #1; heading stays in the main font}}
-% NEW: same idea for the table patches
 \\newcommand{\\NioriTableFail}[1]{\\PackageWarning{niori-texi2pdf}{Table-style patch failed for #1; using default appearance}}"
+
 if [ "$CODE_BOX" = "1" ]; then
     FONTBLOCK="$FONTBLOCK
-% page-breakable background + border for preformatted (code) blocks
+% Page-breakable background and border for preformatted code blocks.
 \\newenvironment{NioriCodeBox}{%
   \\def\\FrameCommand{\\fboxsep=0.75em\\fboxrule=0.6pt\\fcolorbox{NioriCodeRule}{NioriCodeBackground}}%
   \\framed
-  % the backend wraps code in a bare list; if the box opens as the first
-  % thing in that item, framed's \\@setminipage re-routes \\everypar and the
-  % pending \\@newlist state makes boxed \\par's fail — neutralize it
-  \\global\\@newlistfalse}{\\endframed}"
+  % Neutralize the pending list state for boxed paragraphs.
+  \\global\\@newlistfalse}{\\endframed\\vskip-0.75\\topsep}"
 fi
+
 FONTBLOCK="$FONTBLOCK
 \\AtBeginDocument{
   \\color{NioriText}
   \\hypersetup{%
     colorlinks=true,
+    pdfborder={0 0 0},
     linkcolor=NioriHeading,
     urlcolor=NioriAccent,
     citecolor=NioriHeading,
     bookmarksnumbered=true
   }
-  % --- Alegreya Sans on chapter/part heads (book-class internals) ---
+  % Alegreya Sans on chapter and part headings.
   \\patchcmd{\\@makechapterhead}{\\raggedright\\normalfont}%
     {\\raggedright\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{chapter head}}%
   \\patchcmd{\\@makeschapterhead}{\\raggedright\\normalfont}%
     {\\raggedright\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{unnumbered chapter head}}%
-    % --- Compact chapter-heading vertical spacing ---
+  % Compact chapter-heading vertical spacing.
   \\patchcmd{\\@makechapterhead}{\\vspace*{50\\p@}}%
     {\\vspace*{18\\p@}}{}%
     {\\PackageWarning{niori-texi2pdf}{Could not compact numbered chapter top spacing}}%
-
   \\patchcmd{\\@makechapterhead}{\\vskip 20\\p@}%
     {\\vskip 10\\p@}{}%
     {\\PackageWarning{niori-texi2pdf}{Could not compact chapter number/title spacing}}%
-
   \\patchcmd{\\@makechapterhead}{\\vskip 40\\p@}%
     {\\vskip 18\\p@}{}%
     {\\PackageWarning{niori-texi2pdf}{Could not compact numbered chapter bottom spacing}}%
-
   \\patchcmd{\\@makeschapterhead}{\\vspace*{50\\p@}}%
     {\\vspace*{18\\p@}}{}%
     {\\PackageWarning{niori-texi2pdf}{Could not compact unnumbered chapter top spacing}}%
-
   \\patchcmd{\\@makeschapterhead}{\\vskip 40\\p@}%
     {\\vskip 18\\p@}{}%
     {\\PackageWarning{niori-texi2pdf}{Could not compact unnumbered chapter bottom spacing}}%
-  % hyperref+nameref rewrite \@part/\@spart into an anchor chain; the
-  % original book.cls body ends up in \NR@part/\NR@spart — patch whichever
-  % macro currently holds it
+  % Hyperref/nameref may move the part-heading definitions.
   \\ifcsdef{NR@part}{%
     \\patchcmd{\\NR@part}{\\centering\\interlinepenalty\\@M\\normalfont}%
       {\\centering\\interlinepenalty\\@M\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{part head}}%
@@ -344,18 +341,21 @@ FONTBLOCK="$FONTBLOCK
       {\\centering\\interlinepenalty\\@M\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{part head}}%
     \\patchcmd{\\@spart}{\\centering\\interlinepenalty\\@M\\normalfont}%
       {\\centering\\interlinepenalty\\@M\\normalfont\\NioriHeadingFont}{}{\\NIORIfail{starred part head}}%
-  }%"
+  }%
+"
+
 if [ "$CODE_BOX" = "1" ]; then
     FONTBLOCK="$FONTBLOCK
-  % --- background/border for the backend's Texinfopreformatted env ---
+  % Background and border for Texinfo preformatted blocks.
   \\let\\NioriPreBegin\\Texinfopreformatted
   \\let\\NioriPreEnd\\endTexinfopreformatted
   \\renewenvironment{Texinfopreformatted}%
     {\\begin{NioriCodeBox}\\NioriPreBegin}%
     {\\NioriPreEnd\\end{NioriCodeBox}}"
 fi
+
 FONTBLOCK="$FONTBLOCK
-  % --- Alegreya Sans on all \\@startsection levels
+  % Alegreya Sans on all sectioning levels.
   \\renewcommand\\section{\\@startsection {section}{1}{\\z@}%
     {-3.5ex \\@plus -1ex \\@minus -.2ex}%
     {2.3ex \\@plus.2ex}%
@@ -376,37 +376,36 @@ FONTBLOCK="$FONTBLOCK
     {3.25ex \\@plus1ex \\@minus .2ex}%
     {-1em}%
     {\\normalfont\\NioriHeadingFont\\normalsize\\bfseries}}
-  % NEW: --- tables: bold coloured headers, subtle zebra striping ---
-  % @multitable header rows (the backend's \\headitem macro).
-  \\ifcsdef{headitem}{%
-    \\let\\NioriOrigHeaditem\\headitem
-    \\renewcommand*\\headitem{\\color{NioriTableHeaderFg}\\bfseries\\NioriOrigHeaditem}%
-  }{\\NioriTableFail{headitem (multitable header)}}%
-  % @table / @ftable / @vtable term column (the label of a description item).
-  \\patchcmd{\\descriptionlabel}{\\normalfont\\bfseries}%
-    {\\normalfont\\bfseries\\color{NioriTableHeaderFg}}{}{%
-    \\NioriTableFail{descriptionlabel (definition-table term)}}%
-  % Zebra-striped body rows in every tabular / longtable.
+  % Definition-style table terms.
+  \\patchcmd{\\NRorg@descriptionlabel}{\\normalfont\\bfseries}%
+  {\\normalfont\\bfseries\\color{NioriTableHeaderFg}}{}%
+  {\\NioriTableFail{NRorg@descriptionlabel (definition-table term)}}%
+  % Zebra striping for tabular and longtable bodies.
   \\ifcsdef{AtBeginEnvironment}{%
     \\AtBeginEnvironment{tabular}{\\rowcolors{1}{}{NioriTableStripe}}%
     \\AtBeginEnvironment{longtable}{\\rowcolors{1}{}{NioriTableStripe}}%
-  }{\\NioriTableFail{AtBeginEnvironment (zebra striping)}}"
+  }{\\NioriTableFail{AtBeginEnvironment (zebra striping)}}%
+"
 FONTBLOCK="$FONTBLOCK
 }
 \\makeatother"
+
 if [ -n "$FONT_FEATURES" ]; then
     FONTBLOCK="$FONTBLOCK
 \\defaultfontfeatures{$FONT_FEATURES}"
 fi
+
 FONTBLOCK="$FONTBLOCK
 $MAIN_SPEC
 $HEADING_SPEC
 $SANS_SPEC
 $MONO_SPEC"
+
 if [ -n "$EXTRA_PREAMBLE" ]; then
     FONTBLOCK="$FONTBLOCK
 $EXTRA_PREAMBLE"
 fi
+
 FONTBLOCK="$FONTBLOCK
 % ------------------------------------------------"
 
@@ -473,242 +472,13 @@ texi2any --latex -o "$JOB.tex" "$SRC"
 # processing (gawk turns \u into "u" and \s into "s", destroying the
 # backslashes), while ENVIRON values are taken literally by every awk.
 
-FONTBLOCK="$FONTBLOCK" PAPER="$PAPER" INDEX_COMPACT="$INDEX_COMPACT" awk '
-    function fix_multitable(line,    prefix, rest, check, n, e, w, out, i, deduction) {
-      prefix = "\\begin{tabular}{"
+FONTBLOCK="$FONTBLOCK" \
+         PAPER="$PAPER" \
+         INDEX_COMPACT="$INDEX_COMPACT" \
+         perl "$(dirname -- "${BASH_SOURCE[0]}")/style-tex.pl" \
+         "$JOB.tex" > "$JOB.tex.tmp" &&
+    mv "$JOB.tex.tmp" "$JOB.tex"
 
-      if (index(line, prefix) != 1)
-          return line
-
-      rest = substr(line, length(prefix) + 1)
-      check = rest
-      n = 0
-
-      while (substr(check, 1, 2) == "m{") {
-          e = index(check, "}")
-          if (!e)
-              return line
-
-          n++
-          check = substr(check, e + 1)
-
-          if (substr(check, 1, 1) == " ")
-              check = substr(check, 2)
-      }
-
-      if (n < 2 || substr(check, 1, 1) != "}")
-          return line
-
-      deduction = "\\tabcolsep"
-      out = "\\noindent\\begin{tabular}{@{}"
-
-      for (i = 1; i <= n; i++) {
-          e = index(rest, "}")
-          if (!e)
-              return line
-
-          w = substr(rest, 3, e - 3)
-
-          if (i > 1)
-              out = out " "
-
-          out = out "m{\\dimexpr " w " - " deduction " + \\tabcolsep/" n " + \\tabcolsep/" n "\\relax}"
-
-          rest = substr(rest, e + 1)
-
-          if (substr(rest, 1, 1) == " ")
-              rest = substr(rest, 2)
-      }
-
-      return out "@{}" rest
-  }
-
-      function break_long_identifier(line,    out, i, n, c, nextc, last) {
-      out = ""
-      n = length(line)
-      i = 1
-
-      while (i <= n) {
-          if (!in_texttt) {
-              if (substr(line, i, 8) == "\\texttt{") {
-                  out = out "\\texttt{"
-                  in_texttt = 1
-                  texttt_depth = 1
-                  i += 8
-              } else {
-                  out = out substr(line, i, 1)
-                  i++
-              }
-              continue
-          }
-
-          c = substr(line, i, 1)
-
-          # Preserve TeX control sequences and escaped characters.
-          if (c == "\\") {
-              out = out c
-              i++
-
-              if (i <= n) {
-                  c = substr(line, i, 1)
-
-                  if (c ~ /[A-Za-z]/) {
-                      while (i <= n && substr(line, i, 1) ~ /[A-Za-z]/) {
-                          out = out substr(line, i, 1)
-                          i++
-                      }
-                  } else {
-                      out = out c
-                      i++
-                  }
-              }
-              continue
-          }
-
-          out = out c
-
-          if (c == "{") {
-              texttt_depth++
-          } else if (c == "}") {
-              texttt_depth--
-
-              if (texttt_depth == 0)
-                  in_texttt = 0
-          } else if (in_texttt) {
-              if (c == "-" || c == "/" || c == "," ||
-                  c == "|" || c == " " || c == "\t") {
-                  nextc = substr(line, i + 1, 11)
-
-                  # Do not duplicate a breakpoint already present.
-                  if (nextc != "\\allowbreak")
-                      out = out "\\allowbreak{}"
-              }
-          }
-
-          i++
-      }
-
-      # A physical newline inside \texttt is also a possible break.
-      if (in_texttt && n > 0) {
-          last = substr(line, n, 1)
-
-          if (last != "-" && last != "/" && last != "," &&
-              last != "|" && last != " " && last != "\t")
-              out = out "\\allowbreak{}"
-      }
-
-      return out
-    }
-
-  BEGIN {
-      block = ENVIRON["FONTBLOCK"]
-      paper = ENVIRON["PAPER"]
-      compact = (ENVIRON["INDEX_COMPACT"] == "0") ? 0 : 1
-
-      if (compact) {
-          t["cp"] = "Concept Index"; t["fn"] = "Function Index"
-          t["vr"] = "Variable Index"; t["ky"] = "Key Index"
-          t["tp"] = "Type Index";     t["pg"] = "Program Index"
-      }
-  }
-
-  !done && /^\\documentclass/ {
-      if (paper != "letterpaper" && match($0, /\\documentclass(\[[^]]*\])?\{[A-Za-z]+\}/)) {
-          cls = substr($0, RSTART, RLENGTH)
-          sub(/.*\{/, "", cls); sub(/\}.*/, "", cls)
-          $0 = "\\documentclass[" paper "]{" cls "}"
-      }
-      print
-      print block
-      done = 1
-      next
-         }
-
-  compact && /^\\indexsetup\{/ && $0 !~ /noclearpage/ {
-      # Without noclearpage imakeidx issues \cleardoublepage before EVERY
-      # \printindex (book class -> jump to next odd page). With several
-      # @printindex lists that yields one heading-only page plus a fully
-      # blank page between each pair of indices. Switch to the documented
-      # "chapter of indices" setup: continuous flow, per-index \section*
-      # subheadings.
-      line = $0
-      sub(/level=\\relax/, "level=\\section*", line)
-
-      if (line ~ /\}%[ \t]*$/)
-          sub(/\}%[ \t]*$/, ",noclearpage}%", line)
-      else if (line ~ /\}[ \t]*$/)
-          sub(/\}[ \t]*$/, ",noclearpage}", line)
-
-      print line
-      next
-  }
-
-  compact && /^\\makeindex\[/ && $0 ~ /,title=\]/ {
-      # Backend emits "title=" (empty) for every index; give the standard
-      # Texinfo indices their usual names so the subheadings say something.
-      line = $0
-
-      if (match(line, /name=[A-Za-z]+/)) {
-          nm = substr(line, RSTART + 5, RLENGTH - 5)
-          if (nm in t)
-              sub(/title=\]/, "title=" t[nm] "]", line)
-      }
-
-      print line
-      next
-  }
-
-  /\\chaptertitle/ {
-      # titleps running heads: put the heading font in front of the marks.
-      sub(/\[\\chaptername/, "[\\NioriHeadingFont\\chaptername")
-      sub(/\{\\chaptername/, "{\\NioriHeadingFont\\chaptername")
-      print
-      next
-  }
-
-  /\{\\huge \\bfseries / {
-      # Title page: backend emits {\huge \bfseries @title}.
-      sub(/\{\\huge \\bfseries /, "{\\NioriHeadingFont\\huge \\bfseries ")
-      print
-      next
-  }
-
-# Swap hyperrefs hidelinks option for colorlinks.
-index($0, "\\usepackage") > 0 && index($0, "[hidelinks]") > 0 && index($0, "{hyperref}") > 0 {
-        sub(/hidelinks/, "colorlinks")
-print
-next
-           }
-
-/^\\usepackage(\[[^]]*\])?\{inputenc\}/ ||
-    /^\\usepackage(\[[^]]*\])?\{fontenc\}/ {
-    print "% stripped for fontspec: " $0
-    next
-}
-
-/^\\begin\{tabular\}\{m\{/ {
-    $0 = fix_multitable($0)
-print
-next
-}
-/^\\begin\{tabularx\}/ {
-    in_tabularx = 1
-    print
-    next
-}
-
-/^\\end\{tabularx\}/ {
-    in_tabularx = 0
-    print
-    next
-}
-{
-    if (!in_tabularx && index($0, "\\index[") != 1)
-        $0 = break_long_identifier($0)
-
-    print
-}
-' "$JOB.tex" > "$JOB.tex.tmp" && mv "$JOB.tex.tmp" "$JOB.tex"
 if ! grep -q 'usepackage{fontspec}' "$JOB.tex"; then
     say "ERROR: font block was not injected — no \\documentclass line found in $JOB.tex?"
     exit 1

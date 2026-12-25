@@ -54,16 +54,19 @@ Texinfo manuals
 
     & dl {
         display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         column-gap: var(--space-md);
         row-gap: var(--space-xs);
     }
 
     & dt {
+        min-width: 0;
+        overflow-wrap: anywhere;
         font-weight: var(--font-weight-xl);
     }
 
     & dd {
+        min-width: 0;
         margin-inline-start: 0;
     }
 
