@@ -100,29 +100,31 @@ function runCommand(command, args, options = {}) {
         return result;
 }
 
-function getLatestReleaseTag(repository) {
-        const result = runCommand('gh', [
-                'release',
-                'view',
-                '--repo',
-                repository,
-                '--json',
-                'tagName',
-                '--jq',
-                '.tagName',
-        ]);
+function getLatestRelease(repository) {
+    const result = runCommand('gh', [
+        'release',
+        'view',
+        '--repo',
+        repository,
+        '--json',
+        'tagName,name,url,assets',
+    ]);
 
-        const tag = result.stdout.trim();
+    const release = JSON.parse(result.stdout);
 
-        if (!tag) {
-                throw new Error(
-                        `Could not determine the latest release tag for ${repository}.`,
-                );
-        }
+    if (
+        !release.tagName ||
+            !release.url ||
+            !Array.isArray(release.assets)
+    ) {
+        throw new Error(
+            `Incomplete release metadata returned for ${repository}.`,
+        );
+    }
 
-        console.log(`${repository}: latest release ${tag}`);
+    console.log(`${repository}: latest release ${release.tagName}`);
 
-        return tag;
+    return release;
 }
 
 function downloadReleaseSource(manual) {
@@ -132,48 +134,51 @@ function downloadReleaseSource(manual) {
                 texinfoFile,
         } = manual;
 
-        const tag = getLatestReleaseTag(repository);
-        const archive = join(build, `${repository.split('/')[1]}-${tag}.tar.gz`);
-        const stagingDirectory = `${sourceDirectory}.tmp`;
+    const release = getLatestRelease(repository);
+    const tag = release.tagName;
 
-        const archiveUrl =
-                `https://codeload.github.com/${repository}/tar.gz/refs/tags/${encodeURIComponent(tag)}`;
+    manual.release = release;
+    const archive = join(build, `${repository.split('/')[1]}-${tag}.tar.gz`);
+    const stagingDirectory = `${sourceDirectory}.tmp`;
 
-        rmSync(archive, { force: true });
-        rmSync(stagingDirectory, { recursive: true, force: true });
-        mkdirSync(stagingDirectory, { recursive: true });
+    const archiveUrl =
+          `https://codeload.github.com/${repository}/tar.gz/refs/tags/${encodeURIComponent(tag)}`;
 
-        console.log(`Downloading ${repository} ${tag}...`);
+    rmSync(archive, { force: true });
+    rmSync(stagingDirectory, { recursive: true, force: true });
+    mkdirSync(stagingDirectory, { recursive: true });
 
-        runCommand('curl', [
-                '--fail',
-                '--location',
-                '--retry',
-                '3',
-                '--output',
-                archive,
-                archiveUrl,
-        ]);
+    console.log(`Downloading ${repository} ${tag}...`);
 
-        console.log(`Extracting ${repository}...`);
+    runCommand('curl', [
+        '--fail',
+        '--location',
+        '--retry',
+        '3',
+        '--output',
+        archive,
+        archiveUrl,
+    ]);
 
-        runCommand('tar', [
-                '-xzf',
-                archive,
-                '--strip-components=1',
-                '-C',
-                stagingDirectory,
-        ]);
+    console.log(`Extracting ${repository}...`);
 
-        const texinfoSource = join(stagingDirectory, texinfoFile);
+    runCommand('tar', [
+        '-xzf',
+        archive,
+        '--strip-components=1',
+        '-C',
+        stagingDirectory,
+    ]);
 
-        if (!existsSync(texinfoSource)) {
-                throw new Error(
-                        `${repository} ${tag} archive does not contain ${texinfoFile}.`,
-                );
-        }
+    const texinfoSource = join(stagingDirectory, texinfoFile);
 
-        rmSync(sourceDirectory, { recursive: true, force: true });
+    if (!existsSync(texinfoSource)) {
+        throw new Error(
+            `${repository} ${tag} archive does not contain ${texinfoFile}.`,
+        );
+    }
+
+    rmSync(sourceDirectory, { recursive: true, force: true });
         renameSync(stagingDirectory, sourceDirectory);
         rmSync(archive, { force: true });
 
@@ -447,6 +452,79 @@ function generateOtherDocumentsInclude() {
         writeFileSync(includeFile, output, 'utf8');
 }
 
+function generateLatestReleasesInclude() {
+    const includeDirectory = join(root, '_source', '_includes');
+
+    const releases = [
+        {
+            title: 'Niori',
+            manual: texinfoManuals.niori,
+            includeFile: 'latest-niori-release.html',
+            assets: [
+                ['Standalone archive (tar.gz)', /^niori-.*-standalone\.tar\.gz$/],
+                ['Standalone archive (zip)', /^niori-.*-standalone\.zip$/],
+                ['Source archive', /^niori-(?!.*-standalone).*\.tar\.gz$/],
+                ['Checksums', /^SHA256SUMS$/],
+                ['Checksum signature', /^SHA256SUMS\.asc$/],
+            ],
+        },
+        {
+            title: 'niori-pdf',
+            manual: texinfoManuals.nioriPdf,
+            includeFile: 'latest-niori-pdf-release.html',
+            assets: [
+                ['Source archive', /^niori-pdf-.*\.tar\.gz$/],
+                ['Checksums', /^SHA256SUMS$/],
+                ['Checksum signature', /^SHA256SUMS\.asc$/],
+            ],
+        },
+    ];
+
+    mkdirSync(includeDirectory, { recursive: true });
+    rmSync(join(includeDirectory, 'latest-releases.html'), {
+        force: true,
+    });
+
+    for (const item of releases) {
+        const release = item.manual.release;
+
+        if (!release) {
+            throw new Error(
+                `Release metadata is missing for ${item.manual.repository}.`,
+            );
+        }
+
+        let output = '';
+
+        output += `<h3>${escapeHtml(item.title)} ${escapeHtml(release.tagName)}</h3>\n`;
+        output += `<p><a href="${escapeHtml(release.url)}">Release notes and details</a> · `;
+        output += `<a href="https://github.com/${item.manual.repository}/releases">All releases</a></p>\n`;
+        output += '<ul>\n';
+
+        for (const [label, pattern] of item.assets) {
+            const asset = release.assets.find(({ name }) =>
+                                             pattern.test(name),
+            );
+
+            if (!asset || !asset.url) {
+                throw new Error(
+                    `Required release asset "${label}" is missing from ${item.manual.repository} ${release.tagName}.`,
+                );
+            }
+
+            output += `  <li><a href="${escapeHtml(asset.url)}">${escapeHtml(label)} (${escapeHtml(asset.name)})</a></li>\n`;
+        }
+
+        output += '</ul>\n';
+
+        writeFileSync(
+            join(includeDirectory, item.includeFile),
+            output,
+            'utf8',
+        );
+    }
+}
+
 function buildNiori() {
         const manual = texinfoManuals.niori;
 
@@ -508,11 +586,13 @@ function main() {
         rmSync(legacyNioriHtml, { force: true });
         rmSync(legacyNioriInclude, { force: true });
 
-	        // Resolve and download both releases before starting the builds.
-        downloadReleaseSource(texinfoManuals.niori);
-        downloadReleaseSource(texinfoManuals.nioriPdf);
+	    // Resolve and download both releases before starting the builds.
+    downloadReleaseSource(texinfoManuals.niori);
+    downloadReleaseSource(texinfoManuals.nioriPdf);
 
-        // The user guide belongs to the same niori-pdf release archive.
+    generateLatestReleasesInclude();
+
+    // The user guide belongs to the same niori-pdf release archive.
         // Reuse its extracted source tree rather than downloading it again.
         texinfoManuals.nioriPdfUserGuide.tag =
                 texinfoManuals.nioriPdf.tag;
