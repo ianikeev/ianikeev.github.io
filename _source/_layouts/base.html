@@ -67,6 +67,15 @@
     {%- endif -%}
 
     <script src="/assets/js/app.js" type="module"></script>
+
+    {% if isProduction %}
+    <script
+        data-goatcounter="https://twoladsandacat.goatcounter.com/count"
+        async
+        src="https://gc.zgo.at/count.js">
+    </script>
+    {% endif %}
+
     {%- if javascript -%}
     {%- for script in javascript -%}
     <script src="{{ script }}" type="module"></script>
@@ -78,6 +87,14 @@
 
 {% render "site-header.html", navigation: navigation, modes: modes, themes: themes, page: page %}
     {{ content }}
+
+    <footer class="site-footer">
+      <nav aria-label="Legal">
+        <a href="/privacy/">Privacy Policy</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terms/">Terms of Use</a>
+      </nav>
+    </footer>
   </body>
 
 </html>

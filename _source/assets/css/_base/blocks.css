@@ -71,6 +71,19 @@ main {
 	z-index: var(--z-2);
 }
 
+.site-footer {
+    display: flex;
+    justify-content: center;
+    border-block-start: var(--border-width-sm) solid var(--color-border);
+}
+
+.site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
 hr {
 	inline-size: 100%;
 	margin-block: var(--space-lg);
