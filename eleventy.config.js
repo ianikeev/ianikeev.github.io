@@ -117,14 +117,7 @@ export default async function (eleventyConfig) {
 			.sort((a, b) => b.date - a.date),
 	);
 
-	eleventyConfig.addCollection('fiction', (collectionApi) => {
-		return collectionApi
-			.getAll()
-			.filter((item) => item.inputPath.includes('/fiction/'))
-			.sort((a, b) => a.data.title.localeCompare(b.data.title));
-	});
-
-	eleventyConfig.addCollection('archiveTags', (collectionApi) => {
+    eleventyConfig.addCollection('archiveTags', (collectionApi) => {
 		const counts = new Map();
 
 		for (const post of collectionApi
@@ -173,6 +166,10 @@ export default async function (eleventyConfig) {
 		language: 'en',
 		timezone: 'America/Argentina/Buenos_Aires',
 	});
+
+    eleventyConfig.addGlobalData('isProduction',
+        () => process.env.ELEVENTY_ENV === 'prod',
+    );
 
 	eleventyConfig.addGlobalData('eleventyComputed', {
 		permalink: (data) => {
